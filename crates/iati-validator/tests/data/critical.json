@@ -1,0 +1,12 @@
+{
+  "valid": false, "fileType": "", "iatiVersion": "",
+  "summary": {"critical": 1, "error": 0, "warning": 0, "advisory": 0},
+  "errors": [
+    {"identifier": "file", "title": "File level errors",
+      "errors": [{"category": "iati", "errors": [
+        {"id": "0.1.1", "severity": "critical", "message": "Unclosed element.",
+        "context": [{"text":"At line 2"}], "details": {"line": 2}}
+      ]}]
+    }
+  ]
+}

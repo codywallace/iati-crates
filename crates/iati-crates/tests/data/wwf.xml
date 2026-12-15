@@ -1,0 +1,34 @@
+<iati-activities version="2.03">
+  <iati-activity default-currency="GBP" xml:lang="en">
+    <iati-identifier>XM-DEMO-MULTI</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15" currency="CNY">350000</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="CNY">70</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">800</value>
+    </transaction>
+  </iati-activity>
+</iati-activities>

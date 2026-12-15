@@ -1,0 +1,44 @@
+[package]
+name = "iati-schema"
+description = "Versioned typed IATI activity and organisation records and streaming XML validation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "xml", "schema", "validation", "streaming"]
+categories = ["parser-implementations", "data-structures"]
+
+[features]
+validation = ["dep:iati-codelists","dep:iati-types"]
+default = []
+legacy = []
+json = ["dep:serde","dep:serde_json"]
+
+[dependencies]
+iati-codelists = {workspace=true,optional=true}
+iati-types = {workspace=true,optional=true}
+serde = {workspace=true,optional=true}
+serde_json = {workspace=true, optional=true, features=["raw_value"]}
+quick-xml.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+zip.workspace = true
+sha2.workspace = true
+
+[[example]]
+name = "schema_audit"
+required-features = ["legacy"]
+
+[[example]]
+name = "schema_replay"
+required-features = ["legacy"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "business_audit"
+required-features = ["legacy","validation"]

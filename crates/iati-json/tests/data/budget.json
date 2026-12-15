@@ -1,0 +1,56 @@
+{
+  "response": {
+    "docs": [
+      {
+        "budget_period_end_iso_date": [
+          "2020-12-31T00:00:00Z"
+        ],
+        "budget_period_start_iso_date": [
+          "2020-01-01T00:00:00Z"
+        ],
+        "budget_type": [
+          "1"
+        ],
+        "budget_value": [
+          -123.45
+        ],
+        "budget_value_currency": [
+          "USD"
+        ],
+        "budget_value_value_date": [
+          "2020-03-31T00:00:00Z"
+        ],
+        "iati_identifier": "XM-TEST-1",
+        "id": "source-1"
+      },
+      {
+        "budget_period_end_iso_date": [
+          "2020-12-31T00:00:00Z"
+        ],
+        "budget_period_start_iso_date": [
+          "2020-01-01T00:00:00Z"
+        ],
+        "budget_type": [
+          "1"
+        ],
+        "budget_value": [
+          -123.45
+        ],
+        "budget_value_currency": [
+          "USD"
+        ],
+        "budget_value_value_date": [
+          "2020-03-31T00:00:00Z"
+        ],
+        "iati_identifier": "XM-TEST-1",
+        "id": "source-2"
+      }
+    ],
+    "numFound": 2,
+    "numFoundExact": true,
+    "start": 0
+  },
+  "responseHeader": {
+    "status": 0
+  }
+}

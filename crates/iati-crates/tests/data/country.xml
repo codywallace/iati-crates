@@ -1,0 +1,52 @@
+<iati-activities version="2.03">
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-1</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21"><narrative>Example</narrative></reporting-org>
+    <title><narrative>Illustrative grant 1</narrative></title>
+    <description><narrative>Teaching materials</narrative></description>
+    <participating-org ref="XM-DEMO" role="1"><narrative>Example</narrative></participating-org>
+    <activity-status code="2"/>
+    <activity-date type="1" iso-date="2019-09-01"/>
+    <recipient-country code="ZM"/>
+    <sector code="11110" percentage="60"/>
+    <sector code="11120" percentage="40"/>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2020-01-01"/>
+      <value currency="GBP" value-date="2019-12-31">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2020-01-01"/>
+      <value value-date="2019-12-31">-20</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4"/>
+      <transaction-date iso-date="2020-01-01"/>
+      <value value-date="2019-12-31">30</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2019-12-31"/>
+      <value value-date="2019-12-31">75</value>
+    </transaction>
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-2</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21"><narrative>Example</narrative></reporting-org>
+    <title><narrative>Illustrative grant 2</narrative></title>
+    <description><narrative>Teaching materials</narrative></description>
+    <participating-org ref="XM-DEMO" role="1"><narrative>Example</narrative></participating-org>
+    <activity-status code="2"/>
+    <activity-date type="1" iso-date="2019-09-01"/>
+    <recipient-country code="ZM" percentage="60"/>
+    <recipient-country code="MW" percentage="40"/>
+    <sector code="11110" percentage="60"/>
+    <sector code="11120" percentage="40"/>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2020-01-01"/>
+      <value value-date="2019-12-31">500</value>
+    </transaction>
+  </iati-activity>
+</iati-activities>

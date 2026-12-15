@@ -1,0 +1,18 @@
+[package]
+name = "iati-codelists"
+description = "Offline, versioned IATI codelists with multilingual and vocabulary-aware lookups."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "codelists", "vocabulary", "validation", "aid"]
+categories = ["internationalization", "data-structures"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true

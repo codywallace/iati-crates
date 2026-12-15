@@ -1,0 +1,29 @@
+{
+  "2.01": {
+    "commit": "b5870fdf6ce306bb7a435949cafc53e31d60f3df",
+    "sha256": {
+      "iati-activities-schema.xsd": "86c0a5b4a89d1f82535a74ed299816903889f9a32cebea0d091a7c4a34b9837f",
+      "iati-organisations-schema.xsd": "ea77f3e85b096160253adb282f00fe5fa41d3583fe1e114ed007ef28cd6decf5",
+      "iati-common.xsd": "0657c9c890adbdd1e24775b0466771c289a865fbb0d4ed0b8ece0bf9c9b23a43",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  },
+  "2.02": {
+    "commit": "28a581ada6efda0fdb3c6b211547b5e35ae91817",
+    "sha256": {
+      "iati-activities-schema.xsd": "d8a5e05170f694a5a43fd8cad6eeb659a4230e0d55c59067d25c9655ab3a3b4d",
+      "iati-organisations-schema.xsd": "28b4c4eb769acd76665ff9516fc7ff27afb3c648179547b5311a6fdaa83bb588",
+      "iati-common.xsd": "4dbb5d0a002d5a2533dfc430b2bd8a4eea37a3aaebc0332bd014479dddd0b144",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  },
+  "2.03": {
+    "commit": "b4ead00528d3785b336d9847928274c207704deb",
+    "sha256": {
+      "iati-activities-schema.xsd": "66aa6ce8a1cbdba9f18674913772199e1c640935ff805d780d699f6d6378e7e4",
+      "iati-organisations-schema.xsd": "74970dd716dcbde3ea8a0406111189899c713aea5231ed5e5088411136bc252a",
+      "iati-common.xsd": "322692e4ea1f4434b154855f381eb4bd972aaa2e1349dfaf9578b775ad6c9c6b",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  }
+}

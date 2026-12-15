@@ -1,0 +1,33 @@
+{
+  "registry_id": "demo-id", "registry_name": "demo-data", "registry_hash": "demo-hash",
+  "document_url": "https://example.org/demo.xml", "valid": true,
+  "report": {
+    "valid": true, "fileType": "iati-activities", "iatiVersion": "2.03",
+    "apiVersion": "fixture", "rulesetCommitSha": "demo-rules",
+    "codelistCommitSha": "demo-codes", "orgIdPrefixFileName": "demo-prefixes",
+    "summary": {"critical": 0, "error": 1, "warning": 1, "advisory": 1},
+    "errors": [
+      {"identifier": "file", "title": "File level errors", "errors": [
+        {"category": "documents", "errors": [
+          {"id": "example.warning", "severity": "warning", "message": "Review the document metadata.",
+           "context": [{"text":"See the document header."}]}
+        ]}
+      ]},
+      {"identifier": "XM-DEMO-01", "title": "Water access", "errors": [
+        {"category": "financial", "errors": [
+          {"id": "9.90.1", "severity": "error", "message": "Check the sector code against the selected vocabulary.",
+           "codelist": "Sector", "context": [
+              {"text": "First sector entry", "lineNumber": 12, "columnNumber": 3},
+              {"text": "Second sector entry", "lineNumber": 14, "columnNumber": 3}
+           ], "details":{"fixture":true}}
+        ]}
+      ]},
+      {"identifier": "XM-DEMO-02", "title": "Agriculture", "errors": [
+        {"category": "participating", "errors": [
+          {"id":"1000.0.1", "severity":"advisory", "message":"Check the linked activity.",
+           "context":[{"text":"Reference at line 38."}]}
+        ]}
+      ]}
+    ]
+  }
+}

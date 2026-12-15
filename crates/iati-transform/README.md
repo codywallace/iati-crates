@@ -1,65 +1,98 @@
 # iati-transform
 
-> Transformations and rollups for [IATI](https://iatistandard.org) Activity data.  
-> Part of the [`iati-crates`](https://github.com/codywallace/iati-crates) ecosystem.
+<!-- iati:badges -->
+[![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
+[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
+[![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
+[![iati-transform on crates.io](https://img.shields.io/crates/v/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform downloads](https://img.shields.io/crates/d/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform docs.rs](https://img.shields.io/docsrs/iati-transform)](https://docs.rs/iati-transform/)
+<!-- /iati:badges -->
 
-[![Crates.io](https://img.shields.io/crates/v/iati-transform.svg)](https://crates.io/crates/iati-transform)
-[![Docs.rs](https://docs.rs/iati-transform/badge.svg)](https://docs.rs/iati-transform)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue)](https://github.com/codywallace/iati-crates)
+**Aggregate signed IATI transactions by flow type, currency and reporting period while tracking which amounts contributed.**
 
----
+## Use the workspace version
 
-## Overview
+This page describes the **unreleased 0.2.0** source. The registry and docs.rs badges refer to the older 0.1 API. Review the [migration guide](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md) before using legacy totals. Use Rust 1.95 or later. From a project beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), add the following under `[dependencies]`. The default `serde` feature enables serialisation. Add `fx` for historical conversion. Construct records with the companion `iati-types` dependency below.
 
-This crate provides **pure, IO-free transformations** for [`iati-types`](https://crates.io/crates/iati-types) data structures —  
-designed for use in CLI tools, web services, and data pipelines.
+<!-- iati:dependency -->
+```toml
+iati_transform = { package = "iati-transform", path = "../iati-crates/crates/iati-transform" }
+iati_types = { package = "iati-types", path = "../iati-crates/crates/iati-types" }
+```
+<!-- /iati:dependency -->
 
-### Core functions
+## Check a selection
 
-- Aggregate transactions by **type**, **year**, or **currency**
-- Respect **currency fallback** (`transaction.currency` → `activity.default_currency`)
-- Simple, functional design — no I/O, no side effects
-- Works seamlessly with [`iati-xml`](https://crates.io/crates/iati-xml) for parsed IATI data
+Use `native_totals` for a checked, single-activity result. Each type and currency has a separate bucket. Calculations retain signs and zero amounts. The `fx` feature enables `disbursements_in` and historical pricing through `Totals::in_currency`.
 
----
+<!-- iati:example -->
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use iati_transform::{Totals, native_totals};
+    use iati_types::{Activity, Money, Transaction, TxType};
+    let mut activity = Activity::new("A");
+    assert!(native_totals(&activity)?.groups.is_empty());
+    let usd = "USD".parse::<iati_types::CurrencyCode>()?;
+    activity.default_currency = Some(usd.clone());
+    let day = "2020-01-01".parse()?;
+    for amount in [100, -20] {
+        let mut value = Money::new(amount.into());
+        value.value_date = Some(day);
+        let tx = Transaction::new(TxType::Disbursement, day, value);
+        activity.transactions.push(tx);
+    }
+    let report = Totals::new()
+        .only(TxType::Disbursement)
+        .by_transaction_year()
+        .collect_issues()
+        .for_activity(&activity)?;
+    assert_eq!(report.coverage().selected, 2);
+    let net = report.year_total(2020, TxType::Disbursement, &usd);
+    assert_eq!(net, Some(80.into()));
+    report.require_complete()?;
+    Ok(())
+}
+```
+<!-- /iati:example -->
 
-## Example
+A successful empty selection differs from a zero-valued bucket. In issue mode inspect `coverage()`, `counts`, `uncovered` and `issues`. Samples default to 100. Unknown type codes count as unclassifiable. Every selected row is an identity, a conversion or an exclusion. Calling `require_complete` rejects exclusions and unclassifiable rows. Periods use the transaction date. The second period component is zero for years, 1–4 for quarters and 1–12 for months. Fiscal years are labelled by their start year.
+
+In 0.1, `FxCurrency::Fixed` changed currency labels at parity and both rollup functions skipped missing currencies. In 0.2 the simulated strategy is removed, both functions return `Result` and `Report::year_total` looks up native yearly sums. Use `Report::rows` for portable serialisation, including decimal text and string codes.
+
+## Combining files and partitions
+
+Use `Totals::for_activities` with borrowed activities or push streamed activities into `Totals::accumulator`. Merge accumulators before finishing them. A failed strict operation invalidates the accumulator. Matching queries must use the same grouping, selection, issue limit and valuation identity. A multi-activity report pools its inputs. Issue samples carry the activity identifier and per-activity ordinal. Repair ordinals refer to the combined input stream and retain every repair. Merge in encounter order for stable samples.
 
 ```rust
-use iati_transform::{aggregate_by_type, aggregate_by_year_and_type, FxCurrency};
-use iati_types::{Activity, TxType, Transaction, Money, CurrencyCode};
-use chrono::NaiveDate;
-use rust_decimal::Decimal;
+use iati_transform::Totals;
+use iati_types::Activity;
+let query = Totals::new().by_month();
+let mut first = query.accumulator()?;
+first.push(&Activity::new("A"))?;
+let mut second = query.accumulator()?;
+second.push(&Activity::new("B"))?;
+first.merge(second)?;
+let report = first.finish()?.require_complete()?;
+assert_eq!(report.coverage().seen, 0);
+# Ok::<(), iati_transform::TransformError>(())
+```
 
-// Build a minimal IATI Activity
-let mut a = Activity::new("ACT-1");
-a.default_currency = Some(CurrencyCode::from("USD"));
+Native sums and uncovered amounts accumulate as wide integers at scale 28. A final native value must fit `Decimal` exactly. Converted sums retain the working precision in `Amount::Converted`. Use `Report::amount_at` for either representation. The older `total_for` and `year_total` helpers return native amounts only.
 
-a.transactions.push(Transaction::new(
-    TxType::Disbursement,
-    NaiveDate::from_ymd_opt(2023, 1, 1).unwrap(),
-    Money {
-        amount: Decimal::new(1000, 2),
-        currency: None, // falls back to USD
-        value_date: None,
-    },
-));
+## Track which transactions count
 
-a.transactions.push(Transaction::new(
-    TxType::Disbursement,
-    NaiveDate::from_ymd_opt(2023, 2, 1).unwrap(),
-    Money {
-        amount: Decimal::new(500, 2),
-        currency: Some(CurrencyCode::from("EUR")),
-        value_date: None,
-    },
-));
+Start with `native_totals` to keep currencies separate. An explicit currency on a value takes precedence over the activity default. A missing currency on a selected row needs resolution. To review a partial calculation, inspect its issues and coverage before using the result. Use the unfinished accumulator for merges across files.
 
-// Aggregate by type in native currency space (no FX conversions)
-let sums = aggregate_by_type(&[a], FxCurrency::Native);
-let total_usd = sums.total_for(TxType::Disbursement, &CurrencyCode::from("USD"));
-assert!(total_usd.is_some());
+Run the aggregation tests with all features enabled from the workspace root.
 
-// Aggregate by year and transaction type
-let year_sums = aggregate_by_year_and_type(&[a], FxCurrency::Native);
-assert!(year_sums.total_for(2023, TxType::Disbursement, &CurrencyCode::from("USD")).is_some());
+```sh
+cargo test --locked -p iati-transform --all-features
+```
+
+Disbursements use code 3 and expenditure uses code 4. A zero net from signed flows has a different meaning from no matching rows.
+
+---
+
+[Valuation choices](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md#valuation-choices) · [Workspace](https://github.com/codywallace/iati-crates) · Contributing guide in `.github/CONTRIBUTING.md`
+
+Eligible code uses `AGPL-3.0-only`. Each package includes `LICENSE` and `THIRD-PARTY-NOTICES.md` with attribution and earlier grants. Contact [Cody Wallace personally](https://github.com/codywallace) to negotiate separate proprietary terms for specific versions and components. See `docs/legal/LICENSING.md` in the repository.

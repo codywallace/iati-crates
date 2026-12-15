@@ -1,0 +1,31 @@
+<iati-activities version="2.03" xmlns:ext="urn:test">
+  <iati-activity default-currency="GBP" xml:lang="en">
+    <iati-identifier>GB-TEST-1</iati-identifier>
+    <reporting-org ref="GB-TEST" type="21"><narrative>Reporter</narrative></reporting-org>
+    <title><narrative>Water</narrative><narrative xml:lang="fr">Eau</narrative></title>
+    <description><narrative>Access</narrative></description>
+    <participating-org role="1" ref="GB-TEST"/>
+    <activity-status code="2"/>
+    <activity-date type="2" iso-date="2020-01-01"/>
+    <recipient-country code="KE" percentage="40"/>
+    <recipient-country code="UG" percentage="60"/>
+    <sector code="14010"/>
+    <budget type="1">
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+      <value value-date="2020-01-01">100</value>
+    </budget>
+    <planned-disbursement type="1">
+      <period-start iso-date="2020-02-01"/><period-end iso-date="2020-02-29"/>
+      <value value-date="2020-02-01">25</value>
+    </planned-disbursement>
+    <transaction ref="P">
+      <transaction-type code="3"/><transaction-date iso-date="2020-02-29"/>
+      <value value-date="2020-02-29">-5.000000000001</value>
+    </transaction>
+    <result type="1">
+      <title><narrative>Wells</narrative></title>
+      <indicator measure="1"><title><narrative>Count</narrative></title></indicator>
+    </result>
+    <ext:comment><ext:transaction/></ext:comment>
+  </iati-activity>
+</iati-activities>

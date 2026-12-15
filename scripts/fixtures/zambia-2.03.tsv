@@ -1,0 +1,9 @@
+element	target	start	end	status	line_ref	amount	currency	currency_source	value_date
+total-budget		2027-01-01	2027-12-31	1		1000000.00	USD	organisation	2026-10-01
+recipient-org-budget	XM-DEMO-2002	2027-01-01	2027-12-31	2		80000.00	USD	organisation	2026-10-01
+recipient-region-budget	298	2027-01-01	2027-12-31			40000.00	EUR	value	2026-10-01
+recipient-country-budget	ZM	2027-01-01	2027-12-31	2		250000.00	USD	organisation	2026-10-01
+recipient-country-budget	ZM	2027-01-01	2027-12-31	2	ZM-01	75000.00	USD	organisation	2026-10-01
+recipient-country-budget	ZM	2027-01-01	2027-12-31	2	ZM-02	75000.00	USD	value	2026-10-01
+total-expenditure		2025-01-01	2025-12-31			760000.00	USD	organisation	2025-12-31
+total-expenditure		2025-01-01	2025-12-31		EXP-01	95000.00	USD	organisation	2025-12-31

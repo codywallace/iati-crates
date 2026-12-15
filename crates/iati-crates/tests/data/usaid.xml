@@ -1,0 +1,1335 @@
+<iati-activities version="2.03">
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-USD</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">25</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="USD">-15</value>
+    </transaction>
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-1</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-2</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-3</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-4</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-5</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-6</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-7</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-8</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-9</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-10</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-11</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-12</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-13</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-14</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-15</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-16</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-17</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+  <iati-activity default-currency="USD" xml:lang="en">
+    <iati-identifier>XM-DEMO-18</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+  </iati-activity>
+</iati-activities>

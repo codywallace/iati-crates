@@ -1,0 +1,8 @@
+<iati-organisations version="2.03" xmlns:ext="urn:test">
+  <iati-organisation default-currency="GBP">
+    <organisation-identifier>GB-TEST</organisation-identifier>
+    <name><narrative>Organisation</narrative><narrative xml:lang="fr">Organisme</narrative></name>
+    <reporting-org ref="GB-TEST" type="21"><narrative>Reporter</narrative></reporting-org>
+    <ext:name><narrative>Outside projection</narrative></ext:name>
+  </iati-organisation>
+</iati-organisations>

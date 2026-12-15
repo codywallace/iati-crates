@@ -1,0 +1,22 @@
+{
+  "response": {
+    "docs": [
+      {
+        "iati_identifier": "XM-TEST-1",
+        "iati_json": "{\"iati-activity\":[{\"@default-currency\":\"GBP\",\"@xml:lang\":\"en\",\"iati-identifier\":[{\"text()\":\"XM-TEST-1\"}],\"reporting-org\":[{\"@ref\":\"XM-TEST\",\"@type\":\"21\",\"narrative\":[{\"text()\":\"Example\"}]}],\"title\":[{\"narrative\":[{\"text()\":\"Test\"}]}],\"description\":[{\"narrative\":[{\"text()\":\"Synthetic data\"}]}],\"participating-org\":[{\"@ref\":\"XM-TEST\",\"@role\":\"1\",\"narrative\":[{\"text()\":\"Example\"}]}],\"activity-status\":[{\"@code\":\"2\"}],\"activity-date\":[{\"@type\":\"1\",\"@iso-date\":\"2020-01-01\"}],\"recipient-country\":[{\"@code\":\"GB\"}],\"sector\":[{\"@code\":\"11110\"}],\"transaction\":[{\"transaction-type\":[{\"@code\":\"3\"}],\"transaction-date\":[{\"@iso-date\":\"2020-03-31\"}],\"value\":[{\"@currency\":\"USD\",\"@value-date\":\"2020-03-31\",\"text()\":\"-123.4500\"}]}],\"budget\":[{\"@type\":\"1\",\"period-start\":[{\"@iso-date\":\"2020-01-01\"}],\"period-end\":[{\"@iso-date\":\"2020-12-31\"}],\"value\":[{\"@currency\":\"USD\",\"@value-date\":\"2020-03-31\",\"text()\":\"-123.4500\"}]}]}]}",
+        "id": "source-1"
+      },
+      {
+        "iati_identifier": "XM-TEST-1",
+        "iati_json": "{\"iati-activity\":[{\"@default-currency\":\"GBP\",\"@xml:lang\":\"en\",\"iati-identifier\":[{\"text()\":\"XM-TEST-1\"}],\"reporting-org\":[{\"@ref\":\"XM-TEST\",\"@type\":\"21\",\"narrative\":[{\"text()\":\"Example\"}]}],\"title\":[{\"narrative\":[{\"text()\":\"Test\"}]}],\"description\":[{\"narrative\":[{\"text()\":\"Synthetic data\"}]}],\"participating-org\":[{\"@ref\":\"XM-TEST\",\"@role\":\"1\",\"narrative\":[{\"text()\":\"Example\"}]}],\"activity-status\":[{\"@code\":\"2\"}],\"activity-date\":[{\"@type\":\"1\",\"@iso-date\":\"2020-01-01\"}],\"recipient-country\":[{\"@code\":\"GB\"}],\"sector\":[{\"@code\":\"11110\"}],\"transaction\":[{\"transaction-type\":[{\"@code\":\"3\"}],\"transaction-date\":[{\"@iso-date\":\"2020-03-31\"}],\"value\":[{\"@currency\":\"USD\",\"@value-date\":\"2020-03-31\",\"text()\":\"-123.4500\"}]}],\"budget\":[{\"@type\":\"1\",\"period-start\":[{\"@iso-date\":\"2020-01-01\"}],\"period-end\":[{\"@iso-date\":\"2020-12-31\"}],\"value\":[{\"@currency\":\"USD\",\"@value-date\":\"2020-03-31\",\"text()\":\"-123.4500\"}]}]}]}",
+        "id": "source-2"
+      }
+    ],
+    "numFound": 2,
+    "numFoundExact": true,
+    "start": 0
+  },
+  "responseHeader": {
+    "status": 0
+  }
+}

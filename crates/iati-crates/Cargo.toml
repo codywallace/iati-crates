@@ -1,0 +1,109 @@
+[package]
+name = "iati-crates"
+description = "Stream, validate and analyse IATI data with optional FX, Datastore, Bulk and Arrow adapters."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "aid", "finance", "xml", "validation"]
+categories = ["finance", "parsing"]
+
+[features]
+validator = ["dep:iati-validator"]
+validator-http = ["validator","iati-validator/http"]
+validator-submit = ["validator-http","iati-validator/submit"]
+quality = ["validation","analytics","validator","iati-arrow/quality"]
+analytics = ["schema","codelists","parquet","iati-arrow/full"]
+codelists = ["dep:iati-codelists"]
+validation = ["schema","codelists","iati-schema/validation"]
+schema = ["dep:iati-schema", "iati-xml?/schema"]
+legacy = ["schema", "iati-schema/legacy"]
+datastore = ["json", "iati-json/http"]
+full-json = ["schema","json","iati-json/full"]
+finance = ["xml", "schema", "transform", "fx"]
+default = ["xml","transform"]
+xml = ["dep:iati-xml"]
+transform = ["dep:iati-transform"]
+json = ["dep:iati-json"]
+fx = ["dep:iati-fx","iati-transform?/fx"]
+imf = ["fx","iati-fx/imf"]
+bulk = ["dep:iati-bulk"]
+arrow = ["dep:iati-arrow"]
+parquet = ["arrow","iati-arrow/parquet"]
+serde = ["iati-types/serde","iati-transform?/serde"]
+
+[dependencies]
+iati-validator = { workspace = true, optional = true }
+iati-codelists = { workspace = true, optional = true }
+iati-schema = { workspace = true, optional = true }
+iati-types.workspace = true
+iati-xml = { workspace = true, optional = true }
+iati-transform = { workspace = true, optional = true }
+iati-fx = { workspace = true, optional = true }
+iati-json = { workspace = true, optional = true }
+iati-bulk = { workspace = true, optional = true }
+iati-arrow = { workspace = true, optional = true }
+
+[[example]]
+name = "totals"
+required-features = ["xml", "transform"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dev-dependencies]
+sha1.workspace=true
+serde_json.workspace=true
+zip.workspace=true
+tokio.workspace=true
+sha2.workspace=true
+
+[[example]]
+name = "disbursements"
+required-features = ["xml", "transform", "fx"]
+
+[[example]]
+name="compare_finance"
+required-features=["finance","legacy"]
+
+[[example]]
+name="relational"
+required-features=["analytics"]
+
+[[example]]
+name = "full"
+required-features = ["finance","validation","full-json"]
+
+[[example]]
+name = "custom_provider"
+required-features = ["fx"]
+
+[[example]]
+name = "bulk_stream"
+required-features = ["bulk","schema"]
+
+[[example]]
+name = "datastore"
+required-features = ["datastore","full-json"]
+
+[[example]]
+name = "quality"
+required-features = ["quality"]
+
+[[example]]
+name = "bulk_reports"
+required-features = ["bulk","validation","validator"]
+
+[[example]]
+name = "datastore_reports"
+required-features = ["datastore","validator-http"]
+
+[[example]]
+name = "country"
+required-features = ["finance"]
+
+[[example]]
+name = "organisation_budgets"
+required-features = ["schema"]

@@ -1,0 +1,28 @@
+[package]
+name = "iati-bulk"
+description = "Stream and reconcile IATI bulk archives and cached datasets."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "aid", "bulk", "archive", "downloads"]
+categories = ["api-bindings", "compression"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+zip.workspace = true
+thiserror.workspace = true
+tempfile.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+quick-xml.workspace = true
+[dev-dependencies]
+iati-xml.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true

@@ -1,44 +1,135 @@
 name: CI
 
-on:
-  push:
-    branches: [ main ]
+"on":
   pull_request:
-    branches: [ main ]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: iati-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
 jobs:
-  build-test:
-    name: Build, lint, and test
-    runs-on: ubuntu-latest
-
+  workspace:
+    name: Rust ${{ matrix.rust }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ["1.95.0", stable]
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Rust toolchain (stable)
-        uses: dtolnay/rust-toolchain@stable
+      - name: Check out the proposed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo build artifacts
-        uses: Swatinem/rust-cache@v2
+          persist-credentials: false
+      - name: Set up the package consumer
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          python-version: "3.12"
+      - name: Install the compiler, formatter and linter
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt
+          rustc -Vv
+          cargo -V
+      - name: Check formatting, Clippy, rustdoc, feature combinations, tests and packaged consumers
+        run: bash scripts/dev.sh full
+      - name: Show candidate package order
+        if: matrix.rust == 'stable'
+        run: python3 -B scripts/workspace.py plan
+      - name: Run nextest on stable with separate doctests
+        if: matrix.rust == 'stable'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          file=cargo-nextest-0.9.152-x86_64-unknown-linux-gnu.tar.gz
+          curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 120 \
+            "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/$file" -o "$dir/$file"
+          echo "d039b43c3e0958441b6ad0a39c8884d018b3d2e8fb9928f209074b1100b5e17a  $dir/$file" | sha256sum --check -
+          tar -xzf "$dir/$file" -C "$dir" cargo-nextest
+          PATH="$dir:$PATH" bash scripts/dev.sh nextest
 
-      - name: Show Rust version
-        run: rustc -Vv
+  evidence:
+    name: Repository and IATI controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - name: Check out the evidence revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for evidence
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Node for the rules oracle
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.20.0"
+          package-manager-cache: false
+      - name: Lint the workflow and scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 120 \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$dir/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $dir/actionlint.tar.gz" | sha256sum --check -
+          tar -xzf "$dir/actionlint.tar.gz" -C "$dir" actionlint
+          "$dir/actionlint"
+          shellcheck scripts/*.sh
+      - name: Check GitHub configuration against pinned schemas
+        run: |
+          python3 -m pip install --only-binary=:all: lxml==6.2.1 jsonschema==4.26.0 PyYAML==6.0.4
+          python3 -B scripts/check_config.py target/github-schemas --fetch
+          python3 -B scripts/test_ci.py
+      - name: Verify the published input pins and synthetic fixtures
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt
+          bash scripts/dev.sh repo
+          sha256sum --check docs/verification-fixtures.sha256
+          sha256sum --check docs/verification-validator.sha256
+          python3 -B scripts/gateway_fixtures.py
+          git diff --exit-code -- crates/iati-json/tests/data
+          python3 -B scripts/standards.py target/iati-sources --fetch
+          python3 -B scripts/rules.py target/iati-sources --fetch
+          python3 -B scripts/validator_audit.py target/validator-sources --fetch
+      - name: Check release-mode streaming boundaries and memory
+        run: |
+          cargo test --locked --release -p iati-xml --test stream -- --ignored
+          python3 -B scripts/memory.py
+          python3 -B scripts/validation_memory.py
 
-      - name: Format check
-        run: cargo fmt --all -- --check
-
-      - name: Clippy (deny warnings)
-        run: cargo clippy --all-targets --all-features -- -D warnings
-
-      - name: Build (workspace)
-        run: cargo build --workspace --all-features --verbose
-
-      - name: Test (workspace)
-        run: cargo test --workspace --all-features --no-fail-fast --verbose
+  required:
+    name: IATI required
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [workspace, evidence]
+    if: ${{ always() }}
+    steps:
+      - name: Require both compilers and all independent checks
+        env:
+          RUST_RESULT: ${{ needs.workspace.result }}
+          EVIDENCE_RESULT: ${{ needs.evidence.result }}
+        run: test "$RUST_RESULT" = success && test "$EVIDENCE_RESULT" = success

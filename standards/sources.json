@@ -1,0 +1,173 @@
+{
+  "IATI-Codelists-2.01": {
+    "commit": "d029a8b03bbb05700ff3589efc9bfdbcee0b2655",
+    "repository": "https://github.com/IATI/IATI-Codelists",
+    "sha256": {
+      "codelist.xsd": "88af4e40e2c4efaab0475062e38a75d7d487a49c967c887ee259e51ce37394d2",
+      "mapping.xml": "96b6933ee3be6f328d6498678e602d7161f38035fc17181ec41356faaca9d2e5",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+      "xml/ActivityDateType.xml": "2797f5fd9c5a60101a00ee44934068063d85dd91fd25643f234a31cb96655195",
+      "xml/ActivityStatus.xml": "8ebc8ace71ee1bd8d004e4bbffaf0fab45979532a054ad96a5815cb918597cea",
+      "xml/BudgetType.xml": "26c2f6789fe640baa76ecc9c7521f1279bc10897ef387b7d5d15d66b976fbda8",
+      "xml/DocumentCategory.xml": "21d40f9370ba5d8619661eb99cfa2ad8be4e90201a66125aa6bcb87e466f4b55",
+      "xml/GazetteerAgency.xml": "22860bf6ca1eac097482a6bcbc9b672b0ac07b32d246a594e3a6b862b231bd40",
+      "xml/OrganisationRole.xml": "b5f000df7e322ac55cbc1c1edb027b2c80e5850eab14ede13fdd37940a8c891d",
+      "xml/RelatedActivityType.xml": "aa0be7b6cb5db6da636ed84a80f5c3cf279bf5cf254da50c35817470de14fa6c",
+      "xml/TransactionType.xml": "44bee82b413328125c2d181e66ff0293d849e14ca9c29027479b4826c42b48d0"
+    }
+  },
+  "IATI-Codelists-2.02": {
+    "commit": "b2e3c34d7f5687dfd2ff8a4ce294eb19265db91e",
+    "repository": "https://github.com/IATI/IATI-Codelists",
+    "sha256": {
+      "codelist.xsd": "792dcf85fdb6e8a080b3c41d9ce81b5f958c25d939c66e01c30d2ffe49f9bf9c",
+      "mapping.xml": "dc85cf815be3fc9901ab657e842d8ee4adf77de26deaa269f36283e30c8f3e95",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+      "xml/ActivityDateType.xml": "2797f5fd9c5a60101a00ee44934068063d85dd91fd25643f234a31cb96655195",
+      "xml/ActivityStatus.xml": "8ebc8ace71ee1bd8d004e4bbffaf0fab45979532a054ad96a5815cb918597cea",
+      "xml/BudgetStatus.xml": "a492cd2a63f22e8a398c8e0e48096c11dc09aaed12fb91a689680d1884a91de2",
+      "xml/BudgetType.xml": "df65be8b7dffc3a2441753e606745acf4f627e1c7da704a69993b38d8490a7f4",
+      "xml/DocumentCategory.xml": "d24a73014e1850f8da1c9415d57c00e903906e1c8429d97ac7c99e52f0848f10",
+      "xml/GazetteerAgency.xml": "2d4c09c495ddc641a35c232909e53097a0e50a2cb9f605addf2c23ff54605a52",
+      "xml/OrganisationRole.xml": "fa872338304c37708f633cb4c5cde75a1304f2f155b05d8c2fc1f16504b91893",
+      "xml/RelatedActivityType.xml": "63d57638097aa2d9cd22a3a6a1b3548cf8e5c0e99a54e8d784fa8b88c59d4c52",
+      "xml/TransactionType.xml": "3169b5491d6e675c5ffdc669ca5d38ab7fa3f5afbed9dad06344499508e747cb"
+    }
+  },
+  "IATI-Codelists-2.03": {
+    "commit": "e83832716be342b63e7b9fb9cb694220bd3551b2",
+    "repository": "https://github.com/IATI/IATI-Codelists",
+    "sha256": {
+      "codelist.xsd": "792dcf85fdb6e8a080b3c41d9ce81b5f958c25d939c66e01c30d2ffe49f9bf9c",
+      "mapping.xml": "c382ee4c9d83b84a89ee3308c8b3cd8dbe627d468e666723a4b5d4def90d49de",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+      "xml/ActivityDateType.xml": "2797f5fd9c5a60101a00ee44934068063d85dd91fd25643f234a31cb96655195",
+      "xml/ActivityStatus.xml": "8ebc8ace71ee1bd8d004e4bbffaf0fab45979532a054ad96a5815cb918597cea",
+      "xml/BudgetStatus.xml": "a492cd2a63f22e8a398c8e0e48096c11dc09aaed12fb91a689680d1884a91de2",
+      "xml/BudgetType.xml": "f6792c2753a27c5354b1a182a8f5f5dd68a955a5021325970ad3c51bf7003bb3",
+      "xml/DocumentCategory.xml": "d24a73014e1850f8da1c9415d57c00e903906e1c8429d97ac7c99e52f0848f10",
+      "xml/GazetteerAgency.xml": "2d4c09c495ddc641a35c232909e53097a0e50a2cb9f605addf2c23ff54605a52",
+      "xml/OrganisationRole.xml": "fa872338304c37708f633cb4c5cde75a1304f2f155b05d8c2fc1f16504b91893",
+      "xml/RelatedActivityType.xml": "63d57638097aa2d9cd22a3a6a1b3548cf8e5c0e99a54e8d784fa8b88c59d4c52",
+      "xml/TransactionType.xml": "ebd6273f81174f61a578cb71dd3a840f022961a2a0a407be0fa5e4669710e5e5"
+    }
+  },
+  "IATI-Codelists-NonEmbedded-master": {
+    "commit": "e12f0f88e6c36a053728028ff62842cabb10102b",
+    "repository": "https://github.com/IATI/IATI-Codelists-NonEmbedded",
+    "sha256": {
+      "xml/ActivityScope.xml": "fef1577996da66f74252831df677d94e431bbba053d54f314c11c3622a6d78bb",
+      "xml/AidType-category.xml": "e07ac97cd09683237c816b456e1f73432dcf9decebf23b81ce218ea09a82a3c4",
+      "xml/AidType.xml": "dc9b7792ab8a1696730a962ffaf0cb6cc4894a1096b99b4420bad557eba453f8",
+      "xml/AidTypeVocabulary.xml": "4a6f094ea8fd80e50c94daa4795878d038279c3a07ae04855232fc028f93aa74",
+      "xml/BudgetIdentifier.xml": "8902a5953393b9ce7e8f296609a6eb654476c76879ab89fcf40ec1099ba1726a",
+      "xml/BudgetIdentifierSector-category.xml": "8e3bc58f624df20edd82e892e7c8c31efdd84dc5e9c70d95687cf3ac1ac323e3",
+      "xml/BudgetIdentifierSector.xml": "e0e2e55e01576c4df70a7b726002882c0278aef95c14793e799e716b99546d20",
+      "xml/BudgetIdentifierVocabulary.xml": "9d8615b68d110c38c90aa693f7502789d921eae479a44e25bc4f528b6fdbb8a3",
+      "xml/BudgetNotProvided.xml": "3969172fba821b69c8174f9beea29042ef20545bf0d0d91802d23d608d232b77",
+      "xml/CRSAddOtherFlags.xml": "852dc72b57dbb35fe0c79ce9cd26f76f9c30a124db7ae9492fcbb288e01c3e3f",
+      "xml/CRSChannelCode.xml": "43d21089f4f62772353fece449a60f465e6fe561a3694237904d9e0e8691a2c0",
+      "xml/CashandVoucherModalities.xml": "3f637f69aee87da9ec01751c8df41cdc700149336ecb4910b1cdfb0bd6bc2e3d",
+      "xml/CollaborationType.xml": "58249f6e391f53db434ca79952416abe5a6d21cbf4bbdd4272f3c4376f41288f",
+      "xml/ConditionType.xml": "0add88f0474f8e33724e9b4521597a5b1215efdca04346edd0da280b9f36263b",
+      "xml/ContactType.xml": "32f1e56f9da8a7e3709a7f60170c54e7e48b48a671650457944844ec1fdd2931",
+      "xml/Country.xml": "7a23a69464a1ea63e315c4d21989495c4bcdc91bb016aa408660705f57b2fbf7",
+      "xml/Currency.xml": "ac7b58ff8e96fe83abdaea89bd522a55f00676d0030c3b02159178f620a77c66",
+      "xml/DescriptionType.xml": "6c1b7aa9c27a21c5147ce792674f7de956651d960dfeef9b7f2aeb02d1d54535",
+      "xml/DisbursementChannel.xml": "b0b2481269667031205ff852b1e9adfbff53636b6966256873ba6f91e6e5d063",
+      "xml/DocumentCategory-category.xml": "bfcfd0563e54512d5c7d132b0d5b6037ebcf7eb4b86fc1819148cbf6fabc1fed",
+      "xml/EarmarkingCategory.xml": "551a8b4f988f2e66202dd99ced21ae466946e1ed9411e4ee534a31c89a2ac3bf",
+      "xml/FileFormat.xml": "7c78808a96a565b57439d01df71d15e3099cc7b28755e05fb7cf019a993ab186",
+      "xml/FinanceType-category.xml": "d700b183be6eb152e46a2c4df2b07de22b4f29df98dd091245a3f1164981d538",
+      "xml/FinanceType.xml": "5fe958de28ca76e7f55d8df77e43ba69f5a35eb6ad2fa5c2f48411a89441e6f0",
+      "xml/FlowType.xml": "8c0954cb7e6db72189db94afcecfed6076a1d552c25559f61578f02d62d0059b",
+      "xml/GeographicExactness.xml": "3247c499b06cb38c5ac12339e3a9ab88528aaa005da1f1bd1b3cba3388edfcde",
+      "xml/GeographicLocationClass.xml": "c362edc51ff11bea6548b6768afa2908e95855a336d2022859b4dd27f5fe2d15",
+      "xml/GeographicLocationReach.xml": "265969cf573b74e7fa69bb3344ae5b8881cba1557639a95de00b9bfc6f448911",
+      "xml/GeographicVocabulary.xml": "d93bdd531fa0030138f66151ff478cd6ac46a1acc41d13d579eb6cab73c7f97c",
+      "xml/GeographicalPrecision.xml": "25acb8025bd0e74e5171c460986408ecad4575600b0b66fec1db92073d117b33",
+      "xml/HumanitarianScopeType.xml": "72914885f8593f1975e1dcef23fb0f3478515e2a5ef49867f40b141eb7345753",
+      "xml/HumanitarianScopeVocabulary.xml": "abdf27d9530c55ff3eff2cf13da7a7765bd266d43f47baa11289f7d0770843ff",
+      "xml/IATIOrganisationIdentifier.xml": "b70a3fc5941947334665ee17de705fbef4d771d2149e35c2fc0e512a57256d74",
+      "xml/IndicatorMeasure.xml": "f490099e052196eea448ed9eaf6ede2ed517e384f8f14850a9b4bca95c31579e",
+      "xml/IndicatorVocabulary.xml": "2bbdd109e5c287360863bfedcad3a523dbfc794c3eda7f19570b57d0748b9d19",
+      "xml/Language.xml": "d069a4376e7172584be1a62d7c6d7921bb8fe57d41c424ce20e90335407ebbd1",
+      "xml/LoanRepaymentPeriod.xml": "e4d344de5f6ca335c7b2bd05c3e5ec90f3c20b74e94b527320ca619c83a08071",
+      "xml/LoanRepaymentType.xml": "a877dec3ca8c87b376e2aa9805252508721dbf939b7087de56c4d79691d4f549",
+      "xml/LocationType-category.xml": "1372144bd240f004a7cc19f661a06189747ad426ba46fa375e6fa9146980c5ea",
+      "xml/LocationType.xml": "b38d7b1e6caf04819734453ddf383867decac102cc1567fcf1c1aacb10c6ae74",
+      "xml/OrganisationIdentifier.xml": "0cde1ae622bb818fa8e541b6e248dddf1983f6eed90ae03dd9bd37c664ed887a",
+      "xml/OrganisationRegistrationAgency.xml": "f50e24a39a1b719608db1a9ac8df137ce5caaa1b04f44ebedc70006cd45ae288",
+      "xml/OrganisationType.xml": "4dfbab053668d5c39c49349f1afb583a63ced5b9a556e0481684cc90502c3166",
+      "xml/OtherIdentifierType.xml": "f8ec681ce0ada81b8f4b1fcbc711eb0dba5ab9566f1ca47030ef0e8679ec278c",
+      "xml/PolicyMarker.xml": "54849eab53f7de2a953d2c943e8b165855fa9fa409dcc1680cd293ac42737791",
+      "xml/PolicyMarkerVocabulary.xml": "0d69a5c5af9c009c09f28512587b45669edbc5c2ffb78951e2b6a3b533b4cec2",
+      "xml/PolicySignificance.xml": "029bd1d620e2c934faacff93df2390cb7e1266251a81163dc776724d6ced7bdb",
+      "xml/PublisherType.xml": "c6af904cbbebffd3f2a8a47f5d0969c130e31f986879416acadc4f233c738b04",
+      "xml/Region.xml": "0df74f993312d74d63e5fc7ab55615d6ba16551b49e9bf3d1d47ee46bb46436c",
+      "xml/RegionVocabulary.xml": "cba9470bf543a040dd41bbe13c0377dbe7e3b94d5ff71dd4a342d032a0bc05c6",
+      "xml/ResultType.xml": "0194c61d596306d48ce7776c8d4931b36026aa120852131034068e4ad6a15497",
+      "xml/ResultVocabulary.xml": "e172fc5482eef3b5aabde9eaf47d1f86d7d8ac0606c5a957a01d49877ceb1557",
+      "xml/Sector.xml": "4ea414e314156ccf61b982e587e765d3a2ddd97832f0b01c4855e834174d5771",
+      "xml/SectorCategory.xml": "26c813dd4cd252eea02f5a906e14bbfe03770b245873ef7a3bdf664516a0d7f2",
+      "xml/SectorVocabulary.xml": "2ad8221d3f64697017ae5df32375b2d17669ac56ad1b436479bbcb0795690be3",
+      "xml/TagVocabulary.xml": "5ecff644f3a2cabbeebe0aaf4d002806a5e61e714ea6db63669f842a6f38063c",
+      "xml/TiedStatus.xml": "c6ab9d017e6936eec5a0f63d5079b51017141b346625339ebe0716fa0a4dd987",
+      "xml/UNSDG-Goals.xml": "3a8533550ea562408fbf814530b57467e17f5a45a8cd8eacc2f4798a58881939",
+      "xml/UNSDG-Targets.xml": "7369182988bbba57a38fd573dcc65cf78e8aa5f23458850b935c46979194a6d6",
+      "xml/VerificationStatus.xml": "5b028846d1d57e3f87b99ab21a7c3df341415f3edeb12315cf088ecaff2649bd",
+      "xml/Version.xml": "c2744ca4a00310cb722ce3c28ea160ad89aa097eead727e436ae3a47056c72f5"
+    }
+  },
+  "IATI-Rulesets-2.01": {
+    "commit": "19fccf5cc7570f69188e17416f99b65b0df6d9c1",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "e46c94193be0316c45481a7348cc892fe0687d95b0886774942ebe292c36c572"
+    }
+  },
+  "IATI-Rulesets-2.02": {
+    "commit": "3d83f9e8b320899595179880fae176ba226e435a",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "ec0e77abe169974af118485f87d5068050c11d9e4b5bf9aca86cf78b8df7840f"
+    }
+  },
+  "IATI-Rulesets-2.03": {
+    "commit": "390a3419ec6d8880d435abf6a3d513303efbe3e3",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "eafdea8aef436f6a96236bc0b26eea2c0260ff3957c418e25d9c87d0ea07b0e4"
+    }
+  },
+  "IATI-Schemas-2.01": {
+    "commit": "b5870fdf6ce306bb7a435949cafc53e31d60f3df",
+    "repository": "https://github.com/IATI/IATI-Schemas",
+    "sha256": {
+      "iati-activities-schema.xsd": "86c0a5b4a89d1f82535a74ed299816903889f9a32cebea0d091a7c4a34b9837f",
+      "iati-common.xsd": "0657c9c890adbdd1e24775b0466771c289a865fbb0d4ed0b8ece0bf9c9b23a43",
+      "iati-organisations-schema.xsd": "ea77f3e85b096160253adb282f00fe5fa41d3583fe1e114ed007ef28cd6decf5",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  },
+  "IATI-Schemas-2.02": {
+    "commit": "28a581ada6efda0fdb3c6b211547b5e35ae91817",
+    "repository": "https://github.com/IATI/IATI-Schemas",
+    "sha256": {
+      "iati-activities-schema.xsd": "d8a5e05170f694a5a43fd8cad6eeb659a4230e0d55c59067d25c9655ab3a3b4d",
+      "iati-common.xsd": "4dbb5d0a002d5a2533dfc430b2bd8a4eea37a3aaebc0332bd014479dddd0b144",
+      "iati-organisations-schema.xsd": "28b4c4eb769acd76665ff9516fc7ff27afb3c648179547b5311a6fdaa83bb588",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  },
+  "IATI-Schemas-2.03": {
+    "commit": "b4ead00528d3785b336d9847928274c207704deb",
+    "repository": "https://github.com/IATI/IATI-Schemas",
+    "sha256": {
+      "iati-activities-schema.xsd": "66aa6ce8a1cbdba9f18674913772199e1c640935ff805d780d699f6d6378e7e4",
+      "iati-common.xsd": "322692e4ea1f4434b154855f381eb4bd972aaa2e1349dfaf9578b775ad6c9c6b",
+      "iati-organisations-schema.xsd": "74970dd716dcbde3ea8a0406111189899c713aea5231ed5e5088411136bc252a",
+      "xml.xsd": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c"
+    }
+  }
+}

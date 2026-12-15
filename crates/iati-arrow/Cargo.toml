@@ -1,0 +1,43 @@
+[package]
+name = "iati-arrow"
+description = "IATI financial, relational and validation data in Arrow batches and optional Parquet files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "arrow", "parquet", "analytics", "finance"]
+categories = ["encoding", "database", "finance"]
+
+[features]
+quality = ["dep:iati-validator","dep:iati-schema","iati-schema/validation"]
+full = ["dep:iati-schema","dep:iati-codelists"]
+default = []
+parquet = ["dep:parquet"]
+[dependencies]
+iati-validator = { workspace = true, optional = true }
+iati-schema = { workspace=true, optional=true }
+iati-codelists = { workspace=true, optional=true }
+iati-types.workspace = true
+iati-fx.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+thiserror.workspace = true
+arrow-array.workspace = true
+arrow-schema.workspace = true
+parquet = {workspace = true, optional = true}
+[dev-dependencies]
+iati-xml.workspace = true
+tempfile.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "export"
+required-features = ["parquet"]
+
+[[example]]
+name = "stream"
+required-features = ["parquet"]

@@ -1,0 +1,25 @@
+{
+  "state": "undeployed",
+  "target": "01-main",
+  "bypass_actors": [],
+  "approved_agreement": {
+    "version": "1.0",
+    "sha256": "48e8f1ece0151859d73ab25357269f67d484528a1b7ac0835d472c0164a2dc33",
+    "beneficiary": "Cody Wallace personally",
+    "policy": "required"
+  },
+  "checks": [
+    {
+      "context": "IATI independent CI",
+      "integration_id": null
+    },
+    {
+      "context": "IATI contributor rights",
+      "integration_id": null
+    },
+    {
+      "context": "IATI contribution review",
+      "integration_id": null
+    }
+  ]
+}

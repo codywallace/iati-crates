@@ -1,0 +1,31 @@
+[package]
+name = "iati-json"
+description = "IATI financial and full-model JSON with optional Datastore queries."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "json", "datastore", "finance", "streaming"]
+categories = ["parsing", "encoding", "api-bindings"]
+
+[features]
+default = []
+http = ["dep:reqwest","dep:tokio"]
+full = ["dep:iati-schema","iati-schema/json"]
+
+[dependencies]
+reqwest = {workspace=true,optional=true}
+tokio = {workspace=true,optional=true}
+iati-schema = {workspace=true,optional=true}
+iati-types = {workspace = true, features = ["serde"]}
+serde.workspace = true
+serde_json = { workspace=true, features=["raw_value"] }
+thiserror.workspace = true
+[dev-dependencies]
+iati-xml.workspace = true
+iati-transform.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true

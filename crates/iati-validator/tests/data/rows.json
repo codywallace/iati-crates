@@ -1,0 +1,5 @@
+[
+  {"id":"solr-1","iati_activities_document_id":"demo-id","iati_activities_document_hash":"demo-hash","iati_identifier":"XM-DEMO-01"},
+  {"id":"solr-2","iati_activities_document_id":"demo-id","iati_activities_document_hash":"demo-hash","iati_identifier":"XM-DEMO-02"},
+  {"id":"solr-3","iati_activities_document_id":"demo-id","iati_activities_document_hash":"demo-hash","iati_identifier":"XM-DEMO-03"}
+]

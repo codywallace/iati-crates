@@ -1,0 +1,4 @@
+3c52470d9a40659226a1ffa0044304c53f4259b7935a088d1003bcaa87fbc629  standards/validator-sources.json
+9cd42bc4b38c8d3eb53b5811f20b7cfefd33e94ae1a1fed1b0f5e92595c47061  crates/iati-validator/tests/data/critical.json
+c1934f2127a192a7bd3751b95777bf95607d092377720c165491fb544eb9310e  crates/iati-validator/tests/data/published.json
+b4e1208d98ba428e3f7f479dd71ead2d0e2de0d1a761c573a53dcaf949b9bce7  crates/iati-validator/tests/data/rows.json

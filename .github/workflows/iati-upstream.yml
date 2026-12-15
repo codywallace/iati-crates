@@ -1,0 +1,69 @@
+name: IATI upstream review
+
+"on":
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Open or refresh the owner review PR
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: iati-upstream-review
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == 'codywallace/iati-crates' && github.repository_id == '1069485870' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      candidate: ${{ steps.scan.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run offline watcher tests
+        run: python3 -B scripts/test_iati_upstream.py
+      - name: Compare pinned upstream tree entries
+        id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/iati_upstream.py scan
+
+  propose:
+    needs: inspect
+    if: >-
+      vars.IATI_UPSTREAM_PROPOSALS == '1' &&
+      github.repository == 'codywallace/iati-crates' && github.repository_id == '1069485870' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '115330226' &&
+      github.triggering_actor == 'codywallace' &&
+      github.workflow_sha == github.sha &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.open_pr))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Create or refresh the review inventory only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IATI_UPSTREAM_PROPOSALS: ${{ vars.IATI_UPSTREAM_PROPOSALS }}
+          IATI_CANDIDATE: ${{ needs.inspect.outputs.candidate }}
+          IATI_ALLOW_PR: ${{ github.event_name == 'schedule' && 'true' || (inputs.open_pr && 'true' || 'false') }}
+        run: python3 -I -B scripts/iati_upstream.py publish
