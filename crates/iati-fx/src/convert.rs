@@ -1,65 +1,56 @@
-use chrono::NaiveDate;
-use iati_types::{Activity, CurrencyCode, Money};
-use rust_decimal::Decimal;
+// SPDX-License-Identifier: AGPL-3.0-only
+// 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
+use crate::{FxError, FxProvider};
+use iati_types::{Activity, CurrencyCode, Money, NaiveDate};
 
-use crate::provider::{FxError, FxProvider};
-
-/// Follows IATI logic: use explicit transaction currency, else fall back to activity.default_currency.
-pub fn resolve_source_currency(
-    money: &Money,
-    activity_default: Option<&CurrencyCode>,
-) -> Option<CurrencyCode> {
-    money
-        .currency
-        .clone()
-        .or_else(|| activity_default.cloned())
+pub fn resolve_source_currency(m: &Money, default: Option<&CurrencyCode>) -> Option<CurrencyCode> {
+    m.effective_currency(default).ok().cloned()
 }
-
-/// Convert a Money amount to a target currency.
+/// Legacy multiplier conversion. Prefer `Snapshot::value` for audited calculations.
 pub fn convert_money(
-    money: &Money,
-    activity_default: Option<&CurrencyCode>,
+    m: &Money,
+    default: Option<&CurrencyCode>,
     target: &CurrencyCode,
-    value_date: Option<NaiveDate>,
+    explicit: Option<NaiveDate>,
     fx: &impl FxProvider,
 ) -> Result<Money, FxError> {
-    let src: CurrencyCode = resolve_source_currency(money, activity_default)
-        .ok_or(FxError::UnsupportedCurrency(CurrencyCode::from("UNKNOWN")))?;
-
-    let date: NaiveDate = value_date.ok_or(FxError::MissingDate)?;
-
-    let rate: Decimal = fx.get_rate(&src, target, date)?;
-
-    let new_amount: Decimal = money.amount * rate;
-
+    let src = m.effective_currency(default)?;
+    target.validate()?;
+    if matches!((m.value_date,explicit),(Some(a),Some(b)) if a!=b) {
+        return Err(FxError::Conflict);
+    }
+    let d = m.value_date.or(explicit).ok_or(FxError::MissingDate)?;
+    let amount = if src == target {
+        m.amount
+    } else {
+        fx.convert_amount(m.amount, src, target, d)?
+    };
     Ok(Money {
-        amount: new_amount,
         currency: Some(target.clone()),
-        value_date: money.value_date,
+        amount,
+        value_date: Some(d),
     })
 }
-
-/// Convert an entire Activity, producing a new Activity with converted amounts. 
 pub fn convert_activity(
-    activity: &Activity,
+    a: &Activity,
     target: &CurrencyCode,
     fx: &impl FxProvider,
 ) -> Result<Activity, FxError> {
-    let mut out: Activity = activity.clone();
-    out.default_currency = Some(target.clone());
-
-    for tx in &mut out.transactions {
-        let date: Option<NaiveDate> = tx.value.value_date.or(Some(tx.date));
-
-        let conv: Money = convert_money(
-            &tx.value,
-            activity.default_currency.as_ref(),
-            target,
-            date,
-            fx,
-        )?;
-
-        tx.value = conv;
+    target.validate()?;
+    let mut b = a.clone();
+    for t in &mut b.transactions {
+        t.value = convert_money(&t.value, a.default_currency.as_ref(), target, None, fx)?;
+        t.currency_hint = None
     }
-    Ok(out)
+    for p in &mut b.details.planned {
+        if p.value.currency.is_none() {
+            p.value.currency = Some(
+                p.value
+                    .effective_currency(a.default_currency.as_ref())?
+                    .clone(),
+            );
+        }
+    }
+    b.default_currency = Some(target.clone());
+    Ok(b)
 }

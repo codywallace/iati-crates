@@ -1,19 +1,26 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
+#![doc=include_str!("../README.md")]
 //! iati-types: strongly-typed, IO-free core models for IATI Activity v2.03.
 //!
 //! Other downstream crates (e.g. 'iati-xml', 'iati-transform') can provide parsing, serialization,
 //! validation, and codelist lookups.
 
+mod metadata;
+pub use metadata::*;
 pub mod money;
 pub mod tx;
 
-pub use money::{CurrencyCode, Money};
+pub use money::{CurrencyCode, FieldError, Money, civil, decimal};
 pub use tx::{Transaction, TxType};
 
-use chrono::NaiveDate;
+pub use chrono::NaiveDate;
+pub use rust_decimal::Decimal;
+#[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
 /// Lightweight organisation reference used here through the Activity tree.
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))] 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct OrgRef {
     /// This is the IATI identifier of the organisation or registry-specific id.
@@ -22,13 +29,13 @@ pub struct OrgRef {
     pub name: Option<String>,
 }
 
-/// IATI Activity (trimmed to basic fields for foundational fields of the Activity struct here).
+/// Owned IATI activity with a transaction spine and optional descriptive fields.
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Debug, Clone, PartialEq)]
 pub struct Activity {
     /// 'iati-identifier' element: the unique identifier for the Activity.
     pub iati_identifier: String,
-    /// Default ISO 4217 currency for monety values in this Activity.
+    /// Default ISO 4217 currency for monetary values in this Activity.
     /// Use when 'value/@currency' is not present.
     pub default_currency: Option<CurrencyCode>,
     /// Transactions recorded for this activity.
@@ -38,6 +45,8 @@ pub struct Activity {
     /// Activity start/end dates from 'activity-date' element.
     pub activity_start: Option<NaiveDate>,
     pub activity_end: Option<NaiveDate>,
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub details: Details,
 }
 
 impl Activity {
@@ -49,6 +58,7 @@ impl Activity {
             reporting_org: None,
             activity_start: None,
             activity_end: None,
+            details: Details::default(),
         }
     }
 }
@@ -71,11 +81,11 @@ mod tests {
     fn money_uppercases_currency() {
         use crate::money::{CurrencyCode, Money};
         let m = Money {
-            amount: Decimal::new(1000, 2), 
+            amount: Decimal::new(1000, 2),
             currency: Some(CurrencyCode::from("usd")),
             value_date: None,
         };
-        assert_eq!(m.currency.unwrap().0, "USD");
+        assert_eq!(m.currency.unwrap().as_str(), "USD");
     }
 
     #[test]
@@ -108,6 +118,6 @@ mod tests {
             tx.receiver_org.as_ref().unwrap().ref_id.as_deref(),
             Some("BBB-222")
         );
-        assert_eq!(tx.currency_hint.as_ref().unwrap().0, "EUR");
+        assert_eq!(tx.currency_hint.as_ref().unwrap().as_str(), "EUR");
     }
 }

@@ -1,0 +1,23 @@
+{
+  "IATI-Rulesets-2.01": {
+    "commit": "19fccf5cc7570f69188e17416f99b65b0df6d9c1",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "e46c94193be0316c45481a7348cc892fe0687d95b0886774942ebe292c36c572"
+    }
+  },
+  "IATI-Rulesets-2.02": {
+    "commit": "3d83f9e8b320899595179880fae176ba226e435a",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "ec0e77abe169974af118485f87d5068050c11d9e4b5bf9aca86cf78b8df7840f"
+    }
+  },
+  "IATI-Rulesets-2.03": {
+    "commit": "390a3419ec6d8880d435abf6a3d513303efbe3e3",
+    "repository": "https://github.com/IATI/IATI-Rulesets",
+    "sha256": {
+      "rulesets/standard.json": "eafdea8aef436f6a96236bc0b26eea2c0260ff3957c418e25d9c87d0ea07b0e4"
+    }
+  }
+}

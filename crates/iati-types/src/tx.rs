@@ -1,16 +1,15 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 use crate::OrgRef;
 use crate::money::{CurrencyCode, Money};
 use chrono::NaiveDate;
+#[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
-use std::str::FromStr;  
+use std::str::FromStr;
 
-/// IATI Transaction Type (from Transaction/@type).
-/// See https://iatistandard.org/en/iati-standard/activities/transaction/#transaction-type
-/// Unknown/extension codes are preserved via 'Unknown(u16)' variant.
-/// Note that 'Transaction/@type' is distinct from 'Transaction/transaction-type'.
-/// The latter is a child element with its own codelist (see TxType enum).
+/// Code in `transaction-type/@code`. Raw unknown tokens are retained on the transaction.
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)] 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum TxType {
     IncomingFunds,      // 1
     OutgoingCommitment, // 2
@@ -30,7 +29,7 @@ pub enum TxType {
 
 impl TxType {
     /// Return the IATI code for this TxType.
-    pub fn code(self) -> u16 { 
+    pub fn code(self) -> u16 {
         use TxType::*;
         match self {
             IncomingFunds => 1,
@@ -51,13 +50,13 @@ impl TxType {
     }
 }
 
-impl std::fmt::Display for TxType { 
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { 
-        write!(f, "{}", self.code()) 
+impl std::fmt::Display for TxType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.code())
     }
 }
 
-impl From<u16> for TxType { 
+impl From<u16> for TxType {
     fn from(code: u16) -> Self {
         match code {
             1 => TxType::IncomingFunds,
@@ -79,9 +78,13 @@ impl From<u16> for TxType {
 }
 
 impl FromStr for TxType {
-    type Err = std::num::ParseIntError; // parsing from string to u16 may fail
+    type Err = crate::FieldError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let n: u16 = s.trim().parse()?; 
+        let invalid = || crate::FieldError::TxType(s.to_owned());
+        if s.starts_with('+') || (s.len() > 1 && s.starts_with('0')) {
+            return Err(invalid());
+        }
+        let n: u16 = s.parse().map_err(|_| invalid())?;
         Ok(TxType::from(n))
     }
 }
@@ -97,6 +100,8 @@ pub struct Transaction {
     pub receiver_org: Option<OrgRef>,
     /// optional hint for a resolved currency if caller has done FX lookup
     pub currency_hint: Option<CurrencyCode>,
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub details: crate::TransactionDetails,
 }
 
 impl Transaction {
@@ -105,9 +110,10 @@ impl Transaction {
             tx_type,
             date,
             value,
-            provider_org: None, 
+            provider_org: None,
             receiver_org: None,
             currency_hint: None,
+            details: Default::default(),
         }
     }
 
@@ -127,5 +133,39 @@ impl Transaction {
     pub fn with_currency_hint(mut self, code: CurrencyCode) -> Self {
         self.currency_hint = Some(code);
         self
+    }
+}
+
+impl Transaction {
+    pub fn code_text(&self) -> String {
+        if let TxType::Unknown(_) = self.tx_type
+            && let Some(raw) = &self.details.raw_type
+        {
+            return raw.clone();
+        }
+        self.tx_type.to_string()
+    }
+    /// Reject conflicting manually constructed or legacy tokens before
+    /// exporting them as a code that would change the transaction's meaning.
+    pub fn validate_code(&self) -> Result<(), crate::FieldError> {
+        if let Some(raw) = &self.details.raw_type {
+            if raw.trim().is_empty()
+                || !matches!(self.tx_type, TxType::Unknown(_))
+                || raw.parse().unwrap_or(TxType::Unknown(0)) != self.tx_type
+            {
+                return Err(crate::FieldError::TxType(raw.clone()));
+            }
+        } else if matches!(self.tx_type, TxType::Unknown(1..=13)) {
+            return Err(crate::FieldError::TxType(self.tx_type.to_string()));
+        }
+        Ok(())
+    }
+    pub fn set_code(&mut self, raw: &str) -> Result<(), crate::FieldError> {
+        if raw.trim().is_empty() {
+            return Err(crate::FieldError::TxType(raw.to_owned()));
+        }
+        self.tx_type = raw.parse().unwrap_or(TxType::Unknown(0));
+        self.details.raw_type = matches!(self.tx_type, TxType::Unknown(_)).then(|| raw.to_owned());
+        Ok(())
     }
 }

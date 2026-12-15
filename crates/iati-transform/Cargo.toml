@@ -1,45 +1,29 @@
 [package]
 name = "iati-transform"
-version = "0.1.1"
-edition = "2021"
-description = "Transformations and rollups for IATI Activity data (sum by type/year/currency)."
-license = "MIT OR Apache-2.0"
-repository = "https://github.com/codywallace/iati-crates"
-homepage = "https://github.com/codywallace/iati-crates"
+description = "Checked native totals and optional historical IATI valuation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
 readme = "README.md"
-keywords = ["iati", "aid", "data", "transform", "development"]
-categories = ["data-structures", "algorithms"]
-
-# publish essentials
-include = [
-    "Cargo.toml",
-    "README.md",
-    "src/**",
-    "LICENSE*",
-    "COPYING*"
-]
+keywords = ["iati", "finance", "aggregation", "currency", "aid"]
+categories = ["finance"]
 
 [features]
-# Serde derives for our types (maps/structs). Off = lean core, On = serialize/deserialize.
 default = ["serde"]
-serde = [
-    "dep:serde",
-    "chrono/serde",
-    "rust_decimal/serde"
-]
-
+serde = ["dep:serde","iati-types/serde","chrono/serde","rust_decimal/serde"]
+fx = ["dep:iati-fx"]
 [dependencies]
-# Public API uses these types → keep non-optional
-iati-types   = { version = "0.1.1", features = ["serde"] }
-chrono       = "0.4.42"
-rust_decimal = "1.38.0"
-thiserror    = "2.0.17"
-
-# Only needed when feature `serde` is enabled
-serde        = { version = "1.0.228", features = ["derive"], optional = true }
-
+num-bigint.workspace = true
+iati-types.workspace = true
+iati-fx = {workspace = true, optional = true}
+chrono.workspace = true
+rust_decimal.workspace = true
+thiserror.workspace = true
+serde = {workspace = true, optional = true}
 [dev-dependencies]
-serde_json   = "1.0.145"
+serde_json.workspace = true
 
 [package.metadata.docs.rs]
 all-features = true

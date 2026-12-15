@@ -1,44 +1,26 @@
 [package]
 name = "iati-types"
-version = "0.1.1"
-description = "Core data types for IATI Activity v2.03: Activity, Transaction, Money, TxType, etc."
-readme = "README.md"
-
+description = "Owned records and exact field parsers for IATI finance."
+version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
-
-include = [
-    "Cargo.toml",
-    "README.md",
-    "src/**",
-    "LICENSE*",
-    "COPYING*" 
-]
+readme = "README.md"
+keywords = ["iati", "finance", "currency", "aid", "decimal"]
+categories = ["data-structures", "finance"]
 
 [features]
 default = ["serde"]
-serde = [
-    "dep:serde",
-    "dep:serde_json",
-    "dep:chrono",
-    "dep:rust_decimal",
-    "rust_decimal/serde",
-    "chrono/serde"
-]
+serde = ["dep:serde", "chrono/serde", "rust_decimal/serde"]
 
 [dependencies]
-chrono = { version = "0.4.42", default-features = false, features = ["clock"], optional = true }
-rust_decimal = { version = "1.38.0", optional = true }
-serde = { version = "1.0.228", features = ["derive"], optional = true }
-serde_json = { version = "1.0.145", optional = true }
-thiserror = "2.0.17"
-
+chrono.workspace = true
+rust_decimal.workspace = true
+serde = { workspace = true, optional = true }
+thiserror.workspace = true
 [dev-dependencies]
-chrono = { version = "0.4.42", features = ["serde"] }
-rust_decimal = { version = "1.38.0", features = ["serde"] }
-serde_json = "1.0.145"
+serde_json.workspace = true
 
 [package.metadata.docs.rs]
 all-features = true

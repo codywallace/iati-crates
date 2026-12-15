@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible problem with a reader, calculation, export or check.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only synthetic inputs. Keep personal and rights evidence private.
+        Discussion requires no signature. For contributions arrange CLA 1.0 privately before submitting. See `docs/legal/CLA-FAQ.md`. Never post signatures here.
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, use [private vulnerability reporting](https://github.com/codywallace/iati-crates/security) as described in `.github/SECURITY.md`.
+        Omit credentials, private records and complete service responses.
+  - type: input
+    id: version
+    attributes:
+      label: Crate, version or Git revision, Rust version and enabled features
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it offline?
+      description: Give the smallest command and synthetic input, with IATI version and source format.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: For totals, include currency, transaction selection and the rate policy.
+    validations:
+      required: true

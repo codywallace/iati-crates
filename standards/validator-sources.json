@@ -1,0 +1,31 @@
+{
+  "repositories": {
+    "validator-web": "b3b8e48b8c6d0b585e414152d6b544709b2713fb",
+    "apim-iati-gateway": "2b642e7683351a180952880f5c5b3b9e61e537b4",
+    "validator-services": "f985bef0488a7be1601684298b58d8ada3503528",
+    "js-validator-api": "9eb481d4d56e3196f1845e562941b91ffe9b2f67",
+    "datastore-solr-configs": "4f1b0d6299adbd295edcbbfaf37bad7441f8dcac",
+    "bulk-data-service": "a13e8f2ba907f2e4d79d39df9f3e2716a3f16bc5",
+    "datastore-services": "719deb3360422b6c23703bd125532c5ddd564c90"
+  },
+  "files": {
+    "validator-web/cypress/fixtures/validationReport01ares.json": "ca0a735dcee031ddfff60c5678f878e66996175f2c72c18087cd563ba35a5a9c",
+    "validator-web/cypress/fixtures/validationReport02moreThan10Activities.json": "b9e89383287ea7af5d4fb88c757a99ef16ece801b479c721aabdc005c0897a83",
+    "validator-web/cypress/fixtures/publicData/reports-fifty-eight.json": "c1fb2e67b3591dd6e7cf7d4b3c7babd5b0af7805983205edf647323255336878",
+    "validator-web/cypress/fixtures/publicData/documents-fifty-eight.json": "ebe3b7c43f10b88b4498a82eea907132ee5c6086673b8e60578922343e182109",
+    "apim-iati-gateway/service/apim-iati-dev-apis.template.json": "38a6f8d5eb6c1fe8d6dabe25187b62bcdad0f7e41682672cee171cbddaaae814",
+    "validator-services/docs/validationReport.schema.json": "5a76e860437d8756ea66ba3b0e7083e90505c05ba8760edbf3b5c1ed411f61bb",
+    "validator-services/pub-get-report/index.js": "75bfec4d977398314050a05424182aa0709f4f123903ae56657de418e2a182ac",
+    "validator-services/database/db.js": "792d8a09dd9e3f5dbab22fddf769e17b6b4deaf8e01738ba070c6fde217f2420",
+    "js-validator-api/docs/validationReport.schema.json": "2c9b3d37c25f26b37e0af9b1a672f09f070173e6c3d9b99a81b013a362c30470",
+    "js-validator-api/services/validationService.js": "045db01af2aced01ab1482c2eee9b27856b9e52f0befe93ed0c604bd8550eb27",
+    "js-validator-api/services/rulesValidator.js": "5fa0812f1e65a23eff020f0f943c26ccd7c5c31bb56683956acb952b181e3b2e",
+    "js-validator-api/services/codelistValidator.js": "3449453ce5035e8748d677010f6f9a96b23e553c1d0614423c9251cf419bc7a3",
+    "datastore-solr-configs/configsets/activity/conf/managed-schema": "842b694e3fad130dbe3fbb1cd67d0d29b5d8a59f1ea6319e6dbeb87937d87bf7",
+    "datastore-solr-configs/configsets/transaction/conf/managed-schema": "8dca610828c14f86e157801221a2ee3f19a0007fc1edc8eaa3462a5ce4f4174d",
+    "datastore-solr-configs/configsets/budget/conf/managed-schema": "cc4f6c21fb71df25994d8d222761bdedc5387d6f336d06577952fee150674a7a",
+    "bulk-data-service/src/utilities/misc.py": "bca5d0bf02a9c268ec45f63847635019427a1f0073ee11478694fd99d6e9eb93",
+    "bulk-data-service/src/bulk_data_service/data_converters.py": "fe76f3376a1babffb47d97e65c7b034a04729ab213fb1e54a4f82b5e25f7deeb",
+    "datastore-services/README.md": "4fadac4191c737daf6f06f7d5573372458cb0ce25e097e40899e12b7e6d863b9"
+  }
+}

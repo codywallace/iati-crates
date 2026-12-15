@@ -1,0 +1,1009 @@
+<iati-activities version="2.03">
+  <iati-activity default-currency="GBP" xml:lang="en">
+    <iati-identifier>XM-DEMO-SIGNED</iati-identifier>
+    <reporting-org ref="XM-DEMO" type="21">
+      <narrative>Synthetic example</narrative>
+    </reporting-org>
+    <title>
+      <narrative>Synthetic example</narrative>
+    </title>
+    <description>
+      <narrative>Synthetic example</narrative>
+    </description>
+    <participating-org ref="XM-DEMO" role="1">
+      <narrative>Synthetic example</narrative>
+    </participating-org>
+    <activity-status code="2" />
+    <activity-date type="1" iso-date="2015-01-01" />
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-01-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-02-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-03-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-04-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-05-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-06-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-07-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-08-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-09-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-10-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-11-15">8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2019-01-01" />
+      <value value-date="2018-12-15" currency="NGN">100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-01-15">-8</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-02-15" currency="NGN">-100</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-03-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-04-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-05-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-06-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-07-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-08-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-09-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-10-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-11-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2017-01-01" />
+      <value value-date="2016-12-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-01-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-02-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-03-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-04-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-05-15">35</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="4" />
+      <transaction-date iso-date="2018-01-01" />
+      <value value-date="2017-06-15">35</value>
+    </transaction>
+  </iati-activity>
+</iati-activities>

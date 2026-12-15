@@ -1,0 +1,178 @@
+"""Validate GitHub files using pinned schemas. Only --fetch requests missing public inputs."""
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import jsonschema
+import yaml
+from assurance import digest, job_plan
+
+ROOT = Path(__file__).resolve().parents[1] / ".github"
+RAW = "https://raw.githubusercontent.com/"
+GITHUB = "github/rest-api-description/0c949b6ae5e662b4f8bbb697f0a73bb543e400fc/descriptions/api.github.com/api.github.com.json"
+STORE = "SchemaStore/schemastore/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json/"
+PINS = {
+    "github": "9d7042f31b6b3a52eb271a15c7ccba0e9422efb2cbd1cc3c0696023c11a90de5",
+    "dependabot-2.0": "891027089ecaeaf235ba78fa6ec255542a49465e6cb71ffb92606a2d9edbc1ea",
+    "github-issue-config": "899e718f4b8c965413b07ec63d8f089792a10c42409270db560b9a7ec0224a5a",
+    "github-issue-forms": "1ec47cf797e35bcd46d406b1766e82d494daa8fdcf226a2d70b3e51b6cfc1f84",
+    "github-workflow": "dc7058e3ec7d8bd25530d63120544f2b0b8331c0ca34db0ec0850fe8e8aa5560",
+}
+
+
+def read(args, name):
+    filename = name + ".json"
+    path = args.directory / filename
+    if not path.exists() and args.fetch:
+        url = RAW + (GITHUB if name == "github" else STORE + filename)
+        data = subprocess.check_output(
+            [
+                "curl",
+                "-qfsS",
+                "--proto",
+                "=https",
+                "--max-time",
+                "90",
+                "--retry",
+                "3",
+                "--max-filesize",
+                "25000000",
+                url,
+            ]
+        )
+        if hashlib.sha256(data).hexdigest() != PINS[name]:
+            raise ValueError("Unexpected download for " + name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as handle:
+            handle.write(data)
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != PINS[name]:
+        raise ValueError("Unexpected schema for " + name)
+    return json.loads(data)
+
+
+# A lint baseline, never a trusted result. Independently approve policy changes.
+WORKFLOW = "94f7f22003b220e50d331322eb80ed58efd0d36db31b4e64e6ab7ffe47d0deb1"
+WATCH_WORKFLOW = "db4dfdf355b16b95f2d2b1d8624d531585fe1d07759f2a335770294305df38b7"
+DRIVERS = {
+    "dev.sh": "d2245e5315431d1e4de82a0046109a78c498780db428b67f194c5272ab84a730",
+    "check.sh": "256a587a6430616d0e5e1f8d075d51aee1de0f5de8e0e3780e1bd8b4369b0fdc",
+    "examples.sh": "08a70021185df63599672a20eb2d9c0925fcf856c88e601ab49113dad9c11868",
+    "iati_upstream.py": "565c08914571f5ecfe4f32148aeeb31cdf7d0659020b524c38ebe583680aa6c6",
+    "assurance.py": "2e69f60b26a39b2ecc3e667433936541f84b094ca53908efadb3d97b265ead67",
+    "compare_tracker.py": "1377e2493d64b7a06834467632e49a045a20b1d0624a9e1046d42531378ab77e",
+}
+
+
+class Unique(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep)
+        if len(result) != len(node.value):
+            raise ValueError("Duplicate mapping key")
+        return result
+
+
+def check_monitor(doc):
+    if digest(doc) != WATCH_WORKFLOW:
+        raise ValueError("Unreviewed scheduled workflow")
+    if set(doc["on"]) != {"schedule", "workflow_dispatch"} or doc["permissions"] != {}:
+        raise ValueError("Unexpected workflow privilege boundary")
+    jobs = doc["jobs"]
+    if jobs["inspect"]["permissions"] != {"contents": "read"} or jobs["propose"]["permissions"] != {
+        "contents": "write",
+        "pull-requests": "write",
+    }:
+        raise ValueError("Check monitor permissions")
+    for job in jobs.values():
+        checkout = job["steps"][0]
+        if checkout["with"] != {"ref": "${{ github.sha }}", "persist-credentials": False}:
+            raise ValueError("Untrusted checkout")
+
+
+def check_ci(doc):
+    if digest(doc) != WORKFLOW:
+        raise ValueError("Workflow differs from reviewed steps, conditions, matrix or triggers")
+    job_plan(doc)
+    jobs = doc["jobs"]
+    gate = jobs["required"]
+    if doc["permissions"] != {"contents": "read"} or "pull_request_target" in doc["on"]:
+        raise ValueError("Unexpected workflow privileges")
+    if jobs["workspace"]["strategy"]["matrix"]["rust"] != ["1.95.0", "stable"]:
+        raise ValueError("Missing compiler")
+    for job in jobs.values():
+        if "permissions" in job or job.get("continue-on-error"):
+            raise ValueError("Review mandatory job security")
+        for step in job["steps"]:
+            action = step.get("uses")
+            if step.get("continue-on-error") or (
+                action and not re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", action)
+            ):
+                raise ValueError("Optional step or unpinned action")
+            if (
+                action
+                and action.startswith("actions/checkout@")
+                and step["with"]["persist-credentials"] is not False
+            ):
+                raise ValueError("Checkout must not retain credentials")
+    if (
+        gate["name"] != "IATI required"
+        or gate["if"] != "${{ always() }}"
+        or set(gate["needs"]) != jobs.keys() - {"required"}
+    ):
+        raise ValueError("Mandatory check must run after every job")
+    (step,) = gate["steps"]
+    expected = []
+    for name in gate["needs"]:
+        result = "${{ needs." + name + ".result }}"
+        (key,) = [k for k, v in step["env"].items() if v == result]
+        expected.append(f'test "${key}" = success')
+    if step["run"] != " && ".join(expected):
+        raise ValueError("Gate must require success of every job")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--fetch", action="store_true")
+    args = parser.parse_args()
+    workflows = ROOT / "workflows"
+    if sorted(p.name for p in workflows.iterdir() if p.suffix.lower() in {".yaml", ".yml"}) != [
+        "ci.yml",
+        "iati-upstream.yml",
+    ]:
+        raise ValueError("Review additional workflows for duplicate check names")
+    for name, expected in DRIVERS.items():
+        if hashlib.sha256((ROOT.parent / "scripts" / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("Review CI driver changes")
+    evidence = json.loads((ROOT.parent / "docs/contributor-evidence.schema.json").read_bytes())
+    jsonschema.Draft202012Validator.check_schema(evidence)
+    api = read(args, "github")
+    operation = api["paths"]["/repos/{owner}/{repo}/rulesets"]["post"]
+    schema = operation["requestBody"]["content"]["application/json"]["schema"]
+    # Resolve internal OpenAPI 3.0 references locally, without fetching remote schemas.
+    validator = jsonschema.Draft4Validator(dict(schema, components=api["components"]))
+    for path in sorted((ROOT / "rulesets").glob("*.json")):
+        validator.validate(json.loads(path.read_bytes()))
+        print("Validated", path.name)
+    for path in sorted(ROOT.rglob("*.yml")):
+        if path.parent.name == "workflows":
+            kind = "github-workflow"
+        elif path.name == "dependabot.yml":
+            kind = "dependabot-2.0"
+        else:
+            kind = "github-issue-" + ("config" if path.name == "config.yml" else "forms")
+        doc = yaml.load(path.read_bytes(), Loader=Unique)
+        jsonschema.validate(doc, read(args, kind))
+        if path.name == "ci.yml":
+            check_ci(doc)
+        elif path.name == "iati-upstream.yml":
+            check_monitor(doc)
+        print("Validated", path.name)
+
+
+if __name__ == "__main__":
+    main()

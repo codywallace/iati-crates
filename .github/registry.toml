@@ -1,0 +1,3 @@
+# Only add a package after confirming its public owner and first downloadable release.
+# The list controls badge links, never publication or rights.
+published = ["iati-types", "iati-transform", "iati-xml"]

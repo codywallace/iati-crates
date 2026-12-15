@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private CLA 1.0 receipt references. Never put records in Git, CI or issues.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt",
+    "account",
+    "licensor",
+    "identity_proof",
+    "agreement",
+    "version",
+    "effective_at",
+    "scope",
+    "capacity",
+    "authority",
+    "prior",
+    "state",
+    "retention_review",
+    "project",
+    "contacts",
+    "contributor_signed",
+    "owner_signed",
+    "contributor_signature",
+    "owner_signature",
+    "delivery",
+    "provenance",
+    "corrections"
+  ],
+  "properties": {
+    "receipt": {
+      "$ref": "#/$defs/ref"
+    },
+    "account": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "licensor": {
+      "const": "Cody Wallace personally"
+    },
+    "identity_proof": {
+      "$ref": "#/$defs/ref"
+    },
+    "agreement": {
+      "const": "48e8f1ece0151859d73ab25357269f67d484528a1b7ac0835d472c0164a2dc33"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "effective_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "scope": {
+      "$ref": "#/$defs/ref"
+    },
+    "capacity": {
+      "enum": [
+        "individual",
+        "entity"
+      ]
+    },
+    "authority": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schedule",
+          "start",
+          "end",
+          "covered_accounts",
+          "scope",
+          "registered_name",
+          "jurisdiction",
+          "representative",
+          "authority",
+          "revocation_contact",
+          "individual_rights",
+          "exclusions"
+        ],
+        "properties": {
+          "schedule": {
+            "$ref": "#/$defs/ref"
+          },
+          "start": {
+            "$ref": "#/$defs/utc"
+          },
+          "end": {
+            "$ref": "#/$defs/utc"
+          },
+          "covered_accounts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "scope": {
+            "$ref": "#/$defs/ref"
+          },
+          "registered_name": {
+            "$ref": "#/$defs/ref"
+          },
+          "jurisdiction": {
+            "$ref": "#/$defs/ref"
+          },
+          "representative": {
+            "$ref": "#/$defs/ref"
+          },
+          "authority": {
+            "$ref": "#/$defs/ref"
+          },
+          "revocation_contact": {
+            "$ref": "#/$defs/ref"
+          },
+          "individual_rights": {
+            "$ref": "#/$defs/ref"
+          },
+          "exclusions": {
+            "$ref": "#/$defs/ref"
+          }
+        }
+      }
+    },
+    "prior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schedule",
+          "blob",
+          "effective_at",
+          "repository",
+          "revision",
+          "paths_or_ranges",
+          "rights_holders",
+          "authors",
+          "exclusions",
+          "public_permissions",
+          "proprietary_permissions",
+          "patents",
+          "owner_signature",
+          "contributor_signature"
+        ],
+        "properties": {
+          "schedule": {
+            "$ref": "#/$defs/ref"
+          },
+          "blob": {
+            "$ref": "#/$defs/digest"
+          },
+          "effective_at": {
+            "$ref": "#/$defs/utc"
+          },
+          "repository": {
+            "$ref": "#/$defs/ref"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "paths_or_ranges": {
+            "$ref": "#/$defs/ref"
+          },
+          "rights_holders": {
+            "$ref": "#/$defs/ref"
+          },
+          "authors": {
+            "$ref": "#/$defs/ref"
+          },
+          "exclusions": {
+            "$ref": "#/$defs/ref"
+          },
+          "public_permissions": {
+            "$ref": "#/$defs/ref"
+          },
+          "proprietary_permissions": {
+            "$ref": "#/$defs/ref"
+          },
+          "patents": {
+            "$ref": "#/$defs/ref"
+          },
+          "owner_signature": {
+            "$ref": "#/$defs/ref"
+          },
+          "contributor_signature": {
+            "$ref": "#/$defs/ref"
+          }
+        }
+      }
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "verified",
+        "disputed",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "retention_review": {
+      "$ref": "#/$defs/utc"
+    },
+    "project": {
+      "const": "codywallace/iati-crates"
+    },
+    "contacts": {
+      "$ref": "#/$defs/ref"
+    },
+    "contributor_signed": {
+      "$ref": "#/$defs/utc"
+    },
+    "owner_signed": {
+      "$ref": "#/$defs/utc"
+    },
+    "contributor_signature": {
+      "$ref": "#/$defs/ref"
+    },
+    "owner_signature": {
+      "$ref": "#/$defs/ref"
+    },
+    "delivery": {
+      "$ref": "#/$defs/ref"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ref"
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "ended_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "supersedes": {
+      "$ref": "#/$defs/ref"
+    }
+  },
+  "if": {
+    "properties": {
+      "capacity": {
+        "const": "entity"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "authority": {
+        "minItems": 1
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

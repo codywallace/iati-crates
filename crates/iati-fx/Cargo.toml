@@ -1,20 +1,32 @@
 [package]
 name = "iati-fx"
-version = "0.1.0"
+description = "Offline exact IATI valuations with optional IMF acquisition."
+version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
-description =  "Foreign-exchange provider for IATI data (monthly IMF tables, currency conversion)."
 readme = "README.md"
+keywords = ["iati", "imf", "forex", "currency", "valuation"]
+categories = ["finance", "mathematics"]
 
 [features]
 default = []
-
+imf = ["dep:reqwest"]
 [dependencies]
-chrono = { version = "0.4.42", default-features = false, features = ["clock"] }
-rust_decimal = { version = "1.38.0" }
-iati-types = { version = "0.1.1" }
-thiserror = "2.0.17"
-serde = { version = "1.0.228", features = ["derive"], optional = true }
-serde_json = { version = "1.0.145", optional = true }
+iati-types = {workspace = true, features = ["serde"]}
+chrono.workspace = true
+rust_decimal.workspace = true
+num-bigint.workspace = true
+num-rational.workspace = true
+num-traits.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+reqwest = {workspace = true, optional = true}
+[dev-dependencies]
+tokio.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true

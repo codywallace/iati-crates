@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic records for an offline accounting example. No real publisher or award. -->
+<iati-organisations version="2.03" generated-datetime="2026-12-01T00:00:00Z">
+  <iati-organisation default-currency="USD" xml:lang="en" last-updated-datetime="2026-11-30T00:00:00Z">
+    <organisation-identifier>XM-DEMO-1001</organisation-identifier>
+    <name><narrative>Example Education Fund</narrative></name>
+    <reporting-org ref="XM-DEMO-1001" type="21">
+      <narrative>Example Education Fund</narrative>
+    </reporting-org>
+    <total-budget status="1">
+      <period-start iso-date="2027-01-01"/>
+      <period-end iso-date="2027-12-31"/>
+      <value value-date="2026-10-01">1000000.00</value>
+    </total-budget>
+    <recipient-org-budget status="2">
+      <recipient-org ref="XM-DEMO-2002">
+        <narrative>Example Learning Partnership</narrative>
+      </recipient-org>
+      <period-start iso-date="2027-01-01"/>
+      <period-end iso-date="2027-12-31"/>
+      <value value-date="2026-10-01">80000.00</value>
+    </recipient-org-budget>
+    <recipient-region-budget>
+      <recipient-region vocabulary="1" code="298"/>
+      <period-start iso-date="2027-01-01"/>
+      <period-end iso-date="2027-12-31"/>
+      <value currency="EUR" value-date="2026-10-01">40000.00</value>
+    </recipient-region-budget>
+    <recipient-country-budget status="2">
+      <recipient-country code="ZM"/>
+      <period-start iso-date="2027-01-01"/>
+      <period-end iso-date="2027-12-31"/>
+      <value value-date="2026-10-01">250000.00</value>
+      <budget-line ref="ZM-01">
+        <value value-date="2026-10-01">75000.00</value>
+        <narrative>Teaching materials</narrative>
+      </budget-line>
+      <budget-line ref="ZM-02">
+        <value currency="USD" value-date="2026-10-01">75000.00</value>
+        <narrative>Teacher training</narrative>
+      </budget-line>
+    </recipient-country-budget>
+    <total-expenditure>
+      <period-start iso-date="2025-01-01"/>
+      <period-end iso-date="2025-12-31"/>
+      <value value-date="2025-12-31">760000.00</value>
+      <expense-line ref="EXP-01">
+        <value value-date="2025-12-31">95000.00</value>
+        <narrative>Programme support</narrative>
+      </expense-line>
+    </total-expenditure>
+  </iati-organisation>
+</iati-organisations>

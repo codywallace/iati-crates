@@ -54,3 +54,7 @@ desktop.ini
 # Ignore any generated data/output folders
 data/output/
 
+
+# Local handoffs and Python bytecode
+/local-docs/
+__pycache__/

@@ -1,0 +1,27 @@
+name: Feature or documentation request
+description: Describe a workflow that could be easier or more reliable.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only synthetic inputs. Keep personal and rights evidence private.
+        Discussion requires no signature. For contributions arrange CLA 1.0 privately before submitting. See `docs/legal/CLA-FAQ.md`. Never post signatures here.
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to do?
+      description: Include the current workaround and affected packages.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What would success look like?
+      description: A brief Rust example or an input and expected output is useful. Use synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Which constraints matter?
+      description: Consider compatibility, large inputs, network access, standards versions or reporting accuracy.
