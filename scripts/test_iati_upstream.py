@@ -7,7 +7,9 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import iati_upstream as m
@@ -217,6 +219,23 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.validate(sample() | {"format": True})
 
+    def test_scan_without_write_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, output = Path(tmp) / "summary", Path(tmp) / "output"
+            env = {"GITHUB_STEP_SUMMARY": str(summary), "GITHUB_OUTPUT": str(output)}
+            with (
+                patch.dict(os.environ, env, clear=True),
+                patch.object(sys, "argv", ["watch", "scan"]),
+                patch.object(m, "reviewed", return_value=sample()),
+                patch.object(m, "api", self.public),
+                patch.object(m, "publish") as publish,
+                patch.object(sys, "stdout", io.StringIO()),
+            ):
+                m.main()
+            publish.assert_not_called()
+            self.assertIn("No watched changes", summary.read_text())
+            self.assertEqual(m.unpack(output.read_text().strip().removeprefix("candidate=")), sample())
+
     def test_write_principal_and_exact_workflow(self):
         env = dict(
             GITHUB_REPOSITORY=m.PROJECT,
@@ -231,6 +250,7 @@ class SourceTests(unittest.TestCase):
             GITHUB_WORKFLOW_SHA=BASE_SHA,
             IATI_CANDIDATE=m.pack(sample()),
             IATI_ALLOW_PR="true",
+            IATI_UPSTREAM_PROPOSALS="1",
             GITHUB_WORKFLOW_REF=m.PROJECT + "/.github/workflows/iati-upstream.yml@refs/heads/main",
         )
         invalid = dict(
@@ -256,10 +276,29 @@ class SourceTests(unittest.TestCase):
                     self.assertRaises(ValueError),
                 ):
                     m.main()
-            publish.assert_not_called()
-            with patch.dict(os.environ, env, clear=True):
-                m.main()
-            publish.assert_called_once_with(sample(), sample(), BASE_SHA)
+            for event in ("schedule", "workflow_dispatch"):
+                enabled = env | {"GITHUB_EVENT_NAME": event}
+                for opt_in in (None, "", "0", "true", "01"):
+                    disabled = enabled.copy()
+                    if opt_in is None:
+                        del disabled["IATI_UPSTREAM_PROPOSALS"]
+                    else:
+                        disabled["IATI_UPSTREAM_PROPOSALS"] = opt_in
+                    with (
+                        self.subTest(event=event, opt_in=opt_in),
+                        patch.dict(os.environ, disabled, clear=True),
+                        self.assertRaises(ValueError),
+                    ):
+                        m.main()
+                if event == "workflow_dispatch":
+                    preview = enabled | {"IATI_ALLOW_PR": "false"}
+                    with patch.dict(os.environ, preview, clear=True), self.assertRaises(ValueError):
+                        m.main()
+                publish.assert_not_called()
+                with patch.dict(os.environ, enabled, clear=True):
+                    m.main()
+                publish.assert_called_once_with(sample(), sample(), BASE_SHA)
+                publish.reset_mock()
 
     def test_publish_denied_outside_main(self):
         with (
@@ -410,9 +449,6 @@ class ProposalTests(unittest.TestCase):
 
     def test_generated_baseline_on_disk(self):
         # After review, canonical bytes are mandatory and a no-op cannot write.
-        import tempfile
-        from pathlib import Path
-
         with tempfile.TemporaryDirectory() as tmp, patch.object(m, "ROOT", Path(tmp)):
             path = Path(tmp) / m.WATCH
             path.parent.mkdir()

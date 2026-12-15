@@ -42,6 +42,7 @@ jobs:
   propose:
     needs: inspect
     if: >-
+      vars.IATI_UPSTREAM_PROPOSALS == '1' &&
       github.repository == 'codywallace/iati-crates' && github.repository_id == '1069485870' &&
       github.ref == 'refs/heads/main' &&
       github.actor_id == '115330226' &&
@@ -62,6 +63,7 @@ jobs:
       - name: Create or refresh the review inventory only
         env:
           GH_TOKEN: ${{ github.token }}
+          IATI_UPSTREAM_PROPOSALS: ${{ vars.IATI_UPSTREAM_PROPOSALS }}
           IATI_CANDIDATE: ${{ needs.inspect.outputs.candidate }}
           IATI_ALLOW_PR: ${{ github.event_name == 'schedule' && 'true' || (inputs.open_pr && 'true' || 'false') }}
         run: python3 -I -B scripts/iati_upstream.py publish

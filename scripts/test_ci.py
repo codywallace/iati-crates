@@ -45,6 +45,14 @@ class Workflow(unittest.TestCase):
         self.assertEqual(doc["on"]["schedule"], [{"cron": "17 11 * * *"}])
         self.assertIs(doc["on"]["workflow_dispatch"]["inputs"]["open_pr"]["default"], False)
         self.assertEqual(doc["jobs"]["propose"]["needs"], "inspect")
+        self.assertNotIn("IATI_UPSTREAM_PROPOSALS", doc["jobs"]["inspect"]["if"])
+        propose = doc["jobs"]["propose"]
+        self.assertTrue(propose["if"].startswith("vars.IATI_UPSTREAM_PROPOSALS == '1' &&"))
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.open_pr", propose["if"])
+        self.assertEqual(
+            propose["steps"][-1]["env"]["IATI_UPSTREAM_PROPOSALS"],
+            "${{ vars.IATI_UPSTREAM_PROPOSALS }}",
+        )
         for mutate in [
             lambda d: d["on"].update(pull_request_target={}),
             lambda d: d["on"].update(pull_request={}),

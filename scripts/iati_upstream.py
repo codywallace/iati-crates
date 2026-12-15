@@ -742,7 +742,8 @@ def main():
     if mode == "publish":
         env = os.environ
         require(
-            env["GITHUB_REPOSITORY"] == PROJECT
+            env.get("IATI_UPSTREAM_PROPOSALS") == "1"
+            and env["GITHUB_REPOSITORY"] == PROJECT
             and env["GITHUB_REF"] == "refs/heads/main"
             and env["GITHUB_EVENT_NAME"] in {"schedule", "workflow_dispatch"}
             and env["GITHUB_ACTIONS"] == "true"

@@ -57,12 +57,12 @@ def read(args, name):
 
 # A lint baseline, never a trusted result. Independently approve policy changes.
 WORKFLOW = "94f7f22003b220e50d331322eb80ed58efd0d36db31b4e64e6ab7ffe47d0deb1"
-WATCH_WORKFLOW = "db4dfdf355b16b95f2d2b1d8624d531585fe1d07759f2a335770294305df38b7"
+WATCH_WORKFLOW = "6bb4f726f45b8224d77c8137100053536134bc5af56e14fa7eb361aef795aae2"
 DRIVERS = {
     "dev.sh": "d2245e5315431d1e4de82a0046109a78c498780db428b67f194c5272ab84a730",
     "check.sh": "256a587a6430616d0e5e1f8d075d51aee1de0f5de8e0e3780e1bd8b4369b0fdc",
     "examples.sh": "08a70021185df63599672a20eb2d9c0925fcf856c88e601ab49113dad9c11868",
-    "iati_upstream.py": "565c08914571f5ecfe4f32148aeeb31cdf7d0659020b524c38ebe583680aa6c6",
+    "iati_upstream.py": "74ae98de26de01426ddfa72c2197fff790f66f8de6480d0fa5048fc39d45302b",
     "assurance.py": "2e69f60b26a39b2ecc3e667433936541f84b094ca53908efadb3d97b265ead67",
     "compare_tracker.py": "1377e2493d64b7a06834467632e49a045a20b1d0624a9e1046d42531378ab77e",
 }
