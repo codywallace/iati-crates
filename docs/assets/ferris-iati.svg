@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 218" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Ferris follows the money</title>
+  <desc id="desc">XML and JSON files feed an activity with two transactions. Ferris types on a laptop, sending the records to a database, a chart and a table.</desc>
+  <!-- Ferris by Karen Rustad Tölva, CC0 1.0, https://rustacean.net/assets/rustacean-orig-noshadow.svg
+       Adaptation and original data flow illustration for IATI Crates. -->
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,1.38778e-17,-1,0,-0.000650515)"><stop offset="0" stop-color="rgb(247,76,0)"/><stop offset="0.33" stop-color="rgb(247,76,0)"/><stop offset="1" stop-color="rgb(244,150,0)"/></linearGradient>
+    <linearGradient id="arm" x2="0" y2="1">
+      <stop stop-color="#ff720c"/>
+      <stop offset="1" stop-color="#d43a03"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="0.4" y2="1">
+      <stop stop-color="#425c83"/>
+      <stop offset="1" stop-color="#182e50"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0.3" y2="1">
+      <stop stop-color="#37d7c7"/>
+      <stop offset="1" stop-color="#057e86"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0.6" y2="1">
+      <stop stop-color="#7598fa"/>
+      <stop offset="1" stop-color="#4651c2"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12Z"/>
+    <g id="transfer" stroke="#102e48" stroke-width="3.5">
+      <path d="M-12-6H10L5-11M12 6H-10L-5 11"/>
+    </g>
+    <g id="page" stroke="currentColor" stroke-width="3">
+      <path d="M-26-25Q-26-32-19-32H9L26-15V25Q26 32 19 32H-19Q-26 32-26 25Z"/>
+      <path d="M9-31V-21Q9-15 15-15H25" fill="currentColor" fill-opacity=".25"/>
+    </g>
+    <g id="dot" stroke="#208e9e" stroke-width="3" fill="#d9fffa">
+      <circle r="4.5"/>
+    </g>
+  </defs>
+
+  <!-- The two source formats share one activity. Each payment follows its own path. -->
+  <g stroke-width="3">
+    <path stroke="#309eab" d="M79 62H134Q150 62 150 78V80Q150 96 166 96H222M149 155H159Q178 155 178 136V114Q178 96 196 96M217 96H237Q253 96 253 80V70Q253 54 269 54H296Q314 54 323 70L351 112"/>
+    <path stroke="#6589d9" d="M218 96H234Q253 96 253 115V131Q253 150 272 150H343"/>
+    <path stroke="#309eab" d="M538 110H581Q596 110 596 95V83Q596 68 611 68H621Q636 68 636 83V92Q636 107 651 107H677Q695 107 695 89V73Q695 55 713 55H741"/>
+    <path stroke="#6589d9" d="M547 149H603Q621 149 621 131V125Q621 107 639 107H708Q726 107 726 125V135Q726 153 744 153H795"/>
+    <path stroke="#3e9baf" stroke-width="2.5" stroke-dasharray="1 8" d="M20 62H54M62 155H121M775 55H824M842 153H869"/>
+  </g>
+  <g>
+    <use href="#dot" x="125" y="62"/>
+    <use href="#dot" x="178" y="121"/>
+    <use href="#dot" x="596" y="89"/>
+    <use href="#dot" x="726" y="135"/>
+    <use href="#dot" x="718" y="55"/>
+    <use href="#star" x="329" y="32" fill="#ffb833"/>
+    <use href="#star" x="558" y="43" fill="#27bfb2"/>
+    <use href="#star" x="692" y="170" fill="#ffb833"/>
+    <use href="#star" fill="#7991e4" transform="translate(83 116) scale(.71)"/>
+    <circle cx="191" cy="44" r="4" fill="#ff9162"/>
+    <circle cx="228" cy="170" r="5" fill="#26b9b3"/>
+    <circle cx="618" cy="34" r="4" fill="#7495f7"/>
+    <circle cx="832" cy="98" r="5" fill="#22b2ac"/>
+  </g>
+
+  <!-- Publications, activity and disbursements -->
+  <g transform="translate(75 62) rotate(-8)" color="#118491">
+    <use href="#page" x="1" y="4" fill="#118491"/>
+    <use href="#page" fill="#e6fffa"/>
+    <path d="M-11-1L-18 6L-11 13M11-1L18 6L11 13M4-5L-4 17" stroke="#077784" stroke-width="4"/>
+  </g>
+  <g transform="translate(128 153) rotate(7)" color="#5377cf">
+    <use href="#page" y="4" fill="#5377cf"/>
+    <use href="#page" fill="#f0f5ff"/>
+    <path d="M-6-8C-17-8-7 6-18 6C-7 6-17 20-6 20M6-8C17-8 7 6 18 6C7 6 17 20 6 20" stroke="#465db9" stroke-width="4"/>
+  </g>
+  <g transform="translate(215 96)">
+    <circle r="34" fill="#7d8ef0" fill-opacity=".21"/>
+    <circle r="27.5" fill="url(#sky)" stroke="#4256b2" stroke-width="2"/>
+    <path d="M0-10V0M-12 10V4Q-12 0-8 0H8Q12 0 12 4V10" stroke="white" stroke-width="3"/>
+    <g fill="white">
+      <rect x="-6" y="-16" width="12" height="10" rx="3"/>
+      <circle cx="-12" cy="10" r="5"/>
+      <circle cx="12" cy="10" r="5"/>
+    </g>
+  </g>
+  <g stroke-width="2.5">
+    <circle cx="289" cy="54" r="20" fill="#76ebdb" stroke="#139d9c"/>
+    <circle cx="289" cy="150" r="20" fill="#ffd881" stroke="#e8932f"/>
+    <use href="#transfer" x="289" y="54"/>
+    <use href="#transfer" x="289" y="150"/>
+  </g>
+
+  <!-- Database, chart and table -->
+  <g transform="translate(658 107)" stroke="#087c88" stroke-width="3">
+    <path fill="url(#lake)" d="M-30-22H30V22A30 11 0 0 1-30 22Z"/>
+    <ellipse cy="-22" rx="30" ry="11" fill="#a2f5e9"/>
+    <path d="M-30-8A30 11 0 0 0 30-8M-30 7A30 11 0 0 0 30 7"/>
+    <path d="M-19-6L-16-5M-19 9L-16 10M-19 23L-16 24" stroke="#dafffb"/>
+  </g>
+  <g transform="translate(757 53)">
+    <rect x="-30" y="-29" width="66" height="60" rx="13" fill="#edf5ff" stroke="#5873bd" stroke-width="3"/>
+    <rect x="-18" y="0" width="10" height="16" rx="3" fill="#f97839"/>
+    <rect x="-2" y="-10" width="10" height="26" rx="3" fill="#637de3"/>
+    <rect x="14" y="-19" width="10" height="35" rx="3" fill="#0ba798"/>
+  </g>
+  <g transform="translate(799 150)" stroke="#5675c3" stroke-width="3">
+    <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#f0f5ff"/>
+    <path d="M-34-10V-18Q-34-26-26-26H26Q34-26 34-18V-10Z" fill="url(#sky)"/>
+    <path d="M-33 8H34M-10-10V26M12-10V26"/>
+    <path d="M-25-1H-19M-25 17H-19" stroke="#119b96" stroke-width="5"/>
+  </g>
+
+  <!-- Ferris at the keyboard -->
+  <ellipse cx="444" cy="198" rx="126" ry="8" fill="#52759b" opacity=".18"/>
+  <g transform="translate(316 3) scale(.214)" fill="#171422">
+    <g transform="matrix(1,0,0,1,597.344,637.02)"><path d="M0,-279.559C-121.238,-279.559 -231.39,-264.983 -312.939,-241.23L-312.939,-38.329C-231.39,-14.575 -121.238,0 0,0C138.76,0 262.987,-19.092 346.431,-49.186L346.431,-230.37C262.987,-260.465 138.76,-279.559 0,-279.559" fill="rgb(165,43,0)"/></g>
+    <g transform="matrix(1,0,0,1,1068.75,575.642)"><path d="M0,-53.32L-14.211,-82.761C-14.138,-83.879 -14.08,-84.998 -14.08,-86.121C-14.08,-119.496 -48.786,-150.256 -107.177,-174.883L-107.177,2.643C-79.932,-8.849 -57.829,-21.674 -42.021,-35.482C-46.673,-16.775 -62.585,21.071 -75.271,47.686C-96.121,85.752 -103.671,118.889 -102.703,120.53C-102.086,121.563 -94.973,110.59 -84.484,92.809C-60.074,58.028 -13.82,-8.373 -4.575,-25.287C5.897,-44.461 0,-53.32 0,-53.32" fill="rgb(165,43,0)"/></g>
+    <g transform="matrix(1,0,0,1,149.064,591.421)"><path d="M0,-99.954C0,-93.526 1.293,-87.194 3.788,-80.985L-4.723,-65.835C-4.723,-65.835 -11.541,-56.989 0.465,-38.327C11.055,-21.872 64.1,42.54 92.097,76.271C104.123,93.564 112.276,104.216 112.99,103.187C114.114,101.554 105.514,69.087 81.631,32.046C70.487,12.151 57.177,-14.206 49.189,-33.675C71.492,-19.559 100.672,-6.755 135.341,4.265L135.341,-204.17C51.797,-177.622 0,-140.737 0,-99.954" fill="rgb(165,43,0)"/></g>
+    <g transform="matrix(-65.8097,-752.207,-752.207,65.8097,621.707,796.312)"><path d="M0.991,-0.034L0.933,0.008C0.933,0.014 0.933,0.02 0.933,0.026L0.99,0.069C0.996,0.073 0.999,0.08 0.998,0.087C0.997,0.094 0.992,0.1 0.986,0.103L0.92,0.133C0.919,0.139 0.918,0.145 0.916,0.15L0.964,0.203C0.968,0.208 0.97,0.216 0.968,0.222C0.965,0.229 0.96,0.234 0.953,0.236L0.882,0.254C0.88,0.259 0.877,0.264 0.875,0.27L0.91,0.33C0.914,0.336 0.914,0.344 0.91,0.35C0.907,0.356 0.9,0.36 0.893,0.361L0.82,0.365C0.817,0.369 0.813,0.374 0.81,0.379L0.832,0.445C0.835,0.452 0.833,0.459 0.828,0.465C0.824,0.47 0.816,0.473 0.809,0.472L0.737,0.462C0.733,0.466 0.729,0.47 0.724,0.474L0.733,0.544C0.734,0.551 0.731,0.558 0.725,0.562C0.719,0.566 0.711,0.568 0.704,0.565L0.636,0.542C0.631,0.546 0.626,0.549 0.621,0.552L0.615,0.621C0.615,0.629 0.61,0.635 0.604,0.638C0.597,0.641 0.589,0.641 0.583,0.638L0.521,0.602C0.52,0.603 0.519,0.603 0.518,0.603L0.406,0.729C0.406,0.729 0.394,0.747 0.359,0.725C0.329,0.705 0.206,0.599 0.141,0.543C0.109,0.52 0.089,0.504 0.09,0.502C0.093,0.499 0.149,0.509 0.217,0.554C0.278,0.588 0.371,0.631 0.38,0.619C0.38,0.619 0.396,0.604 0.406,0.575C0.406,0.575 0.406,0.575 0.406,0.575C0.407,0.576 0.407,0.576 0.406,0.575C0.406,0.575 0.091,0.024 0.305,-0.531C0.311,-0.593 0.275,-0.627 0.275,-0.627C0.266,-0.639 0.178,-0.598 0.12,-0.566C0.055,-0.523 0.002,-0.513 0,-0.516C-0.001,-0.518 0.018,-0.533 0.049,-0.555C0.11,-0.608 0.227,-0.707 0.256,-0.726C0.289,-0.748 0.301,-0.73 0.301,-0.73L0.402,-0.615C0.406,-0.614 0.41,-0.613 0.415,-0.613L0.47,-0.658C0.475,-0.663 0.483,-0.664 0.49,-0.662C0.497,-0.66 0.502,-0.655 0.504,-0.648L0.522,-0.58C0.527,-0.578 0.533,-0.576 0.538,-0.574L0.602,-0.608C0.608,-0.612 0.616,-0.612 0.623,-0.608C0.629,-0.605 0.633,-0.599 0.633,-0.592L0.637,-0.522C0.642,-0.519 0.647,-0.515 0.652,-0.512L0.721,-0.534C0.728,-0.536 0.736,-0.535 0.741,-0.531C0.747,-0.526 0.75,-0.519 0.749,-0.512L0.738,-0.443C0.742,-0.439 0.746,-0.435 0.751,-0.431L0.823,-0.439C0.83,-0.44 0.837,-0.437 0.842,-0.432C0.847,-0.426 0.848,-0.419 0.845,-0.412L0.821,-0.347C0.824,-0.342 0.828,-0.337 0.831,-0.332L0.903,-0.327C0.911,-0.327 0.917,-0.322 0.92,-0.316C0.924,-0.31 0.924,-0.302 0.92,-0.296L0.883,-0.236C0.885,-0.231 0.887,-0.226 0.889,-0.22L0.959,-0.202C0.966,-0.2 0.972,-0.195 0.974,-0.188C0.976,-0.181 0.974,-0.174 0.969,-0.168L0.92,-0.116C0.921,-0.111 0.923,-0.105 0.924,-0.099L0.988,-0.068C0.995,-0.065 0.999,-0.059 1,-0.052C1.001,-0.045 0.997,-0.038 0.991,-0.034ZM0.406,0.575C0.406,0.575 0.406,0.575 0.406,0.575C0.406,0.575 0.406,0.575 0.406,0.575Z" fill="url(#shell)"/></g>
+    <g transform="translate(18)"><g transform="matrix(1,0,0,1,677.392,509.61)"><path d="M0,-92.063C0,-92.063 43.486,-139.678 86.974,-92.063C86.974,-92.063 121.144,-28.571 86.974,3.171C86.974,3.171 31.062,47.615 0,3.171C0,3.171 -37.275,-31.75 0,-92.063"/></g><g transform="matrix(1,0,0,1,727.738,435.209)"><path d="M0,0.002C0,18.543 -10.93,33.574 -24.408,33.574C-37.885,33.574 -48.814,18.543 -48.814,0.002C-48.814,-18.539 -37.885,-33.572 -24.408,-33.572C-10.93,-33.572 0,-18.539 0,0.002" fill="white"/></g></g>
+    <g transform="translate(-18)"><g transform="matrix(1,0,0,1,483.3,502.984)"><path d="M0,-98.439C0,-98.439 74.596,-131.467 94.956,-57.748C94.956,-57.748 116.283,28.178 33.697,33.028C33.697,33.028 -71.613,12.745 0,-98.439"/></g><g transform="matrix(1,0,0,1,520.766,436.428)"><path d="M0,0C0,19.119 -11.27,34.627 -25.173,34.627C-39.071,34.627 -50.344,19.119 -50.344,0C-50.344,-19.124 -39.071,-34.627 -25.173,-34.627C-11.27,-34.627 0,-19.124 0,0" fill="white"/></g></g>
+  </g>
+  <path d="M438 111Q444 118 450 111" stroke="#672311" stroke-width="3.5"/>
+  <path d="M400 110H405M484 110H489" stroke="#ffb578" stroke-width="5"/>
+  <path d="M339 174H549L530 190H358Z" fill="#8fabc3" stroke="#466087" stroke-width="2"/>
+  <path d="M346 178H542M352 183H536" stroke="#203c5c" stroke-dasharray="5 4" stroke-width="3"/>
+  <g id="pincer">
+    <path d="M340 128Q330 153 349 163" stroke="#b73609" stroke-width="9"/>
+    <path d="M344 148C356 136 372 142 378 156L354 159Q363 171 375 173C365 187 345 176 340 163Q337 154 344 148Z" fill="url(#arm)"/>
+    <path d="M348 149Q356 142 366 149" stroke="#ffab54" stroke-width="3"/>
+  </g>
+  <use href="#pincer" transform="translate(888) scale(-1 1)"/>
+
+  <!-- Laptop with a miniature activity diagram -->
+  <path d="M386 124H502Q511 124 509 134L501 188H387L379 134Q377 124 386 124Z" fill="url(#lid)" stroke="#8ba9c9" stroke-width="2.5"/>
+  <path d="M385 136L384 132Q384 129 388 129H431" stroke="#b5d8ec" stroke-width="2" opacity=".58"/>
+  <g stroke="#74e7d2" stroke-width="3">
+    <path d="M444 150L433 163H455Z"/>
+    <g fill="#fff" stroke="#29476c" stroke-width="2">
+      <circle cx="444" cy="149" r="6" fill="#ffc45b"/>
+      <circle cx="432" cy="164" r="6" fill="#73f0da"/>
+      <circle cx="456" cy="164" r="6"/>
+    </g>
+  </g>
+  <path d="M362 186H526Q532 186 531 190Q529 198 518 198H370Q359 198 357 190Q356 186 362 186Z" fill="#a9bfd4" stroke="#4d698a" stroke-width="2.5"/>
+  <path d="M360 189H528" stroke="#e8f6ff" stroke-width="3"/>
+  <path d="M428 188H460Q459 193 454 193H434Q429 193 428 188Z" fill="#577393"/>
+</svg>
