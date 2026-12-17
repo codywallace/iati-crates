@@ -17,15 +17,22 @@ Check .github/registry.toml, then sum downloads once per published ID (iati-type
   <img src="docs/assets/ferris-iati.svg" width="760" alt="Ferris at a laptop tracing XML and JSON publications through activities and transactions to tables and charts.">
 </p>
 
-**Read, validate and analyse development and humanitarian finance data in Rust.**
+**IATI Crates maps nested XML and JSON into typed Rust models for activities, transactions and organisations.**
 
-An activity reports a **GBP 100** disbursement and lists two education sectors. Join the payment to both sectors and a dashboard can show **GBP 200**. How do you [keep both sectors and count the payment once](#count-each-payment-once)?
+The [International Aid Transparency Initiative (IATI) Standard](https://iatistandard.org/en/iati-standard/) defines how organisations report development and humanitarian funding. An activity can span several countries and sectors and contain its own budgets, transactions and results. Separate organisation files cover overall expenditure and budgets for individual countries or regions.
 
-The [International Aid Transparency Initiative (IATI) Standard](https://iatistandard.org/en/iati-standard/) defines how organisations publish their plans, spending and results. IATI Crates lets you keep every sector and partner for a government aid information system, or extract just the transfers needed for a country report.
-
-**Workspace 0.2.0 is unreleased.** Use the source checkout. CI tracks `main`. Only three 0.1 packages are on crates.io. If you used the 0.1 fixed-currency strategy or had transactions with unresolved currencies, [recalculate those totals from source](docs/migration.md).
+The [Bulk Data Service](https://bulk-data.iatistandard.org/) provides JSON indexes and cached XML publications. The [Datastore API](https://docs.datastore.iatistandard.org/en/latest/api/) can return matching activities as nested JSON. Even after parsing the JSON, your application still has to interpret codes, keep repeated fields together and resolve defaults. A publisher can specify the currency on each transaction or set it once for the activity.
 
 [Quick start](#try-it-offline) · [Rust API](#read-an-activity) · [Budgets](#find-an-organisation-budget) · [Sources](#choose-a-source) · [Validation](#choose-which-records-count) · [Analytics](#count-each-payment-once) · [Crates](#choose-a-crate) · [Performance](#how-much-memory-does-it-use)
+
+## Why Rust for IATI?
+
+`iati-crates` handles the parsing and field mapping so you can reuse the same transformations across analytics pipelines and aid information management systems.
+
+- **Type safety.** Code `3` means *finalisation* in `activity-status` and *disbursement* in `transaction-type`. Use `.only(TxType::Disbursement)` to select disbursements. Passing the string `"3"` instead is a compile-time error.
+- **Error handling.** `Option` tells you whether a transaction specifies its own currency. If both the currency and the activity default are missing, `effective_currency` returns a `MissingCurrency` error through `Result`.
+- **Memory control.** Stream XML one record at a time, borrow the fields you need and drop each record as you go. [Peak memory](#how-much-memory-does-it-use) depends on record size and what you retain.
+- **Your reporting rules.** Opt into local validation or official Validator reports. Choose whether to annotate or filter records, which transactions to aggregate and how to convert currencies.
 
 ## Try it offline
 
@@ -43,13 +50,9 @@ cargo run --quiet --locked --offline \
 
 The [activity](crates/iati-crates/tests/data/wwf.xml) and [monthly rates](crates/iati-crates/tests/data/rates.json) are synthetic. The three transfers total **CNY 350,070** and **GBP 800** before conversion.
 
-### Why Rust for IATI?
-
-A transfer can sit deep inside an XML publication or a Datastore JSON response. The **financial projection** extracts typed transactions and exact decimal amounts without building a full activity tree. An `Option` distinguishes a missing field from a reported zero. A `Result` lets you handle a missing rate or a malformed file before publishing a total.
-
-Choose the **full versioned model** for repeated sectors, multilingual narratives and codelists. Rust’s ownership model lets you borrow fields without copying them. Stream a publication and drop each record as you go. [Peak memory](#how-much-memory-does-it-use) depends on record size and the state you keep. Collect small datasets when you need to revisit them.
-
 ## Read an activity
+
+For totals, the **financial projection** reads typed transactions and exact decimal amounts without building the entire activity tree. Choose the **full versioned model** when you also need repeated sectors, multilingual narratives or results indicators.
 
 In a Rust project beside this checkout, add the dependency to the existing `[dependencies]` section in `Cargo.toml`. Here `iati` is an alias for the library the workspace examples import as `iati_crates`.
 
