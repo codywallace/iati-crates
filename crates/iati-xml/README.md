@@ -10,15 +10,31 @@
 
 **Stream the financial fields of IATI activities from an XML file without retaining every activity in memory.**
 
-## Use the workspace version
+## Installation
 
-This page describes the **unreleased 0.2.0** source. The registry and docs.rs badges refer to the older 0.1 API. Review the [migration guide](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md) before using legacy totals. Use Rust 1.95 or later. From a project beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), add the following under `[dependencies]`. The default reads financial fields. Enable `schema` for projection from complete typed records. Runtime options control strictness, legacy versions and planning details.
+Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.toml`.
+
+```toml
+[dependencies]
+iati-xml = "0.2.0"
+```
+
+The default reads financial fields. Enable `schema` for projection from complete typed records. Runtime options control strictness, legacy versions and planning details.
+
+Upgrading from 0.1? Read the [migration guide](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md) and recalculate affected totals from source.
+
+<details>
+<summary>Use a local checkout</summary>
+
+If your project sits beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), use these entries under `[dependencies]` in place of the registry versions.
 
 <!-- iati:dependency -->
 ```toml
 iati_xml = { package = "iati-xml", path = "../iati-crates/crates/iati-xml" }
 ```
 <!-- /iati:dependency -->
+
+</details>
 
 ## Process a publication safely
 

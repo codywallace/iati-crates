@@ -10,15 +10,31 @@
 
 **Share typed activities, transactions and monetary amounts between readers, calculations and your own Rust code.**
 
-## Use the workspace version
+## Installation
 
-This page describes the **unreleased 0.2.0** source. The registry and docs.rs badges refer to the older 0.1 API. Review the [migration guide](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md) before using legacy totals. Use Rust 1.95 or later. From a project beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), add the following under `[dependencies]`. Disable the default `serde` feature if you do not need model serialisation.
+Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.toml`.
+
+```toml
+[dependencies]
+iati-types = "0.2.0"
+```
+
+Disable the default `serde` feature if you do not need model serialisation.
+
+Upgrading from 0.1? Read the [migration guide](https://github.com/codywallace/iati-crates/blob/main/docs/migration.md) and recalculate affected totals from source.
+
+<details>
+<summary>Use a local checkout</summary>
+
+If your project sits beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), use these entries under `[dependencies]` in place of the registry versions.
 
 <!-- iati:dependency -->
 ```toml
 iati_types = { package = "iati-types", path = "../iati-crates/crates/iati-types" }
 ```
 <!-- /iati:dependency -->
+
+</details>
 
 ## Keep one model across your pipeline
 

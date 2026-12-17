@@ -48,7 +48,10 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_registry_badges(self):
         name = "iati-fx"
-        self.assertNotIn("crates.io/crates/", w.header(name, "0.2.0", "1.95", set()))
+        first = w.header(name, "0.2.0", "1.95", set())
+        self.assertNotIn("crates.io/crates/", first)
+        self.assertNotIn("unreleased", first)
+        self.assertIn("No registry release", w.header(name, "0.2.0", "1.95", set(), root=True))
         self.assertIn("/crates/d/iati-fx", w.header(name, "0.2.0", "1.95", {name}))
         self.assertIn("0.2.0--rc.1", w.header(name, "0.2.0-rc.1", "1.95", set()))
 
