@@ -8,34 +8,153 @@
 [![No registry release](https://img.shields.io/badge/crates.io-unreleased-666666)](https://github.com/codywallace/iati-crates)
 <!-- /iati:badges -->
 
-**Stream, validate and analyse development and humanitarian finance data in Rust.** Use the [International Aid Transparency Initiative (IATI)](https://iatistandard.org/) standard to follow funding from a publisher’s XML file to a reproducible total, a Parquet dataset or a PostgreSQL database.
+[![Tested with nextest](https://img.shields.io/badge/tested%20with-nextest-007EC6)](https://nexte.st/)
+[![Combined all-time crates.io downloads across three published crates, 12,389 on 16 Dec 2026](https://img.shields.io/badge/3%20crates%20%C2%B7%20all--time%20downloads-12%2C389%20%C2%B7%2016%20Dec%202026-087e83)](#choose-a-crate)
+<!-- Refresh from GET /api/v1/crates with repeated ids[] from cargo metadata and per_page=100.
+Check .github/registry.toml, then sum downloads once per published ID (iati-types, iati-xml, iati-transform) and date the snapshot. -->
 
-How much did development partners disburse in Zambia last year? A budget describes a plan. A disbursement records a transfer. Adding the two together inflates the total. So does counting a transaction once for every sector an activity supports. IATI Crates keeps those distinctions visible from the first record to the final table. You decide which flows count, how to convert them and what to do with incomplete evidence.
+<p align="center">
+  <img src="docs/assets/ferris-iati.svg" width="760" alt="Ferris at a laptop tracing XML and JSON publications through activities and transactions to tables and charts.">
+</p>
 
-**Workspace 0.2.0 is unreleased.** The examples use this checkout. The CI badge follows `main`. Registry badges link to the three published 0.1 packages. If you used the 0.1 fixed-currency strategy or had transactions with unresolved currencies, [recalculate those totals from source](docs/migration.md).
+**Read, validate and analyse development and humanitarian finance data in Rust.**
 
-[Quick start](#try-it-offline) · [Choose a crate](#choose-a-crate) · [Validation](#choose-which-records-count) · [Performance](#how-much-memory-does-it-use) · [Contributing](#contributing)
+An activity reports a **GBP 100** disbursement and lists two education sectors. Join the payment to both sectors and a dashboard can show **GBP 200**. How do you [keep both sectors and count the payment once](#count-each-payment-once)?
+
+The [International Aid Transparency Initiative (IATI) Standard](https://iatistandard.org/en/iati-standard/) defines how organisations publish their plans, spending and results. IATI Crates lets you keep every sector and partner for a government aid information system, or extract just the transfers needed for a country report.
+
+**Workspace 0.2.0 is unreleased.** Use the source checkout. CI tracks `main`. Only three 0.1 packages are on crates.io. If you used the 0.1 fixed-currency strategy or had transactions with unresolved currencies, [recalculate those totals from source](docs/migration.md).
+
+[Quick start](#try-it-offline) · [Rust API](#read-an-activity) · [Budgets](#find-an-organisation-budget) · [Sources](#choose-a-source) · [Validation](#choose-which-records-count) · [Analytics](#count-each-payment-once) · [Crates](#choose-a-crate) · [Performance](#how-much-memory-does-it-use)
 
 ## Try it offline
 
-From the repository root, run the synthetic multi-currency example with Rust 1.95 or newer. Once Cargo has fetched dependencies, the example needs only the included files.
+How much did one activity disburse in US dollars? Run the [example](crates/iati-crates/examples/disbursements.rs) from the **repository root** with **Rust 1.95+**. Cache dependencies once with `cargo fetch --locked` if needed.
 
 ```sh
-cargo run --locked -p iati-crates --example totals -- crates/iati-crates/tests/data/wwf.xml
+d=crates/iati-crates/tests/data
+cargo run --quiet --locked --offline \
+  -p iati-crates --features fx \
+  --example disbursements -- \
+  "$d/wwf.xml" "$d/rates.json" USD
 ```
 
-Three disbursements for `XM-DEMO-MULTI` give **CNY 350,070** and **GBP 800**. To answer “How much was disbursed in USD?”, supply the rate snapshot and target currency.
+> `XM-DEMO-MULTI USD 51014.00 (3 disbursements)`
+
+The [activity](crates/iati-crates/tests/data/wwf.xml) and [monthly rates](crates/iati-crates/tests/data/rates.json) are synthetic. The three transfers total **CNY 350,070** and **GBP 800** before conversion.
+
+### Why Rust for IATI?
+
+A transfer can sit deep inside an XML publication or a Datastore JSON response. The **financial projection** extracts typed transactions and exact decimal amounts without building a full activity tree. An `Option` distinguishes a missing field from a reported zero. A `Result` lets you handle a missing rate or a malformed file before publishing a total.
+
+Choose the **full versioned model** for repeated sectors, multilingual narratives and codelists. Rust’s ownership model lets you borrow fields without copying them. Stream a publication and drop each record as you go. [Peak memory](#how-much-memory-does-it-use) depends on record size and the state you keep. Collect small datasets when you need to revisit them.
+
+## Read an activity
+
+In a Rust project beside this checkout, add the dependency to the existing `[dependencies]` section in `Cargo.toml`. Here `iati` is an alias for the library the workspace examples import as `iati_crates`.
+
+<!-- iati:dependency -->
+```toml
+[dependencies]
+iati = { package = "iati-crates", path = "../iati-crates/crates/iati-crates" }
+```
+<!-- /iati:dependency -->
+
+Copy [wwf.xml](crates/iati-crates/tests/data/wwf.xml) to `activities.xml` in your project root. In its final transaction, code `3` means disbursement. The value inherits GBP from the activity.
+
+```xml
+<transaction>
+  <transaction-type code="3" />
+  <transaction-date iso-date="2017-01-01" />
+  <value value-date="2016-03-15">800</value>
+</transaction>
+```
+
+Save this as `src/main.rs` and run `cargo run`. Borrow each `Transaction` from its `Activity`, inspect the signed `Money` value and [total disbursements by currency](crates/iati-crates/examples/totals.rs). This example requires a value date for every transfer.
+
+<!-- iati:example -->
+```rust
+use iati::{Activity, Money, TxType, transform::Totals, xml};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let payments = Totals::new().only(TxType::Disbursement);
+    for row in xml::open("activities.xml")? {
+        let activity: Activity = row?;
+        println!("{}", activity.iati_identifier);
+        for tx in &activity.transactions {
+            let money: &Money = &tx.value;
+            let default = activity.default_currency.as_ref();
+            let currency = money.effective_currency(default)?;
+            let value_date = money.value_date.ok_or("missing value date")?;
+            println!(
+                "{} {} {currency} {} {value_date}",
+                tx.code_text(), money.amount, tx.date
+            );
+        }
+        let report = payments.for_activity(&activity)?.require_complete()?;
+        for (key, amount) in report.groups {
+            println!("{} {}", key.currency, amount.text());
+        }
+    }
+    Ok(())
+}
+```
+<!-- /iati:example -->
+
+The last transfer prints `3 800 GBP 2017-01-01 2016-03-15`. Treat streamed results as provisional until the reader reaches a clean end of file and source integrity checks pass.
+
+<details>
+<summary>Read both education sectors from a full 2.03 activity</summary>
+
+Enable `schema` and read [full-activity.xml](crates/iati-crates/tests/data/full-activity.xml) into a string named `xml`. In a function returning `Result`, the [typed reader](crates/iati-crates/examples/full.rs) exposes both codes, `11110` and `11120`.
+
+```rust
+use iati::schema::{self, v203::Activities};
+
+let doc = schema::parse(xml.as_bytes(), Default::default())?;
+let activities = Activities::get(&doc).ok_or("expected IATI 2.03 activities")?;
+for activity in activities.iati_activity() {
+    for sector in activity.sector() {
+        println!("{}", sector.attr_code().as_str());
+    }
+}
+```
+
+Use `schema::visit` to stream complete records or `schema::parse_fragment` for a single activity, transaction, budget or organisation of a known version.
+
+</details>
+
+## Convert disbursements at historical rates
+
+Report by **transaction date** and price by **value date**. All three transfers fall in 2017, but the snapshot quotes units per USD for January, February and March 2016. Converting each transfer first gives **350,000 ÷ 7 + 70 ÷ 5 + 800 ÷ 0.8 = USD 51,014.00**.
+
+Add `features = ["fx"]` to the `iati` dependency and copy [rates.json](crates/iati-crates/tests/data/rates.json) beside `activities.xml`. Replace the `payments` declaration in [the Rust example](#read-an-activity).
+
+```rust
+let rates = iati::fx::Snapshot::open("rates.json")?;
+let usd = "USD".parse()?;
+let payments = Totals::new()
+    .only(TxType::Disbursement)
+    .in_currency(&usd, &rates);
+```
+
+- **Select the flow.** Keep reversals signed. Count expenditure (code `4`), budgets and planned disbursements separately.
+- **Check coverage.** Use `require_complete()` to catch incomplete totals. Investigate missing currencies and rates.
+- **Round once.** Combine unrounded results across activities. Use [display rounding](docs/migration.md#valuation-choices) for the final result.
+
+For other rate sources, enable `imf` for [historical IMF rates](crates/iati-fx/README.md) or supply a [custom provider](crates/iati-crates/examples/custom_provider.rs).
+
+<details>
+<summary>Reproduce the synthetic calculations and compare historical controls</summary>
+
+Run the [three synthetic scenarios](crates/iati-crates/tests/data/README.md) and their [independent decimal calculation](scripts/references.py) from the repository root.
 
 ```sh
-cargo run --locked -p iati-crates --features fx --example disbursements -- \
-  crates/iati-crates/tests/data/wwf.xml crates/iati-crates/tests/data/rates.json USD
+cargo test --locked -p iati-crates --features fx,validator --test references
+python3 -B scripts/references.py
 ```
 
-The [reference calculation](crates/iati-crates/tests/references.rs) gives **USD 51,014.00** under the fixture’s monthly policy. Each transaction’s `value-date` selects its rate. The transaction date determines the reporting period. The example uses invented monthly rates. Keep the snapshot and apply [display rounding](docs/migration.md#valuation-choices) only to the final total.
-
-Try all three [synthetic scenarios](crates/iati-crates/tests/data/README.md) with `cargo test --locked -p iati-crates --features fx,validator --test references`. The tests reconcile the original and annotated signed amounts before display rounding. Run `python3 -B scripts/references.py` for an independent calculation with Python’s decimal arithmetic.
-
-The following separately verified historical controls used private publisher and IMF inputs. The public tests use invented amounts with the same flow counts.
+The separately verified historical controls used private publisher and IMF inputs. The public tests use invented amounts with the same flow counts.
 
 | Historical control | Code 3 disbursements | Net USD |
 | --- | ---: | ---: |
@@ -45,41 +164,207 @@ The following separately verified historical controls used private publisher and
 
 These are controls for selected flows. The Malaria Consortium extract also contains 16 expenditures that stay outside the disbursement total.
 
-### Use the library in your own project
+</details>
 
-For a Rust project beside this checkout, add the facade under the local name `iati`. Save the Rust example as `src/main.rs`, copy the synthetic fixture to `activities.xml` in your project root and run `cargo run`.
+## Find an organisation budget
 
-<!-- iati:dependency -->
-```toml
-[dependencies]
-iati = { package = "iati-crates", path = "../iati-crates/crates/iati-crates" }
+What did an organisation commit to Zambia in 2027? The [organisation example](crates/iati-crates/examples/organisation_budgets.rs) reads a [separate publication](crates/iati-crates/tests/data/zambia-2.03.xml) from the repository root.
+
+```sh
+cargo run --locked -p iati-crates --no-default-features \
+  --features schema --example organisation_budgets
 ```
-<!-- /iati:dependency -->
 
-<!-- iati:example -->
+Given a 2.03 `Organisation` from the reader, select the exact budget period and inspect [expenditure](crates/iati-crates/examples/full.rs) separately.
+
 ```rust
-use iati::{transform, xml};
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    for item in xml::open("activities.xml")? {
-        let activity = item?;
-        let totals = transform::native_totals(&activity)?;
-        println!("{} {:?}", activity.iati_identifier, totals);
-    }
-    Ok(())
+for (_, budget) in org.country_budgets_for("ZM", "2027-01-01", "2027-12-31") {
+    println!("ZM budget {}", budget.value().text().as_str());
+}
+for spent in org.total_expenditure() {
+    println!("Expenditure {}", spent.value().text().as_str());
 }
 ```
-<!-- /iati:example -->
 
-This prints provisional results as records arrive. For a database load, stage changes until the reader reaches a clean end of file and source integrity checks pass. A malformed closing tag can invalidate an otherwise productive run.
+The **USD 250,000** budget inherits the organisation’s currency and already includes the two USD 75,000 lines. The organisation separately reported **USD 760,000** in 2025 expenditure. Keep each header separate from its breakdown and [check for overlap](docs/organisation-budgets.md#reconcile-without-multiplying-money).
 
-## Why Rust for IATI?
+<details>
+<summary>Calculate disbursements for Zambia under a country allocation policy</summary>
 
-- **Keep the meaning of each field.** Typed models preserve repeated results, multilingual narratives, currencies and dates. Explicit errors let you handle a missing rate differently from a genuine zero.
-- **Control memory and dependencies.** Rust’s ownership and borrowing rules let safe code process records without dangling references. Borrow the fields you need and drop each record as you move on. Select the financial projection for totals or the full model for nested records. Neither parsing nor arithmetic contacts an API.
-- **Make analytical decisions reproducible.** Keep native amounts, the valuation policy, source revision and validation coverage alongside the result. In a country dashboard, select matching activities before joining money to repeated sectors or issues. See the [Polars, Arrow, Parquet and PostgreSQL examples](analytics/README.md).
+Run a [separate synthetic country analysis](crates/iati-crates/examples/country.rs) from the repository root.
 
-For an aid information system, stream a publication into staging tables and reconcile it before updating a government dashboard. For research, keep an immutable source snapshot and compare reporting periods under the same currency policy. For ETL, use bounded Arrow batches and Parquet row groups to feed Polars or SQL. In-memory collection is convenient for revisiting a small dataset. A streaming reader releases each owned record when you drop it, so you can trade random access for lower peak memory.
+```sh
+cargo run --locked -p iati-crates --features finance --example country
+```
+
+A GBP 100 payment priced on its December 2019 value date and a USD 20 reversal give **USD 111.31** for 2020. The example counts an activity in full only for a single country with an absent or 100% share and no regional or transaction-level geography. A USD 500 flow on a shared activity stays **pending allocation**. A country match alone cannot allocate every transaction.
+
+</details>
+
+## Choose a source
+
+| Source | What you receive |
+| --- | --- |
+| Local XML or JSON | Reproducible input under your own limits. [Financial JSON](crates/iati-json/README.md) accepts objects, arrays and identifier maps. Use `full-json` for versioned trees and nested Datastore responses. |
+| [Bulk Data Service](crates/iati-crates/examples/bulk_stream.rs) | Publication files, including activities outside the index. Check for missing or stale copies. |
+| [Datastore API](crates/iati-crates/examples/datastore.rs) | Indexed rows matching a query. The service can omit critically invalid activities while keeping eligible siblings. |
+
+Both network examples below run inside a fallible async function. Neither makes Validator requests or adds validation filters.
+
+<details>
+<summary>Download and verify one Bulk publication</summary>
+
+Enable `bulk`. Supply a fresh directory `dir` to the anonymous [Bulk client](crates/iati-bulk/README.md). Check completion for the selected dataset before reading its XML.
+
+```rust
+use iati::bulk::{Client, Scope};
+
+let client = Client::new()?;
+let index = client.index().await?;
+let dataset = index.datasets().iter()
+    .find(|d| d.short_name == "wwf-uk-cn")
+    .ok_or("unknown dataset")?;
+let result = client.sync(&index, &dir, &[&dataset.id]).await?;
+result.require_complete(Scope::Selected)?;
+```
+
+The [streaming example](crates/iati-crates/examples/bulk_stream.rs) also enables `schema` to count transactions. This command uses the live service.
+
+```sh
+cargo run --locked -p iati-crates --features bulk,schema \
+  --example bulk_stream -- wwf-uk-cn target/wwf-new
+```
+
+</details>
+
+### Page through the Datastore
+
+Enable `datastore` and pass a Gateway key as `key`. Read at most four pages of 25 matching activities for Zambia.
+
+```rust
+let store = iati::Datastore::new(key);
+let mut pages = store.activities().country("ZM").page_size(25).pager()?;
+for _ in 0..4 {
+    let Some(page) = pages.next_page(Ok).await? else { break };
+    println!("{} activities", page.rows.len());
+}
+```
+
+See [paging and limits](docs/validation.md#search-and-page). The lower-level [datastore.rs](crates/iati-crates/examples/datastore.rs) reads `IATI_DATASTORE_API_KEY` from its process environment and uses `full-json,datastore` to inspect nested transactions and budgets. Keep keys out of logs and command arguments.
+
+## Choose which records count
+
+Use `validation` for local rules and codelists. Replay saved reports offline with `validator` or retrieve published reports with `validator-http`. Adding `with_validation` alone annotates records. **Filtering is a separate choice.**
+
+With `datastore,validator-http`, reuse `store` and a key authorised for both services. A page alone cannot prove an identifier is unique. Supply a document `id` and its `inventory`. A [complete publication scan](docs/validation.md#use-the-original-publication) with `bulk,schema,validator` builds the inventory for that revision.
+
+```rust
+use iati::validator::{Client, Detail, LookupBudget, Policy, Scope, Unknown};
+
+let mut reports = Client::new(key)?.session(Detail::Full, LookupBudget::default());
+let mut reviewed = store.activities().document(id).page_size(4)
+    .with_validation(&mut reports)
+    .inventory(&inventory)
+    .validation_policy(Scope::Activity, Policy::NoCritical)
+    .unknown(Unknown::Abort)
+    .pager()?;
+if let Some(page) = reviewed.next_page(Ok).await? {
+    println!("{:?}", page.coverage);
+}
+```
+
+This [policy](docs/validation.md#evidence-and-policy-decisions) excludes activities with critical findings. Missing or stale evidence stays unresolved, so `Abort` stops the page. Check financial eligibility separately. Submitting XML requires `validator-submit` and an explicit call.
+
+One report covered all [1,000 activities in the test publication](docs/verification-validator.md). Annotation retained **1,000**. `NoCritical` retained **985** at activity scope and **0** at document scope.
+
+Try [offline Bulk replay](crates/iati-crates/examples/bulk_reports.rs) with `bulk,validation,validator`. For live annotation, [datastore_reports.rs](crates/iati-crates/examples/datastore_reports.rs) takes the shared Gateway key from a secret manager on standard input.
+
+## Count each payment once
+
+Return to the [two-sector activity](crates/iati-crates/tests/data/full-activity.xml). The [Rust exporter](crates/iati-crates/examples/relational.rs) builds Arrow tables for nodes, fields and money, then writes separate Parquet files for the activity and [an organisation](crates/iati-crates/tests/data/full-organisation.xml). Run from the repository root with a new output directory.
+
+```sh
+cargo run --locked -p iati-crates --features analytics \
+  --example relational -- target/guide
+```
+
+<details>
+<summary>Build the Arrow tables and set up Python</summary>
+
+With `analytics`, take a parsed activity `record` and output path `dir` as in `relational.rs`. Give each occurrence a stable snapshot, dataset and ordinal.
+
+```rust
+use iati::arrow::relational::Source;
+use std::fs::File;
+
+let source = Source { snapshot: "example-v2", dataset: "activity", ordinal: 1 };
+let tables = source.tables(record, "en")?;
+let out = |name: &str| File::create_new(dir.join(format!("activity-{name}.parquet")));
+tables.write_parquet([out("nodes")?, out("fields")?, out("money")?])?;
+```
+
+From the repository root, prepare the [Python examples](analytics/README.md#full-model-tables-and-sql) and start an interpreter.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'polars==2.2.0' 'psycopg[binary]==3.3.10'
+.venv/bin/python
+```
+
+</details>
+
+### Group transfers in Polars
+
+Filter the money DataFrame to code `3` transactions before summing. This leaves out the organisation’s USD 2,000 total budget and USD 800 total expenditure, including their detail lines.
+
+```python
+import polars as pl
+
+money = pl.read_parquet("target/guide/*-money.parquet")
+totals = (
+    money.filter((pl.col("kind") == "transaction") & (pl.col("type_code") == "3"))
+    .group_by("currency")
+    .agg(pl.col("amount").sum())
+    .sort("currency")
+)
+for currency, amount in totals.iter_rows():
+    print(f"{currency} {amount:.2f}")
+```
+
+```text
+GBP 100.00
+USD -20.00
+```
+
+To filter by sector, use a **semi-join** in [Polars](analytics/relational.py) or **`EXISTS`** in [PostgreSQL](analytics/relational.sql). Match the snapshot, dataset and record ordinal. Both approaches test membership without making a copy of the payment for every sector.
+
+<details>
+<summary>Load the tables and run the same calculation in PostgreSQL</summary>
+
+Before starting Python, point libpq (`PGHOST`, `PGDATABASE`, `PGUSER`) at a **disposable PostgreSQL 16 database** with permission to create temporary tables. Continue in the Polars session above. The [loader](analytics/replay.py) and query must share a connection because the [tables and views](analytics/relational.sql) disappear on disconnect.
+
+```python
+from pathlib import Path
+import psycopg
+from analytics.replay import load_model
+
+nodes = pl.read_parquet("target/guide/*-nodes.parquet")
+fields = pl.read_parquet("target/guide/*-fields.parquet")
+with psycopg.connect("application_name=iati_check", autocommit=True) as db:
+    db.execute(Path("analytics/relational.sql").read_text())
+    load_model(db, (nodes, fields, money))
+    rows = db.execute("""
+        SELECT currency, sum(amount) AS net
+        FROM actual_disbursements
+        GROUP BY currency ORDER BY currency
+    """).fetchall()
+    for currency, amount in rows:
+        print(f"{currency} {amount:.2f}")
+```
+
+The view selects code `3` transactions. Expect the same **GBP 100.00** and **USD −20.00**. Run `.venv/bin/python analytics/relational.py target/guide 'application_name=iati_check'` to check replay, conflict rollback and sector totals.
+
+</details>
 
 ## Choose a crate
 
@@ -102,71 +387,6 @@ Use `iati-crates` for a single entry point or depend directly on any specialist.
 <!-- /iati:catalog -->
 
 The `serde` feature adds model derives. The `finance` feature combines `schema`, `xml`, `transform` and `fx`. Version 2.03 is the default. The full reader supports 2.01 and 2.02 with `legacy`. The financial reader has separate runtime options. Preserve the source bytes when you need an audit trail. XML writing is outside the current scope.
-
-### Build a country-level analysis
-
-Run a [synthetic Zambia example](crates/iati-crates/examples/country.rs) offline.
-
-```sh
-cargo run --locked -p iati-crates --features finance --example country
-```
-
-The 2020 report includes GBP 100 priced at its December 2019 value date and a USD 20 reversal, giving **USD 111.31**. A USD 500 flow on a shared activity stays **pending allocation**. The example considers only activity-level matches. It counts an activity in full only for a single country with an absent or 100% share and no region or transaction-level geography. Repeated sectors leave the money unchanged. The earlier year's transfer and an expenditure stay outside the result. These figures illustrate a policy and make no estimate of actual aid to Zambia.
-
-
-To investigate real disbursements for Zambia, query the Datastore with `activities().country("ZM")` or select matching publisher records in Bulk. Keep each activity’s source and occurrence. A country match alone does not establish that the entire amount belongs to Zambia. Decide how to handle regional or multi-country activities and report unallocated amounts separately.
-
-Select signed disbursements (code 3) for the reporting period. Keep expenditure (code 4) and planned budgets separate. Check unresolved currencies and missing rates before presenting a converted total. The [query examples](docs/validation.md#search-and-page) show how to page through results.
-
-### What did the organisation budget for Zambia in 2027?
-
-Run the [organisation example](crates/iati-crates/examples/organisation_budgets.rs) on a [synthetic publication](crates/iati-crates/tests/data/zambia-2.03.xml).
-
-```sh
-cargo run --locked -p iati-crates --no-default-features --features schema --example organisation_budgets
-```
-
-**USD 250,000.00 committed** covers 1 January to 31 December 2027. The currency comes from the organisation. The 1 October 2026 value date serves a different purpose from the budget period. The two USD 75,000 lines describe part of the same budget. Adding them to the header would overstate it by USD 150,000.
-
-Append `-- organisation.xml dataset-id immutable-revision` for local 2.03 XML. The command reports each matching header separately. It takes the identity you supply on trust. For a verified Bulk publication use [the streaming reader and occurrence keys](docs/organisation-budgets.md). An organisation publication has its own XML root. An activity’s participants and the reporting organisation index cannot answer this question.
-
-### Work with full activities and organisations
-
-Financial JSON supports single objects, arrays and identifier maps. Use `full-json` for ordered versioned trees and nested Datastore payloads. Use `schema::parse_fragment` for a single activity, transaction, budget or organisation with a known version. Use `schema::visit` to process a buffered document record by record. The [full example](crates/iati-crates/examples/full.rs) walks budgets, results and indicators, checks codes, round-trips JSON and values disbursements. Organisation budgets and expenditures stay separate from activity budgets, planned disbursements and actual flows. Merge unfinished accumulators before rounding multi-activity results. The `imf` feature adds optional historical exchange-rate acquisition.
-
-```sh
-cargo run --locked -p iati-crates --features finance,validation,full-json --example full
-cargo run --locked -p iati-crates --features fx --example custom_provider
-```
-
-### Choose which records count
-
-| Source | What you receive | When to use it |
-| --- | --- | --- |
-| [Datastore](crates/iati-crates/examples/datastore.rs) | The service’s indexed rows. A critically invalid activity can be absent while eligible siblings are present. | Search a country or identifier and page through matching records. |
-| [Bulk Data Service](crates/iati-crates/examples/bulk_stream.rs) | Cached publication files, including records outside the index. Bodies can be missing or stale. | Reconcile source coverage or apply a policy to each original occurrence. |
-| Local XML or JSON | The supplied input under the selected parser and limits. | Reproduce an analysis, test an import or process private files offline. |
-
-**Validation and filtering are opt-in.** Run local checks with `validation`. Read existing reports with `validator` or request them with `validator-http`. A lookup for one activity can reuse a publication report. Inspect that activity’s issues separately from file messages and sibling findings. A page of results alone cannot establish that an identifier is unique in a publication. An uncertain match stays unresolved. By default both sources retain all returned records subject to parsing and caller constraints, with zero Validator requests. Report enrichment alone never filters. Financial eligibility remains independent. XML submission needs both `validator-submit` and a deliberate call.
-
-In the [1,000-activity control](docs/verification-validator.md), annotation kept all 1,000 records. Activity-level `NoCritical` kept 985. The same policy at document scope kept zero. One report served the publication. See [identity, evidence and filtering](docs/validation.md) before applying thresholds.
-
-```sh
-cargo run --locked -p iati-crates --no-default-features --features bulk,validation,validator --example bulk_reports
-cargo run --locked -p iati-validator --example with_validation
-```
-
-<details>
-<summary>Fetch a publication or search the live Datastore</summary>
-
-Use a fresh destination for the [Bulk example](crates/iati-crates/examples/bulk_stream.rs). The [Datastore example](crates/iati-crates/examples/datastore.rs) expects `IATI_DATASTORE_API_KEY` in its process environment. Keep credentials out of command arguments, logs and examples. An authorised maintainer can separately run `python3 -B scripts/datastore.py --live` as described in [service verification](docs/verification-next.md).
-
-```sh
-cargo run --locked -p iati-crates --features bulk,schema --example bulk_stream -- wwf-uk-cn target/wwf-new
-cargo run --locked -p iati-crates --features full-json,datastore --example datastore
-```
-
-</details>
 
 ## How much memory does it use?
 
