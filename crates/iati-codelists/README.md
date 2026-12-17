@@ -5,20 +5,33 @@
 [![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
-[![No registry release](https://img.shields.io/badge/crates.io-unreleased-666666)](https://github.com/codywallace/iati-crates)
 <!-- /iati:badges -->
 
 **Resolve an IATI code to its label and status using the reporting version and the vocabulary selected by the publisher.**
 
-## Use the workspace version
+## Installation
 
-This page describes the **unreleased 0.2.0** source. Use Rust 1.95 or later. From a project beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), add the following under `[dependencies]`. All bundled editions are available without feature switches or network access.
+Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.toml`.
+
+```toml
+[dependencies]
+iati-codelists = "0.2.0"
+```
+
+All bundled editions are available without feature switches or network access.
+
+<details>
+<summary>Use a local checkout</summary>
+
+If your project sits beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), use these entries under `[dependencies]` in place of the registry versions.
 
 <!-- iati:dependency -->
 ```toml
 iati_codelists = { package = "iati-codelists", path = "../iati-crates/crates/iati-codelists" }
 ```
 <!-- /iati:dependency -->
+
+</details>
 
 ## Keep the original code
 

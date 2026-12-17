@@ -5,20 +5,33 @@
 [![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
-[![No registry release](https://img.shields.io/badge/crates.io-unreleased-666666)](https://github.com/codywallace/iati-crates)
 <!-- /iati:badges -->
 
 **Verify IATI Bulk Data Service archives, retain a publication inventory and synchronise the datasets you select.**
 
-## Use the workspace version
+## Installation
 
-This page describes the **unreleased 0.2.0** source. Use Rust 1.95 or later. From a project beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), add the following under `[dependencies]`. Acquisition and offline replay ship together. The crate uses Tokio and reqwest and has no feature switches. Only explicit client calls contact the service.
+Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.toml`.
+
+```toml
+[dependencies]
+iati-bulk = "0.2.0"
+```
+
+Acquisition and offline replay ship together. The crate uses Tokio and reqwest and has no feature switches. Only explicit client calls contact the service.
+
+<details>
+<summary>Use a local checkout</summary>
+
+If your project sits beside the [IATI Crates checkout](https://github.com/codywallace/iati-crates), use these entries under `[dependencies]` in place of the registry versions.
 
 <!-- iati:dependency -->
 ```toml
 iati_bulk = { package = "iati-bulk", path = "../iati-crates/crates/iati-bulk" }
 ```
 <!-- /iati:dependency -->
+
+</details>
 
 ## Inspect a local index
 

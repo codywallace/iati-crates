@@ -84,7 +84,8 @@ def header(name, version, minimum, published, *, root=False):
     ]
     if name in published:
         badges.append(registry_badges(name, published))
-    else:
+    elif root:
+        # A first release ships its own README. Keep pre-release status on the root page.
         badges.append(
             f"[![No registry release]({SHIELDS}/badge/crates.io-unreleased-666666)]({REPO})"
         )
