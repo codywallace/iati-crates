@@ -166,6 +166,54 @@ class WorkspaceTests(unittest.TestCase):
                 self.assertEqual(path.read_text(), saved)
                 self.assertEqual([p.name for p in Path(directory).iterdir()], ["registry.toml"])
 
+    def test_refresh_counts_a_package_added_to_the_list(self):
+        # A first release joins the list before any snapshot counts it.
+        grown = self.REGISTRY.replace('"iati-types"]', '"iati-types", "iati-cli"]')
+        self.assertNotEqual(grown, self.REGISTRY)
+        crates = [
+            {"id": "iati-cli", "downloads": 3, "max_stable_version": "0.3.0"},
+            {"id": "iati-fx", "downloads": 12, "max_stable_version": "0.3.0"},
+            {"id": "iati-types", "downloads": 6800, "max_stable_version": "0.3.0"},
+        ]
+
+        def offline(names):
+            raise OSError("offline")
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.toml"
+            path.write_text(grown)
+            # The earlier total no longer describes the list, so reading it fails and says what to run.
+            with self.assertRaisesRegex(ValueError, "workspace.py refresh"):
+                w.snapshot(path)
+            # A failed refresh leaves the file alone and does not claim to have kept a total.
+            with self.assertRaisesRegex(ValueError, "counts a different list and is left as it was"):
+                w.refresh(path, today=datetime.date(2027, 1, 5), fetch=offline)
+            self.assertEqual(path.read_text(), grown)
+            asked = []
+
+            def answer(names):
+                asked.append(names)
+                return {"crates": crates}
+
+            w.refresh(path, today=datetime.date(2027, 1, 5), fetch=answer)
+            self.assertEqual(asked, [["iati-cli", "iati-fx", "iati-types"]])
+            seen = w.snapshot(path)
+            self.assertEqual((seen.version, seen.date), ("0.3.0", datetime.date(2027, 1, 5)))
+            self.assertEqual(seen.downloads, {"iati-cli": 3, "iati-fx": 12, "iati-types": 6800})
+            self.assertEqual([p.name for p in Path(directory).iterdir()], ["registry.toml"])
+            # A package taken off the list is no longer counted.
+            shrunk = path.read_text().replace('"iati-types", "iati-cli"]', '"iati-types"]')
+            self.assertNotEqual(shrunk, path.read_text())
+            path.write_text(shrunk)
+            w.refresh(path, today=datetime.date(2027, 1, 6), fetch=lambda names: {"crates": crates[1:]})
+            self.assertEqual(w.snapshot(path).downloads, {"iati-fx": 12, "iati-types": 6800})
+            # A file that is broken in any other way is still refused before the network is read.
+            del asked[:]
+            path.write_text(self.REGISTRY.replace("= 11", "= -1"))
+            with self.assertRaisesRegex(ValueError, "whole numbers"):
+                w.refresh(path, today=datetime.date(2027, 1, 7), fetch=answer)
+            self.assertEqual(asked, [])
+
     def test_order_includes_optional_renamed_and_build_dependencies(self):
         p = {s: package(s) for s in ["app", "types", "model"]}
         p["app"]["dependencies"] = [dict(dep("model"), rename="m")]
