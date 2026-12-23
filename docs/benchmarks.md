@@ -1,8 +1,8 @@
 # Benchmark report
 
-Measured on 22 December 2026 against the source that followed the 0.2.0 release, before the changes that became 0.3.0. The [benchmark suite](../benchmarks/README.md) reproduces every table here, and [benchmarks/results](../benchmarks/results) holds the raw results.
+Measured on 22 and 23 December 2026. The [benchmark suite](../benchmarks/README.md) reproduces every table here, and [benchmarks/results](../benchmarks/results) holds the raw results.
 
-**Read these figures as a record of that earlier build.** It wrote stable file names, refused UTF-16 input and had no recovery for single records. The 0.3.0 release build is measured again once it is published, and each section then says which build it describes.
+**Each section says which build it describes.** The measurements of 22 December used the source that followed the 0.2.0 release, before the changes that became 0.3.0. That build wrote stable file names, refused UTF-16 input and had no recovery for single records. On 23 December the one-million-transaction comparison, the real snapshot and the first-answer journeys were repeated with 0.3.0, the journeys from the published packages and executables.
 
 This report compares IATI Crates with [IATI Tables](https://github.com/IATI/iati-tables), the [Country Development Finance Data](https://github.com/iati-data-access/data-backend) flattener and [IATI.cloud](https://github.com/zimmerman-team/IATI.cloud). Each tool read the same files and had its answer checked against independently calculated totals before any time was compared.
 
@@ -11,18 +11,21 @@ This report compares IATI Crates with [IATI Tables](https://github.com/IATI/iati
 - **Every answer was checked before any time was compared.** On synthetic publications with independently calculated totals, all four tools gave the expected answer at 100,000 and at 1,000,000 transactions. IATI Crates and IATI Tables matched to the last digit.
 - **IATI Crates did the comparable job with far less processor time.** The table gives the two sizes. Elapsed times are in the sections below.
 
-| Same job | Against | Processor time, 100,000 transactions | Processor time, 1,000,000 transactions |
-| --- | --- | ---: | ---: |
-| XML into typed PostgreSQL tables | IATI Tables | 8.0 times less | 8.3 times less |
-| XML into analysis files with US dollars by recipient and sector | CDFD flattener | 18 times less | 15 times less |
-| XML into a running query server | IATI.cloud | 22 times less | 23 times less |
+| Same job | Against | Processor time, 100,000 transactions | Processor time, 1,000,000 transactions | The same with 0.3.0 |
+| --- | --- | ---: | ---: | ---: |
+| XML into typed PostgreSQL tables | IATI Tables | 8.0 times less | 8.3 times less | 7.1 times less |
+| XML into analysis files with US dollars by recipient and sector | CDFD flattener | 18 times less | 15 times less | 12 times less |
+| XML into a running query server | IATI.cloud | 22 times less | 23 times less | 25 times less |
 
-- **Elapsed time depends on the route.** Writing files was 118 to 150 times faster than the flattener, mostly because IATI Crates used twelve cores. Loading PostgreSQL was 3.5 to 4.1 times faster than IATI Tables, and that figure moved with the machine, because the database does most of the waiting.
-- **Without a database the first answer is immediate.** `iati totals` read a million transactions of XML in 0.27 s and a real 12 GB snapshot in about 9 s with 209 MB of memory. An unchanged dataset is recognised by checksum, in 0.1 s for a million transactions and 3.3 s for the snapshot, and nothing is counted twice.
-- **On real publications the tools agree where they read the same records.** On a 327-publication sample, IATI Tables matched IATI Crates on all 365,419 transactions in the 314 files both accepted. The flattener matched on every activity it wrote. The differences were about which records each tool accepts.
-- **IATI Crates is behind in several ways.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster than those tables. It refuses 4% of real publications whole, mostly version 1 files that IATI Tables and IATI.cloud read. It has no hosted service. It has no released executable, so a first answer costs a compile. [The list](#where-iati-crates-is-behind) is longer.
-- **A first correct answer took 39 to 45 s from a machine without Rust**, against a target of five minutes. With a built executable it took 0.13 to 0.16 s, which is the route to one minute on any machine.
-- **Two builds were measured.** The 100,000 transaction run, the real snapshot and the real-publication sample used the final build. The 1,000,000 transaction run and the first-query journeys used the build before the last review fixes. Run side by side on the regression workloads, the final build used 1 to 3% more processor time than that one.
+- **The ratios move with the machine.** A second 0.3.0 run under heavy load gave 8.1, 20 and 20. The comparators' processor time rose with the load and IATI Crates' did not. Read each ratio as a range: 7 to 8, 12 to 20 and 20 to 25.
+- **Elapsed time depends on the route.** Writing files was 118 to 150 times faster than the flattener, and 121 times with 0.3.0, mostly because IATI Crates used twelve cores. Loading PostgreSQL was 3.5 to 4.1 times faster than IATI Tables, and 3.1 times with 0.3.0. That figure moves most, because the database does most of the waiting.
+- **0.3.0 costs what the earlier build cost.** On the same million transactions each command that needs no server used between 0.97 and 1.02 times the earlier build's processor time. The released executable and a local build of the same source wrote identical files.
+- **Without a database the first answer is immediate.** `iati totals` read a million transactions of XML in 0.27 s, 0.22 s with 0.3.0, and a real 12 GB snapshot in about 9 s with 209 MB of memory. An unchanged dataset is recognised by checksum, in 0.1 s for a million transactions and 3.3 s for the snapshot, and nothing is counted twice.
+- **On real publications the grouped answers agree where the tools read the same files.** On a 327-publication sample, IATI Tables and IATI Crates counted the same 365,419 transactions in the 314 files both accepted, group by group across 748 groups of type, year and currency. 734 of those sums were identical and 14 differed by at most 7 × 10⁻¹⁰. IATI Tables and IATI.cloud also loaded 447 transactions from files that IATI Crates refused. The flattener's sums matched for every activity it wrote. These compare grouped counts and sums. None of them compares one transaction with another.
+- **IATI Crates is behind in several ways.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster than those tables. It refuses 3.6% of real publications whole, mostly version 1 files that IATI Tables and IATI.cloud read. It has no hosted service. Its executables carry no vendor signature and its wheels are on no package index. [The list](#where-iati-crates-is-behind) is longer.
+- **From the public 0.3.0 release, a first correct answer took under eight seconds without a compiler** on Linux, macOS and Windows: 0.3 to 1.5 s from the archive, 2.0 to 7.6 s with pip and 0.3 to 1.5 s with uvx, each including the download and its checksum. The targets are five minutes and, later, one minute.
+- **`cargo install iati-cli` is the slow route.** It took 33 and 43 s on the laptop used here and 59 to 415 s on GitHub's hosted runners. It met five minutes on four of the five runner types and missed it on the Intel macOS runner in both runs.
+- **Three builds were measured.** With the source before 0.3.0, the 100,000 transaction run, the first real snapshot table and the real-publication sample used the final build of 22 December, and the first 1,000,000 transaction run and the first-query journeys used the build before its last review fixes. Run side by side on the regression workloads, those two differed by 1 to 3% in processor time. Everything dated 23 December used 0.3.0.
 
 ## How to read the numbers
 
@@ -233,6 +236,87 @@ Ten times the data cost the Parquet readers three to seven times the repeat time
 | `crates-refresh` | 0.08 s | One publication's files replaced, 199 left alone. Revised totals exact. `iati verify` matched 1,000 files and 4,687,641 rows. |
 | `iati-cloud-refresh` | 6.0 s, from 4.5 to 10.6 | The changed dataset indexed again. Revised totals within 1.3 × 10⁻⁶. |
 
+## 1,000,000 transactions with 0.3.0
+
+The same two hundred publications, measured again on 23 December 2026 with a `dist` build of the 0.3.0 release source made on this machine. Three measured rounds after one warm-up. Everything above this section describes the earlier build.
+
+**The comparison was run twice, and both runs are kept.** During the first, another workload held the load average between 16 and 20, and most elapsed times roughly doubled. The second began at a load average of 3.3 and is the one tabulated here. [M-0.3.0](../benchmarks/results/M-0.3.0) holds its raw results and [M-0.3.0-loaded](../benchmarks/results/M-0.3.0-loaded) holds the first run's.
+
+| Command | Median s | Range s | Processor s | Processor s per million | Peak process MB | Process tree MB | Servers MB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `crates-totals` | 0.223 | 0.220 to 0.263 | 2.38 | 2.4 | 50 | 50 |  |
+| `crates-export` | 0.559 | 0.524 to 0.599 | 5.18 | 5.2 | 230 | 230 |  |
+| `crates-export-priced` | 0.839 | 0.812 to 0.886 | 8.29 | 8.3 | 281 | 281 |  |
+| `crates-export-full` | 1.629 | 1.615 to 1.655 | 16.96 | 17.0 | 365 | 363 |  |
+| `crates-postgres` | 49.346 | 33.156 to 50.788 | 52.96 | 53.0 | 618 | 615 | 965 |
+| `crates-replay` | 0.078 | 0.071 to 0.093 | 0.54 | 0.5 | 33 |  |  |
+| `crates-refresh` | 0.082 | 0.081 to 0.090 | 0.55 | 0.6 | 54 |  |  |
+| `iati-tables` | 155.224 | 139.388 to 193.318 | 374.07 | 374.1 | 192 | 670 | 1,436 |
+| `cdfd-flatten` | 101.299 | 100.338 to 144.123 | 103.52 | 103.5 | 148 | 151 |  |
+| `iati-cloud-index` | 201.885 | 190.917 to 253.492 | 1314.41 | 1314.4 | 164 | 4,387 | 3,267 |
+| `iati-cloud-refresh` | 4.436 | 3.406 to 5.893 | 4.62 | 4.6 | 156 | 427 | 3,221 |
+
+The load average was 3.3 before and 17.7 after. Sampled each minute, it was between 3 and 13 for most of the run and rose to between 19 and 36 once in each round, while IATI.cloud indexed with twelve workers.
+
+### Like for like with 0.3.0
+
+| Work | IATI Crates | Comparator | Elapsed | Processor time | In the loaded run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| XML into typed PostgreSQL tables | 49.3 s | IATI Tables, 155 s | 3.1 times faster | 53.0 s against 374 s, 7.1 times less | 2.7 times faster, 8.1 times less |
+| XML into analysis files with US dollars by recipient and sector | 0.84 s | CDFD flattener, 101 s | 121 times faster | 8.3 s against 104 s, 12 times less | 204 times faster, 20 times less |
+| XML into a running query server | 49.3 s | IATI.cloud, 202 s | 4.1 times faster | 53.0 s against 1,314 s, 25 times less | 2.3 times faster, 20 times less |
+
+- **Every answer was checked again in both runs, and every check passed.** The groups and counts are those of [the checks above](#the-checks-at-this-size). The largest differences were 0 for IATI Crates from XML, in the three engines and in PostgreSQL, and for IATI Tables. They were 1.3 × 10⁻¹⁰ and 3.3 × 10⁻⁹ for the converted totals, 3.3 × 10⁻⁹ for the flattener, and 1.6 × 10⁻⁶ for IATI.cloud's sums on exact counts, 1.7 × 10⁻⁶ after the changed publication.
+- **0.3.0 costs what the earlier build cost.** Each IATI Crates command that needs no server used between 0.97 and 1.02 times the processor time of the first one-million-transaction run, and between 0.96 and 1.08 times in the loaded run. Median elapsed times were 0.22 s against 0.27 s for totals, 0.56 s for the export in both, 0.84 s for the priced export in both and 1.63 s against 1.76 s with the full model.
+- **Load moved the comparators' processor time as well as everyone's elapsed time.** IATI Tables used 374 processor seconds in this run and 554 in the loaded one, the flattener 104 and 167, and IATI.cloud 1,314 and 1,379. The priced export used 8.3 and 8.2. The suite does not show why. Across the three one-million-transaction runs in this report the processor-time ratios were 7.1 to 8.3 for PostgreSQL tables, 12 to 20 for analysis files and 20 to 25 for a query server.
+- **The elapsed lead over IATI Tables was 3.1 times, where the earlier run showed 4.1.** Both tools were faster on the quieter machine, and IATI Tables gained more: 155 s against 217 s, where the PostgreSQL route took 49 s against 53 s. The database still sets the pace of that route. Reading the XML and writing the files took under two seconds of the 49.
+- **A refresh costs the same.** An unchanged dataset was recognised in 0.08 s. With one publication changed, its files were replaced in 0.08 s and 199 publications were left alone. IATI.cloud indexed the changed dataset again in 4.4 s.
+
+### Scope, processes and storage
+
+The tools were timed doing their own whole job. They do not answer the same range of questions, use the same number of processes or keep the same things.
+
+| Timed command | Processes | Question checked | Left on disk |
+| --- | --- | --- | ---: |
+| `crates-export` and its priced and full variants | One process on twelve threads | Every transaction type with counts: 450 groups of type, year and currency | 72 MB, 152 MB priced, 210 MB with the full model |
+| `crates-postgres` | The same export, then a loader on four connections | The same 450 groups, in SQL | 5.5 GB in 17,984,475 rows |
+| `iati-tables` | Five processes, its default, and PostgreSQL | The same 450 groups, in SQL | 0.93 GB in about 4,750,000 rows |
+| `cdfd-flatten` | One process | Types 1 to 4, sums only: 360 groups. Its rows cannot count transactions | 2.4 GB of CSV |
+| `iati-cloud-index` | Twelve workers, Solr and MongoDB | Disbursements only: 90 groups | 0.8 to 1.0 GB of index |
+
+- **Only two tools answered the whole question.** IATI Crates and IATI Tables gave every transaction type with counts. The flattener's check covers four types and cannot count. IATI.cloud's covers disbursements. No tool was asked to do less work because its check read less.
+- **Elapsed time rewards processes and processor time does not.** The flattener's one process is why the elapsed ratio against it is ten times its processor-time ratio. Both columns are given for that reason.
+- **The PostgreSQL route trades disk space for the complete model.** Of its 5.5 GB, 2.6 GB is the full model in `nodes`, `fields` and `money`: one row for every element and value, which IATI Tables does not keep in that form. The other tables hold 2.9 GB, of which 1.4 GB is the index on each row's key. Without the full model the rows are still three times the size of IATI Tables' 0.93 GB, because every share of a transaction by sector and by recipient is a keyed row of its own. Someone who needs totals should read the 72 MB of Parquet and load nothing.
+- **The flattener's CSV holds 2.42 GB in every run.** The 2.9 GB in the earlier table was the space the file system had allocated when that run was measured. The same files took 2.4 GB when measured again a day later.
+
+### Asking the question with 0.3.0
+
+The same engines and servers as [above](#asking-the-question-at-this-size).
+
+| Where the data sits | First query | Repeat, median of 20 | Repeat in the loaded run |
+| --- | ---: | ---: | ---: |
+| Parquet files, DuckDB | 139 ms | 11.2 ms | 13.9 ms |
+| Parquet files, Polars | 152 ms | 6.6 ms | 8.5 ms |
+| Parquet files, PyArrow | 198 ms | 19.2 ms | 26.4 ms |
+| PostgreSQL, loaded by IATI Crates | 291 ms | 216 ms | 453 ms |
+| PostgreSQL, loaded by IATI Tables | | 264 ms | 793 ms |
+| Solr, indexed by IATI.cloud, disbursements only | 91 ms | 47.5 ms | 61.9 ms |
+
+The order is unchanged. The Parquet files answer fastest and need no server, and Solr answers a repeated server query faster than the PostgreSQL rows that IATI Crates loaded. Under load the PostgreSQL queries slowed two to three times and the others by a quarter to two fifths.
+
+### The released executable on the same corpus
+
+The comparison used a local build, so the released Apple silicon executable was run beside it afterwards. [M-0.3.0-released](../benchmarks/results/M-0.3.0-released) holds five rounds in rotating order, at a load average of 7 to 17.
+
+| Command | Released executable | Local build | Processor s, released and local |
+| --- | ---: | ---: | ---: |
+| `iati totals` | 0.235 s | 0.231 s | 2.42 and 2.38 |
+| `iati export` | 0.587 s | 0.581 s | 5.14 and 5.24 |
+| The same, priced | 0.906 s | 0.883 s | 8.29 and 8.31 |
+| The same, with the full model | 1.783 s | 1.744 s | 16.97 and 17.02 |
+
+Both wrote the same totals, byte for byte, and the same content-named files in each export. [The regression check](#a-regression-check), run on the released executable, gave 0.97 to 1.02 times the baseline's processor time and 1.01 to 1.07 times its memory.
+
 ## A real snapshot
 
 The [Bulk Data Service](https://bulk-data.iatistandard.org/) snapshot used here holds 13,057 publications in 12 GB of XML. Its archive, `iati-data.zip`, was last modified on 22 December 2026 at 05:35 UTC, is 792,714,756 bytes and has the SHA-256 `ba0f7170043f319e0c9d25db3fa46aaec52b5244c53d335797b5fd762c365ecc`. Only IATI Crates was run on all of it, so this section contains no comparison. The [next section](#real-publications-do-the-tools-agree) runs all four tools on a sample of it.
@@ -281,6 +365,7 @@ These runs used the 0.3.0 source on 23 December 2026, one run of each command. T
 - **`--skip-invalid-records` leaves out 323 records and reads 84 more publications in part.** 382 are still refused. The totals gain 3,450 activities and 43,376 transactions. The command exits with 3, and an export records `omitted_records: 323` and stays `"complete": false`.
 - **By recipient, the amounts equal an earlier build's.** Added over code list and basis, all 30,932 groups by type, year, recipient and currency carry the same amounts as that build wrote. The 31,248 rows are 61 more than the table above reports. In 61 pairs of year and currency, payments with no declared recipient and payments whose recipients could not be resolved now have a row each, named in the `basis` column.
 - **The export costs a little more than before.** Each export now writes files under new names and lists them in the manifest, which is 32 MB for this snapshot. Recognising an unchanged dataset took 3.6 s against 3.3 s, and verifying took 0.95 s against 0.55 s. Both read that manifest.
+- **The released executable reproduces these answers.** The public Apple silicon executable wrote the same bytes as this table's four `iati totals` rows and named the same refused publications. Its export has the same 52,746 files, each with the same name, checksum and row count. The totals took 9.0 to 9.4 s each and the export 24.0 s, at a load average of 6 to 22.
 
 ## Real publications: do the tools agree?
 
@@ -291,12 +376,12 @@ Real data has no independently calculated answer, so this section shows agreemen
 | Compared with `iati totals` | Scope | Compared | Result |
 | --- | --- | ---: | --- |
 | IATI Tables | The 314 publications both accepted | 748 groups | Every count equal, 365,419 transactions. 734 sums identical and 14 within 7 × 10⁻¹⁰ |
-| IATI Tables | All 327 | 770 groups | 730 identical. 4 groups and 22 more groups hold 447 transactions from files IATI Crates refused |
+| IATI Tables | All 327 | 770 groups | 730 identical and 14 with the small differences in the row above. 4 shared groups and 22 further groups hold 447 transactions from files IATI Crates refused |
 | CDFD flattener, types 1 to 4 | The 20,841 activities it wrote rows for | 77,653 sums by activity, type, year and currency | All equal within 10⁻⁶ |
 | CDFD flattener, types 1 to 4 | All 23,231 activities | 585 groups | 362 equal within 10⁻⁶, 118 different and 105 absent, because it left out 2,390 activities with 15,648 transactions |
 | IATI.cloud, disbursements | All 327 | 175 groups | 174 equal in count and within 10⁻¹² of the amount. One holds three transactions from a file IATI Crates refused |
 
-- **Where two tools read the same record, they agree.** No difference in this sample comes from arithmetic on a shared record. Every difference is about which records a tool accepts.
+- **Three results, kept apart.** *Counts:* for the 314 publications both tools accepted, each of the 748 groups holds the same number of transactions in IATI Tables and in IATI Crates, 365,419 in all. *Sums:* 734 of those groups have identical sums and 14 differ by at most 7 × 10⁻¹⁰, because the two tools keep different digits of the same published amounts, as described below. *Coverage:* 447 further transactions are in files that IATI Crates refused and the other two tools loaded. Equal counts and sums for a group do not show that each transaction in it was read identically, and no transaction was compared with its counterpart.
 - **IATI Crates answers less of the corpus, and says so.** IATI Tables and IATI.cloud each loaded 447 transactions from eight of the thirteen refused files. Seven are version 1 and one has no version attribute. IATI Tables translated their type codes and shows 396 without a currency and 45 without a type or a date. IATI.cloud kept the version 1 codes, such as `D` for a disbursement, so a query for type 3 does not find them.
 - **The flattener answers a narrower question.** It writes rows for activities it can place. It left out 1,299 activities in one publication that it abandoned on a currency its rates do not hold (`MRO`), 719 with no recipient on the activity, 360 with a region and no country, and 12 others. IATI Crates totals all of them and reports the unplaced ones as `(undeclared)` under `--by recipient`.
 - **IATI Crates keeps the published digits.** Eleven of the fourteen small differences come from one publication with 53 amounts such as `1190600.6799999999`. IATI Crates sums the text as published. IATI Tables stores `1190600.68`. The other three come from IATI Crates rounding to twelve decimal places, where it keeps the published text in `exact_amount`.
@@ -343,7 +428,7 @@ It is not part of `scripts/dev.sh`, because a timing check on a shared machine w
 
 | Tool | To run it yourself |
 | --- | --- |
-| IATI Crates | One 9.3 MB executable. No server. An analyst adds DuckDB or Polars if they want SQL or dataframes. |
+| IATI Crates | One executable of 11 to 15 MB, a 4 MB download. No server. An analyst adds DuckDB or Polars if they want SQL or dataframes. |
 | IATI Tables | A Python environment of 65 packages and a PostgreSQL server |
 | CDFD flattener | A Python environment of 58 packages and a local copy of its reference data |
 | IATI.cloud | A Python environment of 78 packages, Solr, a Java runtime and MongoDB. Its servers held about 2.2 GB of memory between runs. |
@@ -352,16 +437,17 @@ These are the local installations the suite built. Each of the three projects al
 
 ## Where IATI Crates is behind
 
-- **PostgreSQL footprint.** 544 MB against 95 MB for IATI Tables at 100,000 transactions, and 5.5 GB against 0.9 GB at a million. The generic full-model tables are the cause.
-- **PostgreSQL loading is its slowest step** and far slower than its own Parquet export. At a million transactions it took 51 of the route's 53 seconds. At 100,000 its elapsed time ranged from 2.2 to 9.6 s between runs on this machine. Most people querying files will never need it.
+- **PostgreSQL footprint.** 544 MB against 95 MB for IATI Tables at 100,000 transactions, and 5.5 GB against 0.9 GB at a million. The full-model tables are 2.6 GB of that, and the rest is still three times IATI Tables' size.
+- **PostgreSQL loading is its slowest step** and far slower than its own Parquet export. At a million transactions it took 48 to 51 of the route's 49 to 53 seconds. At 100,000 its elapsed time ranged from 2.2 to 9.6 s between runs on this machine. Most people querying files will never need it.
 - **Memory during export.** It parses twelve files at once and used 242 MB where the single-process flattener used 148 MB. `--jobs` trades time for memory.
-- **Repeated queries on a server.** IATI.cloud's Solr index answered in 7.1 ms against 15.8 ms for the PostgreSQL rows IATI Crates loaded, and in 67 ms against 241 ms at a million transactions. The Parquet files answered faster than either server at both sizes, but only after a session had opened them.
-- **Strictness on real data.** A publication with one unusable record is refused whole. 4% of a real snapshot is left out, and each file is named with its reason. On a sample the other tools loaded 447 transactions, 0.12%, that IATI Crates left out.
-- **UTF-16.** The reader refuses 53 real files that are valid UTF-16. They hold 246 activities and no transactions.
-- **White space in codes.** A type code published as `3 ` is kept apart from `3`. 280 real transactions are affected.
+- **Repeated queries on a server.** IATI.cloud's Solr index answered in 7.1 ms against 15.8 ms for the PostgreSQL rows IATI Crates loaded, and in 48 to 67 ms against 216 to 453 ms at a million transactions. The Parquet files answered faster than either server at both sizes, but only after a session had opened them.
+- **Strictness on real data.** A publication with one unusable record is refused whole unless `--skip-invalid-records` is given. With 0.3.0, 3.6% of a real snapshot is left out by default and 2.9% with that option, and each file is named with its reason. On a sample the other tools loaded 447 transactions, 0.12%, that IATI Crates left out.
+- **Version 1 files.** 363 of the 466 refused publications are version 1, which IATI Tables and IATI.cloud read.
+- **White space in codes.** A type code published as `3 ` stays apart from `3` unless `--codes trimmed` is given. The run reports how many: 280 transactions on the real snapshot.
 - **No hosted service, search or dashboard.** The other three projects each provide one.
-- **No released executable.** Until there is one, the first answer costs a Rust install and a compile.
-- **Tested on one platform.**
+- **No signed executable and no package index.** The released programs carry checksums and build provenance and no vendor code signature, so macOS and Windows may warn about a file downloaded with a browser. The wheels are installed by address, because no package index holds them.
+- **`cargo install` is slow on a small machine.** It took 59 to 415 s on hosted runners, and over five minutes on the Intel macOS runner both times.
+- **The comparison ran on one platform.** The command is tested, installed and timed in CI on Linux, macOS and Windows. Its speed against the other tools was measured on one Apple silicon laptop.
 
 ## Time to first successful query
 
@@ -369,10 +455,14 @@ The flagship onboarding measure is the time from starting an installation in an 
 
 [ttfsq.py](../benchmarks/ttfsq.py) runs each journey in a new directory that holds its own home, package caches, toolchain and build output, so nothing left by an earlier run can help. The answer is compared with the sample's known rows, and a wrong answer fails the journey.
 
+Two sets of measurements follow. The first was made from a checkout before the release. The second times [the public release](#from-the-public-030-release) with its downloads, and is the one to read for 0.3.0.
+
+### From a checkout, before 0.3.0
+
 - **Already on the machine:** Apple clang 21.0.0 for linking, `curl` and `uv` 0.13.12. Nothing else was reused.
 - **Downloaded during the run:** the Rust installer and toolchain, crates from crates.io, Python 3.12 and the DuckDB and Polars wheels. Download time depends on the network and is included.
-- **Not timed:** getting the source for the command, and downloading an executable. Neither is in a release yet.
-- **Two complete runs** were made, one before and one after the optimisation work. Both are shown. The load average was 7 when each began. Both ran before the later review fixes to the command, which changed no step of these journeys.
+- **Not timed:** getting the source for the command, and downloading an executable. Neither was in a release when these runs were made.
+- **Two complete runs** were made, one before and one after the optimisation work. Both are shown. The load average was 7 when each began. Both ran with the source before 0.3.0, and before the later review fixes to the command, which changed no step of these journeys.
 
 | Journey | Step | Run 1 s | Run 2 s |
 | --- | --- | ---: | ---: |
@@ -403,19 +493,57 @@ The flagship onboarding measure is the time from starting an installation in an 
 | | Repeat the answer in SQL | 0.10 | 0.06 |
 | | The same answer as a lazy dataframe | 1.49 | 1.26 |
 
+### From the public 0.3.0 release
+
+Measured on 23 December 2026, after the release. [onboard.sh](../scripts/onboard.sh) starts its clock in a new, empty directory. It downloads the file and `SHA256SUMS` from the release's public address, checks the file against the list, installs it, writes the sample and asks the first question. The clock stops when the answer equals the five rows calculated independently from the sample's XML. Outside the clock it confirms the version the program reports and that an export of the sample verifies. Every line below came from a program that reported the release commit.
+
+| Machine | Archive: download, check, unpack | Wheel with pip in a new environment | Wheel with uvx, cold cache | `cargo install iati-cli` |
+| --- | ---: | ---: | ---: | ---: |
+| Linux x86-64, `ubuntu-24.04` runner | 0.30 to 0.82 s | 1.95 to 3.12 s | 0.31 to 0.69 s | 72 and 91 s |
+| Linux ARM64, `ubuntu-24.04-arm` runner | 0.42 to 0.75 s | 2.19 to 3.04 s | 0.49 to 0.62 s | 59 and 82 s |
+| macOS Apple silicon, `macos-26` runner | 0.53 to 1.47 s | 3.05 to 4.23 s | 0.73 to 0.95 s | 136 and 140 s |
+| macOS Intel, `macos-15-intel` runner | 0.45 to 1.21 s | 4.94 to 7.55 s | 0.76 to 1.26 s | 314 and 415 s |
+| Windows x86-64, `windows-2025` runner | 0.83 to 1.35 s | 6.48 to 6.86 s | 1.16 to 1.30 s | 226 s |
+| The laptop used for this report, in use | 1.07 to 1.37 s | 2.02 to 2.38 s | 1.19 to 1.48 s | 33 and 43 s |
+
+- **How many runs.** The archive, pip and uvx routes ran three times in each workflow run, and `cargo install` once. Each runner type has two workflow runs, except Windows, which has one because its job stopped early in the first. The laptop ran each of the three routes three times and `cargo install` twice. [onboarding-0.3.0](../benchmarks/results/onboarding-0.3.0) holds every line.
+- **Already on the machine, and not timed:** a shell with `curl`, `tar` and a checksum tool for the archive, Python 3.12 for pip, uv 0.13.12 for uvx, and a Rust toolchain for `cargo install`. Cargo's caches were as each machine had them.
+- **Every file is checked before it runs.** A download that fails or does not match `SHA256SUMS` stops the route.
+- **These are scripted measurements.** No person was timed. A person also reads the instructions, picks the file for their platform and may meet a security prompt for an unsigned program. None of that is in these figures.
+- **Windows needed a fix to the script, not to the release.** The first run failed on Windows before any download: the script looked for `curl` on a search path it had already narrowed. The Windows row comes from a run of the corrected script. The correction changes nothing that the other machines measure.
+
+The journeys of [ttfsq.py](../benchmarks/ttfsq.py) were also repeated on the laptop with the published package, twice, each in a new directory with its own toolchain and empty caches. The load average was 3 and 13 when they began. [ttfsq-0.3.0-1.json](../benchmarks/results/ttfsq-0.3.0-1.json) and [ttfsq-0.3.0-2.json](../benchmarks/results/ttfsq-0.3.0-2.json) hold every step.
+
+| Journey | Step | Run 1 s | Run 2 s |
+| --- | --- | ---: | ---: |
+| **Install Rust** | Download the installer and install the toolchain, minimal profile | 13.02 | 18.58 |
+| **Install the command** | `cargo install --locked iati-cli` from crates.io | 27.58 | 28.40 |
+| | `iati sample demo` | 0.21 | 0.19 |
+| | `iati totals demo --type 3`, the first answer | 0.005 | 0.005 |
+| | **First answer, three typed commands** | **27.8** | **28.6** |
+| **Released crate in a new Rust project** | **First answer, two commands and three file edits** | **4.9** | **4.3** |
+| **Released executable in an empty directory** | **First answer, two typed commands** | **0.11** | **0.11** |
+| **New Python environment over the exported files** | **First answer in SQL, four typed commands** | **15.5** | **10.3** |
+
 ### Against the targets
+
+The target is a correct first answer within five minutes. The later target is one minute.
 
 | Starting point | Route | To a correct first answer | Five minutes | One minute |
 | --- | --- | ---: | :---: | :---: |
-| No Rust | Install Rust, build the command | 39 to 45 s | Met | Met on this machine |
-| No Rust | The same, with the build limited to four jobs | about 70 s | Met | Missed |
-| No Rust | Install Rust, new project with the released crate | 17.7 to 18.6 s | Met | Met |
-| Nothing | A downloaded executable | 0.13 to 0.16 s after the download | Not available | Not available |
+| A shell | Download the archive, check it, unpack it | 0.3 to 1.5 s on six machines | Met | Met |
+| Python | pip, from the wheel's address | 2.0 to 7.6 s on six machines | Met | Met |
+| uv | uvx, from the wheel's address | 0.3 to 1.5 s on six machines | Met | Met |
+| Rust | `cargo install --locked iati-cli` | 33 and 43 s on the laptop | Met | Met |
+| Rust | The same on hosted runners | 59 to 226 s on four runner types | Met | Missed, except one Linux ARM64 run at 59 s |
+| Rust | The same on the Intel macOS runner | 314 and 415 s | Missed | Missed |
+| No Rust, on the laptop | Install Rust, then `cargo install` | 40.8 and 47.2 s | Met | Met on this machine |
+| No Rust, on the laptop | Install Rust, new project with the released crate | 17.9 and 22.9 s | Met | Met |
 
-- **Clean and repeat use differ by four orders of magnitude.** The first answer costs 26 to 32 s because of one compile. Every later answer costs 5 to 7 ms.
-- **The compile is the cost.** It took 22 to 29 s of the journey and 187 s of processor time on twelve cores. With four jobs the same build took 54.6 s. A slower laptop will not reach one minute by compiling.
-- **The executable is the route to one minute everywhere.** It is 9.3 MB, links only system libraries, needs no configuration and carries its own sample. It removes the Rust toolchain for people who should never need one.
-- **Disclosure.** The four-job figure combines one measured build with the measured install and download steps. It was not run as one journey.
+- **The executable reaches one minute everywhere it was tried**, with at least fifty seconds to spare. It is a 4 MB download of one file that needs nothing else installed and no configuration, and it carries its own sample.
+- **The compile is the cost of the Rust route.** The compile alone took 23 to 24 s on the laptop's twelve cores, and the whole route took one to seven minutes on the hosted runners. Someone who does not need to build should not.
+- **The cost is paid once.** After any install, each later answer on the sample takes about 5 ms.
+- **Earlier figures, for comparison.** Before 0.3.0 the first answer took 39 to 45 s from a machine without Rust, with a checkout already present, and 0.13 to 0.16 s from an executable already on the disk. The figures above include obtaining the package or the file.
 
 ### What reaching the targets needs
 
@@ -423,19 +551,23 @@ The flagship onboarding measure is the time from starting an installation in an 
 | --- | --- | --- |
 | A built-in sample and `iati totals` straight from XML | No data to find, no export before the first answer | Done |
 | Replay by checksum | A rerun costs milliseconds and cannot double count | Done |
-| Release executables for macOS, Linux and Windows | Under one second after a 9 MB download, with no toolchain | Needs a release decision |
-| A Python wheel that carries the executable | `pip install` or `uvx` for analysts | Not started |
-| Publish the command | `cargo install iati-cli` without a checkout | Needs a release decision |
+| Release executables for macOS, Linux and Windows | Under two seconds after a 4 MB download, with no toolchain | Done in 0.3.0 |
+| A Python wheel that carries the executable | `pip install` or `uvx` for analysts | Done in 0.3.0, by address |
+| Publish the command | `cargo install iati-cli` without a checkout | Done in 0.3.0 |
+| A package index name for the wheel | `pip install iati-cli`, and upgrades by name | Open. The name is unregistered |
+| A code signature | No warning for a program downloaded with a browser | Open |
 
 The [adoption review](adoption.md) covers what each kind of user meets on the way, and the [architecture record](architecture.md#distribution) compares the distribution routes.
 
 ## Limits
 
-- **One machine and one operating system.** Everything ran on macOS on Apple silicon. Linux and Windows are untested.
+- **One machine for the comparison.** The comparison, the real snapshot and the profiles ran on macOS on Apple silicon. Only the command's own tests, its install checks and the first-answer timings also ran on Linux, Windows and Intel macOS, in CI. The other tools were not run there.
 - **A busy machine.** Other work ran during every measurement. Medians and ranges absorb some of it. A quiet machine would give tighter ranges and may change close comparisons.
-- **A tidy corpus.** Every ratio comes from synthetic files that are valid and regular. On a real snapshot IATI Crates refused 520 of 13,057 publications whole, mostly version 1 files and UTF-16 text. A tool that reads those files answers more of the real corpus: on the sample, 447 more transactions, which is 0.12%.
+- **A tidy corpus.** Every ratio comes from synthetic files that are valid and regular. On a real snapshot IATI Crates 0.3.0 refused 466 of 13,057 publications whole, mostly version 1 files. A tool that reads those files answers more of the real corpus: on the sample, 447 more transactions, which is 0.12%.
 - **Real data was compared once, on a sample.** 327 of 13,057 publications, one run of each tool, for agreement only. The whole snapshot was read by IATI Crates alone.
-- **Two builds.** The 1,000,000 transaction run and the first-query journeys were not repeated on the final build. The regression workloads put the two builds within 3% of each other.
+- **Earlier builds.** The 100,000 transaction run, the real-publication sample and the profiles were not repeated with 0.3.0. They describe the source before it. The one-million-transaction run put 0.3.0 within 3% of that source's processor time.
+- **A local build for the comparison.** The 0.3.0 comparison timed a build made on this machine from the release source. The released executable was run beside it afterwards and not through the whole comparison.
+- **Hosted runners.** The first-answer timings come from one or two workflow runs on shared hosted runners. Between two runs on the same runner type, `cargo install` differed by 3% to 40%.
 - **Local stand-ins for hosted services.** IATI.cloud ran from a virtual environment against a local Solr and MongoDB, not from its Docker images, and with default settings. IATI Tables ran against a local registry copy. A tuned production deployment may behave differently.
 - **One question.** The comparison is about totals by type, year and currency, and their division by recipient. Search, hosted downloads, dashboards and codelist mapping are things the other tools provide and this suite does not measure.
 - **Sampling.** Server processor time is sampled five times a second, so short server work is under-counted. Process tree memory can count shared pages twice.

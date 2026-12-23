@@ -5,6 +5,7 @@
 [![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
+[![iati-cli on crates.io](https://img.shields.io/crates/v/iati-cli)](https://crates.io/crates/iati-cli) [![iati-cli downloads](https://img.shields.io/crates/d/iati-cli)](https://crates.io/crates/iati-cli) [![iati-cli docs.rs](https://img.shields.io/docsrs/iati-cli)](https://docs.rs/iati-cli/)
 <!-- /iati:badges -->
 
 **Answer questions about IATI publications and export them to Parquet from a terminal.** The `iati` command needs no database, no Python and no Rust knowledge.
@@ -27,13 +28,43 @@ The sample is synthetic and ships inside the command, so the first answer needs 
 
 ## Install
 
-With Rust 1.95 or later, install the released package from crates.io.
+**With Rust 1.95 or later**, install the released package from crates.io.
 
 ```sh
 cargo install --locked iati-cli
 ```
 
-Releases of this package can also carry executables for Linux, macOS and Windows that need no Rust, with their checksums. Look for the `iati-cli` entries on the [releases page](https://github.com/codywallace/iati-crates/releases). From a checkout of the repository, `cargo install --locked --path crates/iati-cli` builds the same command.
+**Without Rust**, the [iati-cli 0.3.0 release](https://github.com/codywallace/iati-crates/releases/tag/iati-cli-v0.3.0) has one archive for each platform. Download yours with the checksums, check it and unpack it. The program is a single file. This example is for a Mac with Apple silicon.
+
+```sh
+base=https://github.com/codywallace/iati-crates/releases/download/iati-cli-v0.3.0
+curl -fLO "$base/iati-0.3.0-aarch64-apple-darwin.tar.gz"
+curl -fLO "$base/SHA256SUMS"
+shasum -a 256 -c SHA256SUMS --ignore-missing
+tar -xzf iati-0.3.0-aarch64-apple-darwin.tar.gz
+./iati-0.3.0-aarch64-apple-darwin/iati --version
+```
+
+| Platform | Archive |
+| --- | --- |
+| Linux, x86-64 | `iati-0.3.0-x86_64-unknown-linux-musl.tar.gz` |
+| Linux, ARM64 | `iati-0.3.0-aarch64-unknown-linux-musl.tar.gz` |
+| macOS, Apple silicon | `iati-0.3.0-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `iati-0.3.0-x86_64-apple-darwin.tar.gz` |
+| Windows, x86-64 | `iati-0.3.0-x86_64-pc-windows-msvc.zip` |
+
+On Linux the check is `sha256sum -c SHA256SUMS --ignore-missing`. On Windows compare the SHA-256 of the zip with its line in `SHA256SUMS`, unpack it with `tar -xf` and run `iati.exe`. Put the program in a directory on your search path to run it as `iati`.
+
+**With Python tools**, the same release has a wheel for each platform that carries the program. The wheels are on no package index, and the name `iati-cli` is not registered on PyPI, so install and upgrade by address. The release page lists the wheel for each platform.
+
+```sh
+pip install "$base/iati_cli-0.3.0-py3-none-macosx_11_0_arm64.whl"
+uvx --from "$base/iati_cli-0.3.0-py3-none-macosx_11_0_arm64.whl" iati sample demo
+```
+
+**To check where a file came from**, `gh attestation verify FILE --repo codywallace/iati-crates` confirms that this repository's workflow built it from the release commit. The files carry checksums and build provenance and no vendor code signature, so macOS and Windows may warn before running a program downloaded with a browser.
+
+The [benchmark report](https://github.com/codywallace/iati-crates/blob/main/docs/benchmarks.md#from-the-public-030-release) times each of these routes on Linux, macOS and Windows. The downloads took under eight seconds to a first answer. `cargo install` took from 33 seconds to seven minutes, depending on the machine. From a checkout of the repository, `cargo install --locked --path crates/iati-cli` builds the same command.
 
 `iati --version` prints the version and the build, for example `iati 0.3.0 (commit:…)`. A dataset records both, so you can always tell which program wrote it.
 

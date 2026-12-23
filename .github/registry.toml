@@ -12,6 +12,7 @@ published = [
     "iati-validator",
     "iati-arrow",
     "iati-crates",
+    "iati-cli",
 ]
 
 # All-version downloads, counted once per exact package ID. One installation can fetch
@@ -19,18 +20,19 @@ published = [
 # this file and never the network. Replace it with python3 -B scripts/workspace.py refresh.
 
 [snapshot]
-version = "0.2.0"
-date = 2026-12-22
+version = "0.3.0"
+date = 2026-12-23
 
 [snapshot.downloads]
-iati-arrow = 5
-iati-bulk = 5
-iati-codelists = 7
-iati-crates = 4
-iati-fx = 11
-iati-json = 5
-iati-schema = 8
-iati-transform = 375
-iati-types = 6785
-iati-validator = 6
-iati-xml = 5898
+iati-arrow = 6
+iati-bulk = 6
+iati-cli = 0
+iati-codelists = 10
+iati-crates = 7
+iati-fx = 14
+iati-json = 6
+iati-schema = 12
+iati-transform = 380
+iati-types = 6916
+iati-validator = 8
+iati-xml = 6026

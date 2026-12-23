@@ -1,0 +1,250 @@
+{
+ "machine": {
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "cpus": 12,
+  "load_average_before": [
+   12.943359375,
+   9.93603515625,
+   11.3564453125
+  ],
+  "load_average_after": [
+   20.18408203125,
+   13.11767578125,
+   12.4326171875
+  ]
+ },
+ "preinstalled": {
+  "compiler and linker": [
+   "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+  ],
+  "curl": true,
+  "uv": "uv 0.13.12 (Homebrew 2026-12-01 aarch64-apple-darwin)"
+ },
+ "journeys": {
+  "toolchain": {
+   "steps": [
+    {
+     "step": "download installer",
+     "seconds": 1.008,
+     "typed": true,
+     "command": "curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs -o WORK_DIR/rustup-init.sh"
+    },
+    {
+     "step": "install Rust",
+     "seconds": 17.572,
+     "typed": true,
+     "command": "sh WORK_DIR/rustup-init.sh -y --no-modify-path --profile minimal"
+    },
+    {
+     "step": "rustc --version",
+     "seconds": 0.141,
+     "typed": false,
+     "command": "WORK_DIR/rust/cargo/bin/rustc --version"
+    }
+   ],
+   "first_answer_step": "install Rust",
+   "seconds_to_first_answer": 18.58,
+   "typed_commands_to_first_answer": 2,
+   "seconds_total": 18.721,
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "command": {
+   "steps": [
+    {
+     "step": "download and build",
+     "seconds": 28.401,
+     "typed": true,
+     "command": "cargo install --locked --version =0.3.0 iati-cli"
+    },
+    {
+     "step": "sample data",
+     "seconds": 0.189,
+     "typed": true,
+     "command": "iati sample demo"
+    },
+    {
+     "step": "first answer",
+     "seconds": 0.005,
+     "typed": true,
+     "command": "iati totals demo --type 3 --format csv"
+    },
+    {
+     "step": "first Parquet export",
+     "seconds": 0.012,
+     "typed": true,
+     "command": "iati export demo --out iati-data --quiet"
+    },
+    {
+     "step": "rerun export",
+     "seconds": 0.006,
+     "typed": true,
+     "command": "iati export demo --out iati-data --quiet"
+    },
+    {
+     "step": "verify",
+     "seconds": 0.004,
+     "typed": true,
+     "command": "iati verify iati-data"
+    },
+    {
+     "step": "repeat answer",
+     "seconds": 0.004,
+     "typed": true,
+     "command": "iati totals demo --type 3 --format csv"
+    }
+   ],
+   "first_answer_step": "first answer",
+   "seconds_to_first_answer": 28.595,
+   "typed_commands_to_first_answer": 3,
+   "seconds_total": 28.621,
+   "compile_only_seconds": 22.975,
+   "binary_bytes": 15840208,
+   "released_version": "0.3.0"
+  },
+  "rust": {
+   "steps": [
+    {
+     "step": "cargo new",
+     "seconds": 0.13,
+     "typed": true,
+     "command": "cargo new --quiet first-query"
+    },
+    {
+     "step": "download dependencies",
+     "seconds": 2.045,
+     "typed": false,
+     "command": "cargo fetch"
+    },
+    {
+     "step": "first answer",
+     "seconds": 2.098,
+     "typed": true,
+     "command": "cargo run --quiet --offline"
+    },
+    {
+     "step": "repeat answer",
+     "seconds": 0.104,
+     "typed": true,
+     "command": "cargo run --quiet --offline"
+    },
+    {
+     "step": "answer after an edit",
+     "seconds": 0.23,
+     "typed": true,
+     "command": "cargo run --quiet --offline"
+    }
+   ],
+   "first_answer_step": "first answer",
+   "seconds_to_first_answer": 4.273,
+   "typed_commands_to_first_answer": 2,
+   "seconds_total": 4.607,
+   "released_version": "0.3.0",
+   "hand_edits": [
+    "one dependency line in Cargo.toml",
+    "src/main.rs from the README",
+    "activities.xml"
+   ]
+  },
+  "binary": {
+   "steps": [
+    {
+     "step": "start",
+     "seconds": 0.104,
+     "typed": false,
+     "command": "iati --version"
+    },
+    {
+     "step": "sample data",
+     "seconds": 0.004,
+     "typed": true,
+     "command": "iati sample demo"
+    },
+    {
+     "step": "first answer",
+     "seconds": 0.004,
+     "typed": true,
+     "command": "iati totals demo --type 3 --format csv"
+    },
+    {
+     "step": "first Parquet export",
+     "seconds": 0.008,
+     "typed": true,
+     "command": "iati export demo --out iati-data --quiet"
+    },
+    {
+     "step": "rerun export",
+     "seconds": 0.005,
+     "typed": true,
+     "command": "iati export demo --out iati-data --quiet"
+    },
+    {
+     "step": "answer in US dollars",
+     "seconds": 0.004,
+     "typed": true,
+     "command": "iati totals demo --type 3 --to USD --rates demo/rates.json --format csv"
+    }
+   ],
+   "first_answer_step": "first answer",
+   "seconds_to_first_answer": 0.112,
+   "typed_commands_to_first_answer": 2,
+   "seconds_total": 0.129,
+   "binary_bytes": 11118832,
+   "linked_libraries": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libiconv.2.dylib",
+    "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+   ],
+   "not_timed": "Downloading the executable. scripts/onboard.sh times a released archive."
+  },
+  "analyst": {
+   "steps": [
+    {
+     "step": "install Python",
+     "seconds": 2.825,
+     "typed": true,
+     "command": "uv python install --quiet 3.12"
+    },
+    {
+     "step": "create environment",
+     "seconds": 0.227,
+     "typed": true,
+     "command": "uv venv --quiet --python 3.12 env"
+    },
+    {
+     "step": "install DuckDB and Polars",
+     "seconds": 6.465,
+     "typed": true,
+     "command": "uv pip install --quiet --python env/bin/python duckdb polars"
+    },
+    {
+     "step": "first answer in SQL",
+     "seconds": 0.809,
+     "typed": true,
+     "command": "env/bin/python first.py"
+    },
+    {
+     "step": "repeat answer in SQL",
+     "seconds": 0.064,
+     "typed": true,
+     "command": "env/bin/python first.py"
+    },
+    {
+     "step": "answer as a dataframe",
+     "seconds": 1.329,
+     "typed": true,
+     "command": "env/bin/python frame.py"
+    }
+   ],
+   "first_answer_step": "first answer in SQL",
+   "seconds_to_first_answer": 10.326,
+   "typed_commands_to_first_answer": 4,
+   "seconds_total": 11.719,
+   "packages": [
+    "duckdb==2.0.1",
+    "polars==2.2.0",
+    "polars-runtime-32==2.2.0"
+   ],
+   "needs": "A dataset written by iati export. Its seconds are in the binary journey."
+  }
+ }
+}

@@ -10,28 +10,30 @@ The first question is always the same: total disbursements by year and currency 
 
 | User | Route | Typed commands | Clean start | Repeat |
 | --- | --- | ---: | ---: | ---: |
-| Rust developer | New Cargo project, released `iati-crates`, README program | 2, plus 3 file edits | 4.9 to 6.3 s | 0.1 s |
-| SQL analyst | Build `iati` from a checkout, `iati sample`, `iati totals` | 3 | 26 to 32 s | 0.005 s |
-| Python or Polars user | New environment with DuckDB and Polars over the exported Parquet | 4 | 9.1 to 11.5 s | 0.06 to 0.1 s |
-| Data engineer | `iati export` on a schedule, `iati verify`, read `manifest.json` | 2 | under 0.02 s for the sample | 0.006 s |
-| Researcher with little software experience | A downloaded executable | 2 | 0.13 to 0.16 s once downloaded | 0.007 s |
+| Rust developer | New Cargo project, released `iati-crates`, README program | 2, plus 3 file edits | 4.3 to 4.9 s | 0.1 s |
+| SQL analyst | `cargo install --locked iati-cli`, `iati sample`, `iati totals` | 3 | 28 to 29 s | 0.005 s |
+| Python or Polars user | New environment with DuckDB and Polars over the exported Parquet | 4 | 10.3 to 15.5 s | 0.06 to 0.07 s |
+| Data engineer | `iati export` on a schedule, `iati verify`, read `manifest.json` | 2 | under 0.02 s for the sample | 0.005 to 0.008 s |
+| Researcher with little software experience | Download the released executable, check it, unpack it, then `iati sample` and `iati totals` | 6 | 1.1 to 1.4 s | 0.005 s |
 
-- **Clean start** means empty package caches, a new build directory and a new Python. Each range is the two complete runs made on this machine. Installing Rust adds 12.4 to 12.9 s to the first two rows.
-- **These rows were timed before 0.3.0 existed.** Getting the source was not timed, and the researcher's row used a locally built executable copied to an empty directory.
-- 0.3.0 changes the routes. The command is a crates.io package, and each release can carry executables and wheels that need no Rust. [onboard.sh](../scripts/onboard.sh) times those routes from an empty directory, from the download through the checksum to the first correct answer. The [benchmark report](benchmarks.md#time-to-first-successful-query) records the results for a published release by platform and route.
+- **These rows were timed on 23 December 2026 with the published 0.3.0 packages and executables**, on one laptop that was in use.
+- **Clean start** means empty package caches, a new build directory and a new Python. Each range is the two complete runs made on this machine. Installing Rust adds 13.0 to 18.6 s to the first two rows.
+- **The researcher's row includes the download and its checksum.** [onboard.sh](../scripts/onboard.sh) ran it three times from the release's public address. On five kinds of hosted runner the same route took 0.3 to 1.5 s, and `cargo install` took 59 to 415 s. The [benchmark report](benchmarks.md#from-the-public-030-release) has every platform and route.
 
 The [benchmark report](benchmarks.md#time-to-first-successful-query) has every step, the machine, what was already installed and the command that reproduces the table.
 
 ### Against the five-minute target
 
-| Journey from a machine without Rust | Measured | Five-minute target | One-minute target |
+| Journey to a first correct answer | Measured | Five-minute target | One-minute target |
 | --- | ---: | :---: | :---: |
-| Install Rust, build the command, first answer | 39 to 45 s | Met | Met on this machine |
-| Same with the build limited to four jobs | about 70 s | Met | Missed |
-| Install Rust, new project with the released crate | 17.7 to 18.6 s | Met | Met |
-| Downloaded executable, first answer | 0.13 to 0.16 s plus a 9 MB download | Not available | Not available |
+| Download the executable, check it, unpack it | 0.3 to 1.5 s on six machines | Met | Met |
+| The wheel with pip or uvx | 0.3 to 7.6 s on six machines | Met | Met |
+| `cargo install`, with Rust present, on this laptop | 33 and 43 s | Met | Met |
+| The same on hosted runners | 59 to 415 s | Missed on the Intel macOS runner, met on the other four | Missed, except one run of 59 s |
+| Install Rust, then `cargo install`, on this laptop | 40.8 and 47.2 s | Met | Met on this machine |
+| Install Rust, new project with the released crate, on this laptop | 17.9 and 22.9 s | Met | Met |
 
-The build is the whole cost: 22 to 29 s of compiling inside the 26 to 32 s on twelve cores, and 187 s of processor time. A slower laptop or network will not reach one minute by compiling. A prebuilt executable is the only route that reaches it everywhere, and it removes the toolchain for people who should never need one.
+The compile is the whole cost of the Rust route: 23 to 24 s inside the 28 to 29 s on twelve cores, and one to seven minutes on hosted runners. A slower laptop will not reach one minute by compiling. The released executable reached it on every machine tried, and it removes the toolchain for people who should never need one.
 
 ### How much the user has to write
 
@@ -49,11 +51,12 @@ The build is the whole cost: 22 to 29 s of compiling inside the 26 to 32 s on tw
 
 | Build | Elapsed | Notes |
 | --- | ---: | --- |
-| Released `iati-crates`, default features, debug | 2.1 to 3.3 s | 2.6 to 2.8 s more to download dependencies |
-| The same after editing `main.rs` | 0.24 to 0.25 s | |
-| `iati` command, release | 22.3 to 29.2 s | 121 packages, 93 MB of sources, 13.0 MB executable |
-| `iati` command, release, four jobs | 54.6 s | 187 s of processor time, 678 MB peak compiler memory |
-| `iati` command, `dist` profile | not timed cold | 9.3 MB executable, links only system libraries |
+| Released `iati-crates` 0.3.0, default features, debug | 2.1 s | 2.0 to 2.6 s more to download dependencies |
+| The same after editing `main.rs` | 0.22 to 0.23 s | |
+| `iati` 0.3.0 from crates.io, release | 23.0 to 23.9 s | 15.8 MB executable. Downloading the package and its dependencies adds about 4 s |
+| `iati` from a checkout before 0.3.0, release | 22.3 to 29.2 s | 121 packages, 93 MB of sources, 13.0 MB executable |
+| The same with four jobs | 54.6 s | 187 s of processor time, 678 MB peak compiler memory |
+| `iati` 0.3.0 as released, `dist` profile | built in CI | 11.1 to 15.5 MB by platform, a 3.6 to 4.3 MB download. The macOS and Windows programs link only system libraries, and the Linux ones are static |
 
 Default library builds stay light because Arrow, Parquet and `clap` are behind features or in the separate command package.
 
@@ -133,7 +136,7 @@ Every remaining proposal has a place here, in priority order, with what was deci
 
 | Priority | Item | Disposition | Test |
 | ---: | --- | --- | --- |
-| 1 | **A, B. Executables and the registry package.** People who do not program had no route to the command. | **In 0.3.0.** `iati-cli` is released with the libraries. CI builds executables for five targets and wheels from them, and the owner publishes them after verification. | `scripts/rehearse.py` installs the packaged command and checks its first answer. `scripts/dist.py verify` checks a complete set. `scripts/onboard.sh` installs each route on five platforms without a compiler. |
+| 1 | **A, B. Executables and the registry package.** People who do not program had no route to the command. | **Released in 0.3.0.** `iati-cli` is on crates.io with the libraries. Executables for five targets and wheels built from them are attached to its GitHub release, with checksums and build provenance. Each route was then installed from the public address on five kinds of runner. | `scripts/rehearse.py` installs the packaged command and checks its first answer. `scripts/dist.py verify` checks a complete set. `scripts/onboard.sh` installs each route on five platforms without a compiler. |
 | 2 | **What only people can tell us.** Every onboarding number is scripted. | **Open.** Needs participants. The [last section](#what-only-people-can-tell-us) describes the study. | Completion without help and wrong answers accepted as right, per task |
 | 3 | **C. Version 1 files.** 363 of the 466 publications still refused on the snapshot declare version 1. | **Deferred** until a mapping is verified. The reader keeps a clear message: `unsupported version 1.05. This reader accepts IATI 2.01, 2.02 and 2.03`. Reading them silently as 2.x would misread codes. | The message is pinned in `crates/iati-xml/tests/stream.rs` and `recover.rs`. Acceptance needs a fixture for each mapped element and code list, totals calculated independently, and the 363 files compared with a tool that reads them. |
 | 4 | **G. Missing value date.** 27 publications are refused because a transaction has none. | **Deferred and off.** No fallback exists. A fallback to the transaction date changes pricing, so it needs an explicit option, a mark on every affected row and a count in the manifest. Today `--skip-invalid-records` leaves such a record out and counts it. | `faults()` in `crates/iati-xml/tests/recover.rs` pins the refusal. Acceptance needs unchanged default totals, and converted totals under the option recalculated by hand. |
@@ -144,7 +147,7 @@ Every remaining proposal has a place here, in priority order, with what was deci
 | 9 | **H. Grouping by country or sector in Rust.** | **Partly delivered.** `request` and `shares` give the rules and the division. `Totals` itself does not group by them yet. | `crates/iati-transform/tests/reconciliation.rs`. Acceptance needs `Totals` to equal `Request::group` on the sample. |
 | 10 | **Other encodings in the financial reader.** Two files on the snapshot declare an encoding it does not decode. The full-model reader accepts declared ISO-8859-1. | **Open.** | `other_encodings_are_refused_and_never_guessed` pins the refusal. Acceptance needs activities equal to those of the UTF-8 form. |
 | 11 | **Signed executables.** macOS and Windows may warn about a downloaded program from an unidentified developer. | **Blocked on signing identities**, which only the owner can obtain. Checksums and build provenance are published instead. | `gh attestation verify` on each file |
-| 12 | **A Python package index.** The wheels are attached to the GitHub release only. The name `iati` on PyPI belongs to another project. | **Owner decision.** No name is claimed. | `scripts/onboard.sh wheel` and `uvx` from the release files |
+| 12 | **A Python package index.** The wheels are attached to the GitHub release only. The name `iati` on PyPI belongs to another project. The wheels' own name, `iati-cli`, was unregistered there on 23 December 2026, so anyone could take it, and `pip install --upgrade iati-cli` would then fetch their files. | **Owner decision.** No name is claimed. Until one is, the documentation installs and upgrades by address. | `scripts/onboard.sh wheel` and `uvx` from the release files |
 | 13 | **More targets and installers.** Windows on ARM, a glibc build if the static Linux build proves slower under load, and package managers. | **Open.** Measure first. | The `Command` workflow and `benchmarks/compare.sh` on Linux |
 | 14 | **The whole workspace on macOS and Windows.** CI runs the libraries on Linux and the command on three systems. | **Open.** | A workspace test job on each system |
 | 15 | **O. Faster SHA-256 on ARM.** | **Deferred.** A dependency decision across five crates. | Export profile before and after, identical checksums |

@@ -8,7 +8,7 @@
 [![Tested with nextest](https://img.shields.io/badge/tested%20with-nextest-007EC6)](https://nexte.st/)<br>
 [![iati-crates on crates.io](https://img.shields.io/crates/v/iati-crates)](https://crates.io/crates/iati-crates)
 [![iati-crates docs.rs](https://img.shields.io/docsrs/iati-crates)](https://docs.rs/iati-crates/)
-[![Combined all-time crates.io downloads across 11 published crates, 13,109 on 22 Dec 2026](https://img.shields.io/badge/11%20crates%20%C2%B7%20all--time%20downloads-13%2C109%20%C2%B7%2022%20Dec%202026-087e83)](#choose-a-crate)
+[![Combined all-time crates.io downloads across 12 published crates, 13,391 on 23 Dec 2026](https://img.shields.io/badge/12%20crates%20%C2%B7%20all--time%20downloads-13%2C391%20%C2%B7%2023%20Dec%202026-087e83)](#choose-a-crate)
 <!-- /iati:badges -->
 
 <p align="center">
@@ -29,7 +29,7 @@ Start with [`iati-crates`](https://docs.rs/iati-crates/) for a single Rust API, 
 | Build a reporting pipeline | [Rerun the export safely](#keep-a-dataset-current), [choose the source](#choose-a-source) and [set a validation policy](#choose-which-records-count) |
 | Check a financial figure | [Convert disbursements](#convert-disbursements-at-historical-rates) or [read an organisation budget](#find-an-organisation-budget) |
 
-The eleven library crates are on crates.io. This source is 0.3.0, which adds the `iati` command and the Parquet dataset it writes. Until 0.3.0 is on crates.io, build the command from a checkout. Each section says when it needs one.
+All twelve packages are on crates.io at 0.3.0: the eleven libraries and `iati-cli`, which installs the `iati` command and writes the Parquet dataset. Each section says when it needs a checkout of this repository.
 
 ## Install in a Rust project
 
@@ -38,7 +38,7 @@ Add this dependency to `Cargo.toml`. The alias `iati` keeps imports short. The d
 <!-- iati:install -->
 ```toml
 [dependencies]
-iati = { package = "iati-crates", version = "0.2.0" }
+iati = { package = "iati-crates", version = "0.3.0" }
 ```
 <!-- /iati:install -->
 
@@ -74,12 +74,12 @@ The [activity](crates/iati-crates/tests/data/wwf.xml) and [monthly rates](crates
 
 ## Count each payment once
 
-**How much was disbursed in each year and currency?** The `iati` command answers from local XML and writes Parquet for SQL and dataframes. Build it from a checkout with Rust 1.95+ until 0.3.0 is published. After the export, your own tools read the files.
+**How much was disbursed in each year and currency?** The `iati` command answers from local XML and writes Parquet for SQL and dataframes. Install it from crates.io with Rust 1.95 or later, or take an executable for Linux, macOS or Windows from [its release](https://github.com/codywallace/iati-crates/releases/tag/iati-cli-v0.3.0), where no Rust is needed. The [command guide](crates/iati-cli/README.md#install) has each route with its checks. After the export, your own tools read the files.
 
 ### Ask the first question
 
 ```sh
-cargo install --locked --path crates/iati-cli
+cargo install --locked iati-cli
 iati sample demo
 iati totals demo --type 3
 ```
@@ -406,38 +406,38 @@ The eleven library crates are on crates.io, and `iati-cli` joins them with 0.3.0
 <!-- iati:catalog -->
 | Crate | Purpose and features |
 | :--- | :--- |
-| **[iati-crates](https://crates.io/crates/iati-crates/0.2.0)**<br>[Guide](crates/iati-crates)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-crates/0.2.0/iati_crates/) | Access all ten specialist crates through one API<br>Defaults to `xml` and `transform` |
-| **[iati-types](https://crates.io/crates/iati-types/0.2.0)**<br>[Guide](crates/iati-types)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-types/0.2.0/iati_types/) | Share activity, transaction and money types<br>Always included |
-| **[iati-xml](https://crates.io/crates/iati-xml/0.2.0)**<br>[Guide](crates/iati-xml)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-xml/0.2.0/iati_xml/) | Stream financial fields from XML<br>`xml` · default |
-| **[iati-transform](https://crates.io/crates/iati-transform/0.2.0)**<br>[Guide](crates/iati-transform)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-transform/0.2.0/iati_transform/) | Sum transactions by currency<br>`transform` · default |
-| **[iati-fx](https://crates.io/crates/iati-fx/0.2.0)**<br>[Guide](crates/iati-fx)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-fx/0.2.0/iati_fx/) | Convert amounts using historical exchange rates<br>`fx`, `imf` |
-| **[iati-schema](https://crates.io/crates/iati-schema/0.2.0)**<br>[Guide](crates/iati-schema)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-schema/0.2.0/iati_schema/) | Read full activities and organisations<br>`schema`, `legacy`, `validation`, `full-json` |
-| **[iati-codelists](https://crates.io/crates/iati-codelists/0.2.0)**<br>[Guide](crates/iati-codelists)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-codelists/0.2.0/iati_codelists/) | Resolve codes, labels and vocabularies<br>`codelists` |
-| **[iati-json](https://crates.io/crates/iati-json/0.2.0)**<br>[Guide](crates/iati-json)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-json/0.2.0/iati_json/) | Read JSON and query the Datastore<br>`json`, `full-json`, `datastore` |
-| **[iati-bulk](https://crates.io/crates/iati-bulk/0.2.0)**<br>[Guide](crates/iati-bulk)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-bulk/0.2.0/iati_bulk/) | Verify archives and sync publications<br>`bulk` |
-| **[iati-validator](https://crates.io/crates/iati-validator/0.2.0)**<br>[Guide](crates/iati-validator)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-validator/0.2.0/iati_validator/) | Read Validator reports and filter records by severity<br>`validator`, `validator-http`, `validator-submit` |
-| **[iati-arrow](https://crates.io/crates/iati-arrow/0.2.0)**<br>[Guide](crates/iati-arrow)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-arrow/0.2.0/iati_arrow/) | Export Arrow tables and Parquet files<br>`arrow`, `parquet`, `analytics`, `quality` |
-| **[iati-cli](crates/iati-cli)**<br>[Guide](crates/iati-cli)&nbsp;·&nbsp;Unreleased | Answer questions and export Parquet from a terminal<br>Installs the `iati` command |
+| **[iati-crates](https://crates.io/crates/iati-crates/0.3.0)**<br>[Guide](crates/iati-crates)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-crates/0.3.0/iati_crates/) | Access all ten specialist crates through one API<br>Defaults to `xml` and `transform` |
+| **[iati-types](https://crates.io/crates/iati-types/0.3.0)**<br>[Guide](crates/iati-types)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-types/0.3.0/iati_types/) | Share activity, transaction and money types<br>Always included |
+| **[iati-xml](https://crates.io/crates/iati-xml/0.3.0)**<br>[Guide](crates/iati-xml)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-xml/0.3.0/iati_xml/) | Stream financial fields from XML<br>`xml` · default |
+| **[iati-transform](https://crates.io/crates/iati-transform/0.3.0)**<br>[Guide](crates/iati-transform)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-transform/0.3.0/iati_transform/) | Sum transactions by currency<br>`transform` · default |
+| **[iati-fx](https://crates.io/crates/iati-fx/0.3.0)**<br>[Guide](crates/iati-fx)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-fx/0.3.0/iati_fx/) | Convert amounts using historical exchange rates<br>`fx`, `imf` |
+| **[iati-schema](https://crates.io/crates/iati-schema/0.3.0)**<br>[Guide](crates/iati-schema)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-schema/0.3.0/iati_schema/) | Read full activities and organisations<br>`schema`, `legacy`, `validation`, `full-json` |
+| **[iati-codelists](https://crates.io/crates/iati-codelists/0.3.0)**<br>[Guide](crates/iati-codelists)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-codelists/0.3.0/iati_codelists/) | Resolve codes, labels and vocabularies<br>`codelists` |
+| **[iati-json](https://crates.io/crates/iati-json/0.3.0)**<br>[Guide](crates/iati-json)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-json/0.3.0/iati_json/) | Read JSON and query the Datastore<br>`json`, `full-json`, `datastore` |
+| **[iati-bulk](https://crates.io/crates/iati-bulk/0.3.0)**<br>[Guide](crates/iati-bulk)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-bulk/0.3.0/iati_bulk/) | Verify archives and sync publications<br>`bulk` |
+| **[iati-validator](https://crates.io/crates/iati-validator/0.3.0)**<br>[Guide](crates/iati-validator)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-validator/0.3.0/iati_validator/) | Read Validator reports and filter records by severity<br>`validator`, `validator-http`, `validator-submit` |
+| **[iati-arrow](https://crates.io/crates/iati-arrow/0.3.0)**<br>[Guide](crates/iati-arrow)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-arrow/0.3.0/iati_arrow/) | Export Arrow tables and Parquet files<br>`arrow`, `parquet`, `analytics`, `quality` |
+| **[iati-cli](https://crates.io/crates/iati-cli/0.3.0)**<br>[Guide](crates/iati-cli)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-cli/0.3.0/iati_cli/) | Answer questions and export Parquet from a terminal<br>Installs the `iati` command |
 <!-- /iati:catalog -->
 
 The `serde` feature adds model derives. The `finance` feature combines `schema`, `xml`, `transform` and `fx`. Version 2.03 is the default. The full reader supports 2.01 and 2.02 with `legacy`. The financial reader has separate runtime options. Preserve the source bytes when you need an audit trail. XML writing is outside the current scope.
 
 ## How does it compare?
 
-The [benchmark report](docs/benchmarks.md) runs this repository's working tree beside [IATI Tables](https://github.com/IATI/iati-tables), the [Country Development Finance Data](https://github.com/iati-data-access/data-backend) flattener and [IATI.cloud](https://github.com/zimmerman-team/IATI.cloud) on the same publications. Each tool's totals were checked against independently calculated answers before any time was compared.
+The [benchmark report](docs/benchmarks.md) runs IATI Crates beside [IATI Tables](https://github.com/IATI/iati-tables), the [Country Development Finance Data](https://github.com/iati-data-access/data-backend) flattener and [IATI.cloud](https://github.com/zimmerman-team/IATI.cloud) on the same publications. Each tool's totals were checked against independently calculated answers before any time was compared.
 
 | Same job, 1,000,000 synthetic transactions | IATI Crates | Comparator | Processor time |
 | --- | ---: | ---: | ---: |
-| XML into typed PostgreSQL tables | 52.6 s | IATI Tables, 217 s | 8 times less |
-| XML into analysis files with US dollar amounts by recipient and sector | 0.84 s | CDFD flattener, 125 s | 15 times less |
-| XML into a running query server | 52.6 s | IATI.cloud, 251 s | 23 times less |
+| XML into typed PostgreSQL tables | 49.3 s | IATI Tables, 155 s | 7 times less |
+| XML into analysis files with US dollar amounts by recipient and sector | 0.84 s | CDFD flattener, 101 s | 12 times less |
+| XML into a running query server | 49.3 s | IATI.cloud, 202 s | 25 times less |
 
-- **Without a database.** `iati totals` read those million transactions in 0.27 s, and a real 12 GB snapshot in about 9 s with 209 MB of memory.
-- **Where it is behind.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster. It refuses 4% of real publications whole, mostly version 1 files that the other tools read. It has no hosted service and no released executable.
-- **On real publications.** On a 327-publication sample, IATI Tables and IATI Crates agreed on all 365,419 transactions in the files both accepted.
-- **The first answer.** From a machine without Rust to a correct first total took 39 to 45 s, most of it one compile. Later answers take milliseconds.
+- **Without a database.** `iati totals` read those million transactions in 0.22 s, and a real 12 GB snapshot in about 9 s with 211 MB of memory.
+- **Where it is behind.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster. It refuses 3.6% of real publications whole, mostly version 1 files that the other tools read. It has no hosted service. Its executables carry no vendor code signature and its Python wheels are on no package index.
+- **On real publications.** On a 327-publication sample, IATI Tables and IATI Crates counted the same 365,419 transactions, group by group, in the 314 files both accepted. 734 of the 748 group sums were identical and 14 differed by less than 10⁻⁹. Another 447 transactions were in files IATI Crates refused. Grouped totals were compared, not individual transactions.
+- **The first answer.** From the public 0.3.0 release, a correct first total took 0.3 to 1.5 s with a downloaded executable and 0.3 to 7.6 s with pip or uvx, on Linux, macOS and Windows, including the download and its checksum. `cargo install` took from 33 s on a twelve-core laptop to seven minutes on a hosted Intel macOS runner. Later answers take milliseconds.
 
-These are medians from one laptop that was in use, measured on 22 December 2026 on the source before 0.3.0. Elapsed time rewards using more cores, so processor time is the like-for-like column. The report gives the ranges, the method and the limits.
+The comparison is a set of medians from one laptop that was in use, measured on 23 December 2026 with 0.3.0. A second run under heavy load gave processor-time ratios of 8, 20 and 20. The first-answer times are scripted runs on GitHub's hosted runners and on that laptop. Elapsed time rewards using more cores, so processor time is the like-for-like column. The report gives the ranges, the method and the limits.
 
 ## How much memory does it use?
 

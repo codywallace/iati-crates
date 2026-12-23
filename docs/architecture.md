@@ -5,8 +5,8 @@ This page records one decision: **how should people who do not write Rust query 
 | Status | What |
 | --- | --- |
 | **Released in 0.2.0** | Eleven library crates, including the full-model Arrow and Parquet export |
-| **In 0.3.0** | The `iati` command in `iati-cli`, the versioned [dataset format](dataset.md), the analyst tables in `iati_arrow::view`, the shares policy, and the typed request in `iati_transform::request` with its DuckDB and PostgreSQL text |
-| **Built by CI for a release** | Executables for five targets, Python wheels made from them, checksums and build provenance. The owner publishes them. |
+| **Released in 0.3.0** | The `iati` command in `iati-cli`, the versioned [dataset format](dataset.md), the analyst tables in `iati_arrow::view`, the shares policy, and the typed request in `iati_transform::request` with its DuckDB and PostgreSQL text |
+| **Attached to the 0.3.0 release** | Executables for five targets, Python wheels made from them, checksums and build provenance, attached to [the iati-cli release](https://github.com/codywallace/iati-crates/releases/tag/iati-cli-v0.3.0). CI builds them and the owner publishes them. |
 | **Experiment** | An embedded DataFusion engine in [benchmarks/datafusion](../benchmarks/datafusion), outside the workspace |
 | **Not started** | A query language of our own, a hosted service, `cargo binstall` metadata, a Homebrew tap |
 
@@ -103,7 +103,7 @@ The same request language already exists in the `iati totals` flags, which compi
 
 ## Recommendation
 
-1. **Done in 0.3.0.** Design A. The command is published and CI builds release executables. This moves the first-answer time for non-programmers from "install a compiler" to seconds.
+1. **Done in 0.3.0.** Design A. The command is published and its executables are attached to the release. This moves the first-answer time for non-programmers from "install a compiler" to seconds: 0.3 to 1.5 s from the public download on the six machines tried.
 2. **Done in 0.3.0.** The typed request is a small library type shared by `iati totals` and `iati sql`. It renders SQL text for DuckDB and PostgreSQL, so an analyst can ask for the correct query. This needs no engine dependency.
 3. **Later, on evidence.** Offer the embedded engine as a separate optional package, for example `iati query`, built against the dataset files. Keep it out of the library crates and out of the default command.
 
@@ -140,14 +140,14 @@ Both reuse the same path after reading: occurrences into `view::Builder`, staged
 
 | Route | Reaches | State in 0.3.0 | Tested by |
 | --- | --- | --- | --- |
-| Executables attached to a GitHub release, for Linux on x86-64 and ARM, macOS on Apple silicon and Intel, and Windows on x86-64 | Everyone, with no toolchain | CI builds each one on its own platform. The Linux files are static, and the Windows file carries its C runtime. | `scripts/dist.py check` inspects how each file is linked and runs it. `scripts/onboard.sh archive` installs it on a second machine with no compiler on the path. |
-| `cargo install iati-cli` | Rust users | Published with the libraries | `scripts/rehearse.py` installs the packaged crate offline and checks its first answer |
-| A Python wheel that carries the executable | `pip` and `uvx` users, who are most analysts | Built from the same executables and attached to the release. No package index carries it. | `scripts/onboard.sh wheel` on five platforms, `uvx` on macOS |
+| Executables attached to a GitHub release, for Linux on x86-64 and ARM, macOS on Apple silicon and Intel, and Windows on x86-64 | Everyone, with no toolchain | Attached to the 0.3.0 release. CI builds each one on its own platform. The Linux files are static, and the Windows file carries its C runtime. | `scripts/dist.py check` inspects how each file is linked and runs it. `scripts/onboard.sh archive` installs it on a second machine with no compiler on the path, and then from the public address on each of the five platforms. |
+| `cargo install iati-cli` | Rust users | On crates.io since 0.3.0, published with the libraries | `scripts/rehearse.py` installs the packaged crate offline and checks its first answer. `scripts/onboard.sh crate` installs the published package and does the same. |
+| A Python wheel that carries the executable | `pip` and `uvx` users, who are most analysts | Built from the same executables and attached to the 0.3.0 release. No package index carries it. | `scripts/onboard.sh wheel` and `uvx` from the public address on five platforms |
 | `cargo binstall iati-cli` | Rust users who want the prebuilt file | Not started | |
 | Homebrew tap, winget | Desktops | Not started | |
 
-The executable started in 0.12 to 0.15 s the first time and under 0.01 s after that. It needs no configuration and writes its own sample.
+The executable started in 0.10 to 0.15 s the first time and under 0.01 s after that. It needs no configuration and writes its own sample. From the public 0.3.0 release, downloading it, checking it and reaching a first correct answer took 0.3 to 1.5 s. The [benchmark report](benchmarks.md#from-the-public-030-release) gives each platform and route.
 
 **Publication stays with the owner.** The [workflow](../.github/workflows/cli.yml) builds, tests and can record build provenance for the owner's own request on `main`. It holds no registry or release credential. The owner downloads the set, runs `python3 -B scripts/dist.py verify`, and uploads it to the release for the `iati-cli` tag. [releasing.md](releasing.md) gives the steps.
 
-Three limits remain. No code-signing identity for macOS or Windows is in use, so the files carry checksums and provenance and no vendor signature. The name `iati` on PyPI belongs to another project, so the wheels are installed from the release address and no index name is claimed. The static Linux build uses the musl allocator, whose cost under many threads has not been measured against a glibc build.
+Three limits remain. No code-signing identity for macOS or Windows is in use, so the files carry checksums and provenance and no vendor signature. The name `iati` on PyPI belongs to another project and `iati-cli` is unregistered there, so the wheels are installed from the release address and no index name is claimed. The static Linux build uses the musl allocator, whose cost under many threads has not been measured against a glibc build.
