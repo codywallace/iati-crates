@@ -102,7 +102,16 @@ case "$route" in
         fetch "$file"
         checked "$file"
         case "$file" in
-            *.zip) unzip -q "$file" ;;
+            *.zip)
+                # Windows carries a tar that reads zip archives, and a new machine has no
+                # unzip. Git's shell puts its own tar first, so name the system one.
+                windows=${SYSTEMROOT:-${WINDIR:-}}
+                if [[ -n "$windows" ]]; then
+                    "$(cygpath -u "$windows")/System32/tar.exe" -xf "$file"
+                else
+                    unzip -q "$file"
+                fi
+                ;;
             *) tar -xzf "$file" ;;
         esac
         PATH="$work/iati-$version-$target:$PATH"
