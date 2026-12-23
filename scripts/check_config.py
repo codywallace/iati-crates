@@ -67,7 +67,7 @@ DRIVERS = {
     "assurance.py": "2e69f60b26a39b2ecc3e667433936541f84b094ca53908efadb3d97b265ead67",
     "compare_tracker.py": "1377e2493d64b7a06834467632e49a045a20b1d0624a9e1046d42531378ab77e",
     "dist.py": "c98b111db3f394a72b7b37e20a7e94ffa8aa17a97734b83be29f199bec3ffc40",
-    "onboard.sh": "f071591ecae8a575cf646eff6a4ea437ad0084290b5df064279f953d64f9c4c7",
+    "onboard.sh": "24e76454154c12d43c98697b26e846545af34a562e30c373ae221eaf33a5bfe5",
 }
 # The provenance job signs for the repository. It runs for the owner's own request on main.
 PROVENANCE = (

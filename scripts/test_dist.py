@@ -1,8 +1,13 @@
-"""Offline tests for release archives and wheels. The programs are small synthetic images."""
+"""Offline tests for release archives and wheels, and for the script that installs them.
+
+The programs are small synthetic images.
+"""
 
 import hashlib
 import io
+import os
 import struct
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -238,6 +243,97 @@ class Distribution(unittest.TestCase):
         self.pack("x86_64-unknown-linux-musl")
         with self.assertRaises(OSError):
             dist.sums(self.out)
+
+
+# A stand-in for the command. It gives the sample's known answer, so the first steps can
+# be followed without a real program.
+STAND_IN = """#!/bin/sh
+case "$1" in
+    --version) echo "iati 9.9.9 (commit:synthetic)" ;;
+    sample) mkdir "$2" ;;
+    totals) printf '%s\\n' type,period,currency,transactions,amount 3,2017,CNY,2,350070 \\
+        3,2017,GBP,1,800 3,2019,USD,1,75 3,2020,GBP,2,200 3,2020,USD,3,460 ;;
+esac
+"""
+
+# A stand-in for curl. It copies the file an address names from a directory.
+COPIER = """#!/bin/sh
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -o) out=$2; shift ;;
+        https://*) name=${1##*/} ;;
+    esac
+    shift
+done
+cp "$RELEASE_FILES/$name" "$out"
+"""
+
+
+@unittest.skipIf(os.name == "nt", "the stand-in command is a shell script")
+class FirstSteps(unittest.TestCase):
+    """scripts/onboard.sh, run on a synthetic release of one archive."""
+
+    TARGET = "x86_64-unknown-linux-musl"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.files = Path(directory.name) / "release"
+        self.tools = Path(directory.name) / "tools"
+        self.files.mkdir()
+        self.tools.mkdir()
+        name = f"iati-9.9.9-{self.TARGET}"
+        with tarfile.open(self.files / f"{name}.tar.gz", "w:gz") as archive:
+            entry = tarfile.TarInfo(f"{name}/iati")
+            entry.mode = 0o755
+            entry.size = len(STAND_IN)
+            archive.addfile(entry, io.BytesIO(STAND_IN.encode()))
+        digest = hashlib.sha256((self.files / f"{name}.tar.gz").read_bytes()).hexdigest()
+        (self.files / "SHA256SUMS").write_text(f"{digest}  {name}.tar.gz\n")
+        copier = self.tools / "curl"
+        copier.write_text(COPIER)
+        copier.chmod(0o755)
+
+    def steps(self, source, path):
+        script = Path(__file__).resolve().parent / "onboard.sh"
+        return subprocess.run(
+            ["bash", str(script), "archive", source, "9.9.9", self.TARGET],
+            env={**os.environ, "PATH": path, "RELEASE_FILES": str(self.files)},
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+
+    def test_a_download_uses_the_tool_found_before_the_search_path_is_narrowed(self):
+        # The archive route narrows the search path to rule out a compiler. A system
+        # whose download tool lives elsewhere, as on Windows, must still fetch the files.
+        # The address is the loopback interface, so nothing can leave this machine.
+        done = self.steps("https://127.0.0.1:9/release", f"{self.tools}{os.pathsep}{os.environ['PATH']}")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        route, target, seconds, build = done.stdout.rstrip("\n").split("\t")
+        self.assertEqual((route, target, build), ("archive", self.TARGET, "iati 9.9.9 (commit:synthetic)"))
+        self.assertGreaterEqual(float(seconds), 0)
+
+    def test_a_directory_of_release_files_needs_no_download_tool(self):
+        done = self.steps(str(self.files), os.environ["PATH"])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.split("\t")[0], "archive")
+
+    def test_a_download_that_leaves_no_file_stops_there(self):
+        # A tool that reports success without writing the file. The curl 8.14.1 of macOS 27
+        # does so for a refused connection and for a missing file when retries are on.
+        (self.tools / "curl").write_text("#!/bin/sh\nexit 0\n")
+        done = self.steps("https://127.0.0.1:9/release", f"{self.tools}{os.pathsep}{os.environ['PATH']}")
+        self.assertEqual(done.returncode, 1, done.stderr)
+        self.assertIn("Could not download https://127.0.0.1:9/release/SHA256SUMS", done.stderr)
+        self.assertEqual(done.stdout, "")
+
+    def test_a_damaged_archive_stops_before_the_program_runs(self):
+        archive = self.files / f"iati-9.9.9-{self.TARGET}.tar.gz"
+        archive.write_bytes(archive.read_bytes() + b"\0")
+        done = self.steps(str(self.files), os.environ["PATH"])
+        self.assertNotEqual(done.returncode, 0)
+        self.assertNotIn("\t", done.stdout)
 
 
 if __name__ == "__main__":
