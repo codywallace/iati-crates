@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 # The independent Python oracles and consumer assertions must always run.
 unset PYTHONOPTIMIZE
 cmp crates/iati-schema/src/syntax.rs crates/iati-xml/src/syntax.rs
+cmp crates/iati-schema/src/utf16.rs crates/iati-xml/src/utf16.rs
 cargo metadata --locked --all-features --format-version 1 > /dev/null
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
@@ -34,6 +35,12 @@ done
 offline=$(cargo tree --locked -p iati-fx -e normal)
 if grep -E 'reqwest|tokio|pyo3' <<< "$offline"; then
   echo 'Unexpected dependency in offline valuation' >&2
+  exit 1
+fi
+# The command reads local files only. An embedded query engine stays out of it.
+command=$(cargo tree --locked -p iati-cli -e normal)
+if grep -E 'reqwest|tokio|hyper|rustls|openssl|datafusion|sqlx|postgres' <<< "$command"; then
+  echo 'Unexpected network or engine dependency in the command' >&2
   exit 1
 fi
 for args in "-p iati-validator" "-p iati-crates --no-default-features --features validator" "-p iati-schema" "-p iati-json" "-p iati-codelists" "-p iati-crates --no-default-features --features full-json,validation"; do

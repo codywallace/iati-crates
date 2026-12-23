@@ -310,12 +310,22 @@ impl Builder {
                 "sector" | "recipient-country" | "recipient-region",
             ) if o.extended => {
                 let percentage = n.attr("percentage").map(decimal).transpose()?;
-                if percentage.is_some_and(|p| p < Decimal::ZERO || p > Decimal::ONE_HUNDRED) {
+                // Strict reading refuses a declaration that cannot be applied. Otherwise
+                // it is kept as written, with an empty code when none was given, so one
+                // unusable classification never costs a publication its transactions.
+                if o.strict
+                    && percentage.is_some_and(|p| p < Decimal::ZERO || p > Decimal::ONE_HUNDRED)
+                {
                     return Err(E::Invalid("percentage"));
                 }
+                let code = match n.need("code") {
+                    Ok(code) => code.into(),
+                    Err(missing) if o.strict => return Err(missing),
+                    Err(_) => String::new(),
+                };
                 let item = Allocation {
                     dimension: name.into(),
-                    code: n.need("code")?.into(),
+                    code,
                     vocabulary: n.owned("vocabulary"),
                     percentage,
                 };
@@ -407,9 +417,11 @@ impl Builder {
             }
         }
         if name == "iati-organisation" {
-            self.org.identifier = self
+            // The identifier stays in place until the record is accepted, so a
+            // refusal can still name the record.
+            let id = self
                 .id
-                .take()
+                .clone()
                 .ok_or(E::Missing("organisation-identifier"))?;
             if o.strict && self.org.reporting_org.is_none() {
                 return Err(E::Missing("reporting-org"));
@@ -417,6 +429,8 @@ impl Builder {
             if self.org.names.is_empty() {
                 return Err(E::Missing("organisation name"));
             }
+            self.id = None;
+            self.org.identifier = id;
             return Ok(Some(Record::Organisation(std::mem::take(&mut self.org))));
         }
         let Some(a) = self.activity.as_mut() else {
@@ -466,8 +480,11 @@ impl Builder {
                     end: b.end,
                     value: b.value.ok_or(E::Missing("value"))?,
                 };
-                if (name == "budget" && flow.end.is_none())
-                    || flow.end.is_some_and(|end| end < flow.start)
+                // Strict reading refuses an open budget or a period that ends before it
+                // starts. Otherwise the period is kept as the publisher declared it.
+                if o.strict
+                    && ((name == "budget" && flow.end.is_none())
+                        || flow.end.is_some_and(|end| end < flow.start))
                 {
                     return Err(E::Invalid("reversed planned period"));
                 }

@@ -1,4 +1,6 @@
-# Moving from 0.1 to the 0.2 workspace
+# Migration guide
+
+This page covers the move from 0.1 to 0.2 first, then [from 0.2 to 0.3](#moving-from-02-to-03).
 
 ## Moving to the AGPL-only 0.2.0 candidate
 
@@ -6,7 +8,7 @@ Before upgrading, review [licensing](legal/LICENSING.md) and [source and attribu
 
 Use [country budget headers](organisation-budgets.md) for organisation allocations. Do not combine them with breakdowns or activity transactions. `Session::refresh` is explicit and budgeted. Store the original report snapshot and digest separately before refreshing. The [monitor](upstream-watch.md) proposes metadata only.
 
-The eleven packages in this tree target 0.2.0 together. All eleven 0.2.0 candidates are unpublished. The 0.1 releases of `iati-types`, `iati-transform` and `iati-xml` use an older API. No 0.1 patch release is bundled. The toolchain floor tested here is Rust 1.95. Use one source and one version of `iati-types` across the dependency graph.
+The eleven library packages were released together as 0.2.0. For the changes that 0.3.0 makes, see [moving from 0.2 to 0.3](#moving-from-02-to-03). The 0.1 releases of `iati-types`, `iati-transform` and `iati-xml` use an older API. No 0.1 patch release is bundled. The toolchain floor tested here is Rust 1.95. Use one source and one version of `iati-types` across the dependency graph.
 
 **Recompute any 0.1 fixed-currency or incomplete native reports from the original transactions.** The old fixed path treated foreign amounts at parity. A missing currency could silently remove a transaction from the old native totals. The old totals alone cannot reveal which original amounts were affected.
 
@@ -47,7 +49,7 @@ Existing default features, financial JSON v1, native reports and the v1 Parquet 
 | Online access | Enable `datastore` for `gateway::Pager`. Parse the nested activity string through `json::full::datastore` with an explicit version. Keep the three search collections distinct. A source document ID is the paging key. |
 | Analysis | Keep the v1 valuation key. Enable `analytics` to add the v3 nodes, fields and money tables. Join by occurrence. Aggregate only selected kinds and use a semi-join or a reconciled allocation for repeated dimensions. |
 
-Bulk root detection now recognises BOM-marked UTF-16. Regenerate mirror inventories from the archive when comparing structural coverage. The legacy financial profile still rejects UTF-16 at ingestion. Use the full reader and the checked bridge if you choose to expand an existing financial population. Record that policy change with the new report.
+Bulk root detection now recognises BOM-marked UTF-16. Regenerate mirror inventories from the archive when comparing structural coverage. In 0.2 the legacy financial profile still rejects UTF-16 at ingestion, and [0.3 reads it](#moving-from-02-to-03). Use the full reader and the checked bridge if you choose to expand an existing financial population. Record that policy change with the new report.
 
 ## Before release
 
@@ -81,3 +83,27 @@ The standalone demo consumer is retained as an independent build control under `
 - Re-export full tables as v3. Use the record key plus `field_id` as the money key. Join `node_id` to the owner and `field_id` to the amount leaf. Use `amount_path`, `kind`, `currency_source` and `year`. Keep stock, interest, arrears, forecasts, plans, budget headers and lines distinct. Require exact Decimal128(38,12) before export. Use [the inventory](monetary-paths.tsv) to review selection.
 - Rebuild validation tables as v2. `Tables::new` records annotation with no filter. `Tables::with_policy` records a separate assessment at the requested threshold and scope. Require matching `gate_policy`, `unknown_disposition` and `gate_included` for selection. A kept unknown retains its decision. Recreate demonstration SQL tables for the new shape. Replaying a different snapshot requires a new destination.
 - The financial scenario filenames remain stable. Public examples now use [invented inputs](../crates/iati-crates/tests/data/README.md). Never mix these rates with production data or compare their valuation IDs with older extracts.
+
+## Moving from 0.2 to 0.3
+
+All twelve packages carry 0.3.0: the eleven libraries and the new `iati-cli`. Use one version of every `iati-*` crate in a dependency graph, and confirm it with `cargo tree -d`. The default features of every library are unchanged and Rust 1.95 remains the floor. Totals computed by 0.2.0 from publications it accepted are unchanged.
+
+**Converted amounts keep their value and change their identity.** `Snapshot::valuation_id` includes the `iati-fx` version, so 0.3.0 gives a different identity from 0.2.0 for the same snapshot, target and policy. The priced amounts are the same to all 28 places. A store that keys valuations on this identity will see every 0.3.0 row as a new valuation. Replace the earlier rows or keep them apart, because a total over both identities counts each flow twice.
+
+| Change | Who is affected | What to do |
+| --- | --- | --- |
+| `iati_xml::Options` has the new field `recover`. | Code that builds `Options` with a struct literal naming every field | End the literal with `..Options::default()`. The default leaves the field off and keeps strict behaviour. |
+| `iati_xml::Record` has the new variant `Omitted`. It is produced only when `recover` is set. | Code that matches `Record` exhaustively | Add an arm. Count the record and report `omitted.error`. |
+| `iati_xml::Document` has the new fields `omitted_count` and `ended`. `complete` is false when a record was left out. | Code that destructures `Document`, or treats a clean end as completeness | Use `complete` to decide whether a document may be published. Use `ended` for a clean end alone. |
+| UTF-16 input with a byte order mark is read, and so is a declaration that spells UTF-8 as `utf8`. 0.2.0 refused both as an unsupported encoding. | Pipelines that converted such files first or counted them as refused | Remove the conversion step if you wish. Other encodings, and UTF-16 without a mark, are still refused. |
+| `ParseError::Unsupported` names what it found: `encoding ISO-8859-1`, or `version 1.05. This reader accepts IATI 2.03, and 2.01 and 2.02 with the legacy option`. | Code or tests that match the message | Match the variant. Treat the text as a message for people. |
+| Extended, non-strict XML reading keeps a classification it cannot apply: a sector or recipient without a code, a percentage outside 0 to 100, a budget with a missing or reversed period. 0.2.0 returned an error for the publication. | Callers who set `extended: true` and relied on that error | Set `strict: true` to keep refusing, or check `code` and `percentage` before allocating. `iati_transform::shares::divide` leaves such a transaction whole and reports `Basis::Unresolved`. |
+| `ParseError::At` has new display text. | Code or tests that match the message | Match on the fields `source_name`, `offset`, `path`, `id`, `ordinal` and `transaction`. |
+| An unknown transaction type is shown in quotes: `unknown code "3 "` and `unsupported transaction type "3 "`. White space around a published code is now visible. | Code or tests that match the message | Match the error variant. Choose how such codes are read with `iati_transform::Codes`. |
+| `iati_transform::Report` has the new public field `padded_codes`. | Code that builds or destructures a `Report` by naming every field | Obtain reports from `Totals`, and add `..` to a destructuring pattern. |
+| `iati-bulk` requires `zip` 9.0.5 or later, which carries fixes that no release of `zip` 6 has. `iati_bulk::Error::Zip` holds the newer `zip::result::ZipError`. | Code that names the `zip` 6 error type, and builds that pin `zip` 6 | Update `zip` in your own manifest, or let Cargo resolve it. `zip` 9 needs Rust 1.89, below this workspace's floor of 1.95. |
+| `iati-arrow` depends on `iati-transform`. | Builds that used `iati-arrow` alone | No code change. The added crate is small and has no network or engine dependency. |
+| New tables and Parquet metadata from `iati_arrow::view`. | Nobody. The v1 transaction batch and relational v3 tables are unchanged. | Opt in when you want one flat row per transaction with shares. |
+| Datasets written by a development build of the `iati` command before 0.3.0 used unversioned file names. The released command writes `iati-dataset/v2` and refuses the earlier layout with exit code 4. | Anyone who exported with a checkout build of the command | Export into a new directory. The [dataset guide](dataset.md#format-versions) explains the format and its versioning. |
+
+Every crate now exports `VERSION`, and `iati_crates::versions()` lists the linked libraries, so derived data can record the code that produced it. The `iati_cli` library inside the `iati-cli` package serves the command and its tests. It makes no promise of stability. Build your own programs on `iati-crates`. `clap` and the Parquet writer stay out of library builds unless you enable them.

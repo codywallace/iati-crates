@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 #![doc=include_str!("../README.md")]
+
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 mod accumulator;
+mod codes;
+pub mod request;
+pub mod shares;
 pub use accumulator::Accumulator;
 use chrono::Datelike;
+pub use codes::Codes;
 #[cfg(feature = "fx")]
 use iati_fx::{Policy, Snapshot, Units};
 use iati_types::{Activity, CurrencyCode, FieldError, Transaction, TxType};
@@ -19,7 +27,7 @@ pub enum Problem {
     Field(#[from] FieldError),
     #[error("missing value-date")]
     MissingDate,
-    #[error("unknown code {0}")]
+    #[error("unknown code {0:?}")]
     Unknown(String),
     #[cfg(feature = "fx")]
     #[error(transparent)]
@@ -105,11 +113,27 @@ pub struct Report {
     pub valuation_id: Option<String>,
     /// One-based ordinals in the input stream, including out-of-scope rows.
     pub repaired_rows: Vec<usize>,
+    /// Transactions seen whose type code is published with white space around it.
+    /// [`Totals::codes`] decides how they are read. The count is the same either way.
+    pub padded_codes: usize,
     coverage: Coverage,
+    tally: BTreeMap<Key, usize>,
 }
 impl Report {
     pub fn coverage(&self) -> Coverage {
         self.coverage
+    }
+    /// Transactions that contributed to one group. Excluded and out-of-scope rows never count.
+    pub fn count(&self, key: &Key) -> usize {
+        self.tally.get(key).copied().unwrap_or(0)
+    }
+    /// Contributing transactions for a native or converted group, zero when the group is absent.
+    pub fn count_at(&self, period: Option<(i32, u32)>, kind: TxType, c: &CurrencyCode) -> usize {
+        self.count(&Key {
+            period,
+            kind,
+            currency: c.clone(),
+        })
     }
     pub fn require_complete(self) -> Result<Self> {
         if self.coverage.complete() {
@@ -195,6 +219,7 @@ pub struct Totals<'a> {
     only: Option<TxType>,
     period: Period,
     limit: Option<usize>,
+    codes: Codes,
     #[cfg(feature = "fx")]
     conversion: Option<(&'a CurrencyCode, &'a Snapshot)>,
     #[cfg(feature = "fx")]
@@ -227,6 +252,16 @@ impl<'a> Totals<'a> {
         }
         self.period = Period::Fiscal(start_month);
         Ok(self)
+    }
+    /// Choose how a type code published with white space around it is read.
+    ///
+    /// As published, `"3 "` is not a known type and the transaction is
+    /// unclassifiable. Trimmed, it is a disbursement and joins the other
+    /// disbursements. [`Report::padded_codes`] counts such transactions under
+    /// either policy.
+    pub fn codes(mut self, codes: Codes) -> Self {
+        self.codes = codes;
+        self
     }
     pub fn collect_issues(self) -> Self {
         self.issue_limit(100)
@@ -310,15 +345,22 @@ impl<'a> Totals<'a> {
         let r = &mut acc.report;
         for (i, t) in a.transactions.iter().enumerate() {
             r.coverage.seen += 1;
-            let value = if matches!(t.tx_type, TxType::Unknown(_)) || t.validate_code().is_err() {
-                r.coverage.unclassifiable += 1;
-                Err(Problem::Unknown(t.code_text()))
-            } else if self.only.is_some_and(|k| k != t.tx_type) {
-                r.coverage.out_of_scope += 1;
-                continue;
-            } else {
-                r.coverage.selected += 1;
-                self.amount(t, a.default_currency.as_ref())
+            r.padded_codes += usize::from(t.details.raw_type.as_deref().is_some_and(Codes::padded));
+            // The type under the chosen reading of the published code.
+            let kind = self.codes.kind(t);
+            let value = match kind {
+                None => {
+                    r.coverage.unclassifiable += 1;
+                    Err(Problem::Unknown(t.code_text()))
+                }
+                Some(kind) if self.only.is_some_and(|k| k != kind) => {
+                    r.coverage.out_of_scope += 1;
+                    continue;
+                }
+                Some(_) => {
+                    r.coverage.selected += 1;
+                    self.amount(t, a.default_currency.as_ref())
+                }
             };
             match value {
                 Ok((currency, amount, converted, repaired)) => {
@@ -341,9 +383,15 @@ impl<'a> Totals<'a> {
                     };
                     let key = Key {
                         period,
-                        kind: t.tx_type,
+                        kind: kind.unwrap_or(t.tx_type),
                         currency,
                     };
+                    // Clone the key only when a group first appears.
+                    if let Some(n) = r.tally.get_mut(&key) {
+                        *n += 1;
+                    } else {
+                        r.tally.insert(key.clone(), 1);
+                    }
                     match amount {
                         Amount::Native(v) => acc.groups.entry(key).or_default().add(v),
                         #[cfg(feature = "fx")]

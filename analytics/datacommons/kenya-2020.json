@@ -1,0 +1,20 @@
+{
+  "about": "One pinned observation for an offline join test. The series is Net official development assistance received (current US$), indicator DT.ODA.ODAT.CD of the World Bank World Development Indicators, as served by Data Commons. World Bank data is licensed CC BY 4.0. Keep this attribution with the value.",
+  "retrieved": "2026-12-22T05:53:57Z",
+  "request": "GET https://api.datacommons.org/v2/observation?date=2020&variable.dcids=worldBank/DT_ODA_ODAT_CD&entity.dcids=country/KEN&select=date&select=value&select=variable&select=entity",
+  "response_sha256": "845e842ebc0855d3a8297a6dcfb4fe872ca31ceb64079df45665b56e1a7afb54",
+  "observations": [
+    {
+      "variable": "worldBank/DT_ODA_ODAT_CD",
+      "entity": "country/KEN",
+      "date": "2020",
+      "value": "3990595703.125",
+      "unit": "USDollar",
+      "observationPeriod": "P1Y",
+      "measurementMethod": "WorldBank_WDI_CSV",
+      "facet": "14651043320882170264",
+      "provenance": "dc/base/WorldBankDatasets",
+      "provenanceUrl": "https://databank.worldbank.org/source/world-development-indicators"
+    }
+  ]
+}

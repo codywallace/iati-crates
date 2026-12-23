@@ -26,6 +26,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     tx += a.transactions.len()
                 }
                 Ok(iati_xml::Record::Organisation(_)) => orgs += 1,
+                // Records are only left out when `Options::recover` is set.
+                Ok(iati_xml::Record::Omitted(_)) => {}
                 Err(e) => {
                     reason = Some(e.to_string());
                     acts = 0;

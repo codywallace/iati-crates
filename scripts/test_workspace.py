@@ -1,5 +1,6 @@
 """Local regression tests for the repository checks. No credentials or network required."""
 
+import datetime
 import graphlib
 import json
 import tempfile
@@ -55,6 +56,116 @@ class WorkspaceTests(unittest.TestCase):
         self.assertIn("/crates/d/iati-fx", w.header(name, "0.2.0", "1.95", {name}))
         self.assertIn("0.2.0--rc.1", w.header(name, "0.2.0-rc.1", "1.95", set()))
 
+    def test_root_page_shows_one_dated_total_for_every_package(self):
+        seen = w.Snapshot("0.2.0", datetime.date(2026, 12, 22), {"iati-fx": 11})
+        root = w.header("iati-crates", "0.2.0", "1.95", {"iati-crates"}, root=True, observed=seen)
+        self.assertIn(
+            "1%20crate%20%C2%B7%20all--time%20downloads-11%20%C2%B7%2022%20Dec%202026-087e83", root
+        )
+        self.assertIn("across 1 published crate, 11 on 22 Dec 2026", root)
+        self.assertNotIn("/crates/d/", root)
+        self.assertNotIn("downloads", w.header("iati-crates", "0.2.0", "1.95", {"iati-crates"}, root=True))
+        many = seen._replace(downloads={"iati-fx": 11, "iati-types": 6785, "iati-xml": 5898})
+        self.assertIn("3 published crates, 12,694 on", w.combined_downloads(many))
+        self.assertIn("3%20crates%20%C2%B7", w.combined_downloads(many))
+
+    def test_catalogue_and_install_follow_the_released_version(self):
+        seen = w.Snapshot("0.2.0", datetime.date(2026, 12, 22), {"iati-fx": 11})
+        rows = w.table({"iati-fx"}, seen)
+        self.assertEqual(len(rows.splitlines()), 2 + len(w.CATALOG))
+        self.assertIn("**[iati-fx](https://crates.io/crates/iati-fx/0.2.0)**", rows)
+        self.assertIn("[API&nbsp;docs](https://docs.rs/iati-fx/0.2.0/iati_fx/)", rows)
+        self.assertIn(
+            "**[iati-xml](crates/iati-xml)**<br>[Guide](crates/iati-xml)&nbsp;·&nbsp;Unreleased", rows
+        )
+        self.assertNotIn("0.2.0", w.table({"iati-fx"}))
+        self.assertIn("https://docs.rs/iati-fx/)", w.table({"iati-fx"}))
+        self.assertIn('version = "0.2.0"', w.install({"iati-crates"}, seen))
+        for published, observed in [({"iati-crates"}, None), (set(), seen)]:
+            self.assertNotIn("version", w.install(published, observed))
+
+    REGISTRY = (
+        "# reviewed list\n"
+        'published = ["iati-fx", "iati-types"]\n'
+        "\n[snapshot]\n"
+        'version = "0.2.0"\n'
+        "date = 2026-12-22\n"
+        "\n[snapshot.downloads]\n"
+        "iati-fx = 11\n"
+        "iati-types = 6785\n"
+    )
+
+    def test_snapshot_counts_each_published_package_once(self):
+        good = self.REGISTRY
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.toml"
+            path.write_text(good)
+            seen = w.snapshot(path)
+            self.assertEqual((seen.version, seen.date), ("0.2.0", datetime.date(2026, 12, 22)))
+            self.assertEqual(sum(seen.downloads.values()), 6796)
+            for broken in [
+                good.replace("iati-types = 6785\n", ""),  # A published package is left out.
+                good + "iati-xml = 1\n",  # An unpublished package is counted.
+                good + "iati-fx = 1\n",  # A package is counted twice.
+                good.replace("= 11", "= -1"),
+                good.replace("= 11", "= true"),
+                good.replace("= 11", "= 1.5"),
+                good.replace("2026-12-22", '"2026-12-22"'),
+                good.replace('"0.2.0"', '"0.2"'),
+                good.replace("date = 2026-12-22\n", ""),
+            ]:
+                self.assertNotEqual(broken, good)
+                path.write_text(broken)
+                with self.assertRaises(ValueError):
+                    w.snapshot(path)
+            path.write_text('published = ["iati-fx"]\n')
+            self.assertIsNone(w.snapshot(path))
+
+    def test_refresh_counts_exact_ids_and_a_failure_keeps_the_dated_total(self):
+        crates = [
+            {"id": "iati-fx", "downloads": 12, "max_stable_version": "0.2.0"},
+            {"id": "iati-types", "downloads": 6800, "max_stable_version": "0.2.0"},
+            {"id": "iati-types-extra", "downloads": 999, "max_stable_version": "9.9.9"},
+        ]
+        asked = []
+
+        def answer(names):
+            asked.append(names)
+            return {"crates": crates}
+
+        def offline(names):
+            raise OSError("offline")
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.toml"
+            path.write_text(self.REGISTRY)
+            w.refresh(path, today=datetime.date(2027, 1, 5), fetch=answer)
+            self.assertEqual(asked, [["iati-fx", "iati-types"]])
+            seen = w.snapshot(path)
+            self.assertEqual(seen.date, datetime.date(2027, 1, 5))
+            self.assertEqual(seen.downloads, {"iati-fx": 12, "iati-types": 6800})
+            saved = path.read_text()
+            self.assertTrue(saved.startswith(self.REGISTRY.split("\n[snapshot]")[0]))
+            # A second refresh with the same answer and date changes nothing.
+            w.refresh(path, today=datetime.date(2027, 1, 5), fetch=answer)
+            self.assertEqual(path.read_text(), saved)
+            failures = [
+                offline,
+                lambda names: {"crates": crates[:1]},
+                lambda names: {"crates": crates[:2] + crates[:1]},
+                lambda names: {"crates": [dict(crates[0], max_stable_version="0.3.0"), crates[1]]},
+                lambda names: {"crates": [dict(crates[0], max_stable_version=None), crates[1]]},
+                lambda names: {"crates": [dict(crates[0], downloads=None), crates[1]]},
+                lambda names: {"crates": [dict(crates[0], downloads=True), crates[1]]},
+                lambda names: {},
+                lambda names: [],
+            ]
+            for fetch in failures:
+                with self.assertRaisesRegex(ValueError, "Kept 6,812 from 2027-01-05"):
+                    w.refresh(path, today=datetime.date(2027, 2, 1), fetch=fetch)
+                self.assertEqual(path.read_text(), saved)
+                self.assertEqual([p.name for p in Path(directory).iterdir()], ["registry.toml"])
+
     def test_order_includes_optional_renamed_and_build_dependencies(self):
         p = {s: package(s) for s in ["app", "types", "model"]}
         p["app"]["dependencies"] = [dict(dep("model"), rename="m")]
@@ -84,6 +195,24 @@ class WorkspaceTests(unittest.TestCase):
         p["app"]["dependencies"] = []
         with self.assertRaises(ValueError):
             w.release_plan(p)
+
+    def test_the_command_is_released_with_the_libraries_and_has_no_readme_program(self):
+        self.assertEqual(w.COMMANDS, {"iati-cli"})
+        self.assertLess(w.COMMANDS, w.CATALOG.keys())
+        self.assertEqual(list(w.CATALOG)[-1], "iati-cli")
+        # Until its first release is confirmed the root table links to the guide only.
+        (row,) = [line for line in w.table(set()).splitlines() if "iati-cli" in line]
+        self.assertIn("Unreleased", row)
+        self.assertNotIn("crates.io", row)
+        seen = w.Snapshot("0.3.0", None, {})
+        (row,) = [line for line in w.table({"iati-cli"}, seen).splitlines() if "iati-cli" in line]
+        self.assertIn("https://crates.io/crates/iati-cli/0.3.0", row)
+        self.assertIn("https://docs.rs/iati-cli/0.3.0/iati_cli/", row)
+        # Its guide shows commands, so it is not one of the marked Rust programs.
+        source = (w.ROOT / "scripts/readme_check.py").read_text()
+        self.assertIn("if name not in w.COMMANDS", source)
+        guide = (w.ROOT / "crates/iati-cli/README.md").read_text()
+        self.assertNotIn("<!-- iati:example -->", guide)
 
     def test_readme_example_integrity(self):
         original = (w.ROOT / "README.md").read_text()

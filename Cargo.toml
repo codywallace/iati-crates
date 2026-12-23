@@ -3,23 +3,23 @@ members = ["crates/*"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.95"
 license = "AGPL-3.0-only"
 repository = "https://github.com/codywallace/iati-crates"
 
 [workspace.dependencies]
-iati-validator = { version = "0.2.0", path = "crates/iati-validator", default-features = false }
-iati-codelists = { version = "0.2.0", path = "crates/iati-codelists" }
-iati-schema = { version = "0.2.0", path = "crates/iati-schema", default-features = false }
-iati-types = { version = "0.2.0", path = "crates/iati-types", default-features = false }
-iati-xml = { version = "0.2.0", path = "crates/iati-xml", default-features = false }
-iati-transform = { version = "0.2.0", path = "crates/iati-transform", default-features = false }
-iati-fx = { version = "0.2.0", path = "crates/iati-fx", default-features = false }
-iati-json = { version = "0.2.0", path = "crates/iati-json", default-features = false }
-iati-bulk = { version = "0.2.0", path = "crates/iati-bulk", default-features = false }
-iati-arrow = { version = "0.2.0", path = "crates/iati-arrow", default-features = false }
+iati-validator = { version = "0.3.0", path = "crates/iati-validator", default-features = false }
+iati-codelists = { version = "0.3.0", path = "crates/iati-codelists" }
+iati-schema = { version = "0.3.0", path = "crates/iati-schema", default-features = false }
+iati-types = { version = "0.3.0", path = "crates/iati-types", default-features = false }
+iati-xml = { version = "0.3.0", path = "crates/iati-xml", default-features = false }
+iati-transform = { version = "0.3.0", path = "crates/iati-transform", default-features = false }
+iati-fx = { version = "0.3.0", path = "crates/iati-fx", default-features = false }
+iati-json = { version = "0.3.0", path = "crates/iati-json", default-features = false }
+iati-bulk = { version = "0.3.0", path = "crates/iati-bulk", default-features = false }
+iati-arrow = { version = "0.3.0", path = "crates/iati-arrow", default-features = false }
 
 chrono = { version = "0.4.42", default-features = false, features = ["std"] }
 rust_decimal = { version = "1.38", default-features = false, features = ["std"] }
@@ -35,7 +35,15 @@ sha2 = "0.10"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots","stream"] }
 tokio = { version = "1", features = ["fs","io-util","rt-multi-thread","time","sync","macros"] }
 tempfile = "3"
-zip = { version = "6", default-features = false, features = ["deflate"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 arrow-array = "57"
 arrow-schema = "57"
 parquet = { version = "57", default-features = false, features = ["arrow","snap"] }
+
+# Distribution build of the `iati` command: `cargo build --profile dist -p iati-cli`.
+# Library users and the default release profile are unaffected.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = true

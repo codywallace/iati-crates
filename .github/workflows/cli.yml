@@ -1,0 +1,253 @@
+name: Command
+
+"on":
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      attest:
+        description: Record build provenance for the executables and wheels of this revision
+        required: true
+        type: boolean
+        default: false
+      release:
+        description: Time the public release with this tag instead of building, for example iati-cli-v0.3.0
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iati-command-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.release }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  test:
+    name: Command tests on ${{ matrix.os }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.release == '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26, windows-2025]
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - name: Check out the proposed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the compiler
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustc -Vv
+      - name: Test the command, including replacement while files are held open
+        shell: bash
+        run: cargo test --locked -p iati-cli
+
+  build:
+    name: Executable for ${{ matrix.target }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.release == '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-24.04
+            flags: ""
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+            flags: ""
+          - target: aarch64-apple-darwin
+            os: macos-26
+            flags: ""
+          - target: x86_64-apple-darwin
+            os: macos-15-intel
+            flags: ""
+          - target: x86_64-pc-windows-msvc
+            os: windows-2025
+            flags: -C target-feature=+crt-static
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      RUSTFLAGS: ${{ matrix.flags }}
+      TARGET: ${{ matrix.target }}
+      IATI_BUILD_COMMIT: ${{ github.sha }}
+    steps:
+      - name: Check out the revision to build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for packaging
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the compiler and the target
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustc -Vv
+      - name: Build the optimized executable
+        shell: bash
+        run: cargo build --locked --profile dist -p iati-cli --target "$TARGET"
+      - name: Check how it is linked, run it and package it
+        shell: bash
+        run: |
+          python -B scripts/dist.py check "target/$TARGET/dist" --target "$TARGET" --commit "$GITHUB_SHA"
+          python -B scripts/dist.py pack "target/$TARGET/dist" --target "$TARGET" --out release
+      - name: Keep the archive for the next jobs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iati-${{ matrix.target }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  wheels:
+    name: Wheels and checksums
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the packaging scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for packaging
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Collect the archive of every target
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: iati-*-*
+          path: release
+          merge-multiple: true
+      - name: Wrap each executable in a wheel, write the checksums and verify the set
+        shell: bash
+        run: |
+          python -B scripts/dist.py wheels release
+          python -B scripts/dist.py sums release
+          python -B scripts/dist.py verify release --commit "$GITHUB_SHA"
+      - name: Keep the complete set
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iati-release
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  install:
+    name: Install without a compiler on ${{ matrix.os }}
+    needs: wheels
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-15-intel, windows-2025]
+    steps:
+      - name: Check out the install script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for the wheel
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Fetch the complete set
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: iati-release
+          path: ${{ runner.temp }}/release
+      - name: Verify, install and ask the first question outside the checkout
+        shell: bash
+        run: |
+          version=$(python -B scripts/dist.py version)
+          bash scripts/onboard.sh archive "$RUNNER_TEMP/release" "$version"
+          bash scripts/onboard.sh wheel "$RUNNER_TEMP/release" "$version"
+
+  attest:
+    name: Record build provenance
+    needs: [test, install]
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.attest && inputs.release == '' &&
+      github.repository == 'codywallace/iati-crates' && github.repository_id == '1069485870' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '115330226' &&
+      github.triggering_actor == 'codywallace' &&
+      github.workflow_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Fetch the complete set
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: iati-release
+          path: release
+      - name: Attest every archive and wheel named in the checksums
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: release/SHA256SUMS
+
+  public:
+    name: First answer from the public release on ${{ matrix.os }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release != '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-15-intel, windows-2025]
+    env:
+      RELEASE: ${{ inputs.release }}
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - name: Check out the timing script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for the wheel routes
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the prerequisites that the routes assume
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: uv==0.13.12
+          rustup toolchain install stable --profile minimal
+          rustc -Vv
+      - name: Time each route from an empty directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE" =~ ^iati-cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version=${RELEASE#iati-cli-v}
+          source="https://github.com/codywallace/iati-crates/releases/download/$RELEASE"
+          for route in archive archive archive wheel wheel wheel uvx uvx uvx crate; do
+            bash scripts/onboard.sh "$route" "$source" "$version" | tee -a onboarding.tsv
+          done
+          { echo '```'; cat onboarding.tsv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the measurements
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: onboarding-${{ matrix.os }}
+          path: onboarding.tsv
+          if-no-files-found: error
+          retention-days: 30

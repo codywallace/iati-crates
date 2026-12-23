@@ -1,0 +1,23 @@
+# An experiment, kept out of the main workspace so its engine and Arrow version
+# never reach library builds. See docs/architecture.md for what it measured.
+[package]
+name = "iati-query-prototype"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-only"
+description = "Experimental embedded SQL and typed requests over an iati export dataset"
+
+[workspace]
+
+[dependencies]
+datafusion = { version = "56", default-features = false, features = ["parquet", "sql", "datetime_expressions"] }
+datafusion-sql = { version = "56", default-features = false, features = ["unparser"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+serde_json = "1"
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = true

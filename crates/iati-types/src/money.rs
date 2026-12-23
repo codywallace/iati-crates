@@ -19,7 +19,7 @@ pub enum FieldError {
     Date(String),
     #[error("invalid or empty identifier")]
     Identifier,
-    #[error("unsupported transaction type {0}")]
+    #[error("unsupported transaction type {0:?}")]
     TxType(String),
 }
 

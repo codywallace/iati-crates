@@ -2,9 +2,10 @@
 
 <!-- iati:badges -->
 [![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
-[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
+[![iati-validator on crates.io](https://img.shields.io/crates/v/iati-validator)](https://crates.io/crates/iati-validator) [![iati-validator downloads](https://img.shields.io/crates/d/iati-validator)](https://crates.io/crates/iati-validator) [![iati-validator docs.rs](https://img.shields.io/docsrs/iati-validator)](https://docs.rs/iati-validator/)
 <!-- /iati:badges -->
 
 **Read an official publication report once, inspect findings for individual records and apply a filtering policy only when requested.**
@@ -15,7 +16,7 @@ Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.t
 
 ```toml
 [dependencies]
-iati-validator = "0.2.0"
+iati-validator = "0.3.0"
 ```
 
 Offline by default. Use `http` for published report retrieval. The additional `submit` feature exposes a separate explicit XML upload operation.

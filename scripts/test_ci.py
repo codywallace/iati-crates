@@ -8,8 +8,10 @@ import json
 import jsonschema
 import yaml
 
+import check_config
+
 from assurance import CHECKS, binding, digest, eligible, verify_ci
-from check_config import ROOT, WORKFLOW, Unique, check_ci, check_monitor
+from check_config import ROOT, WORKFLOW, Unique, check_ci, check_command, check_monitor
 from test_assurance import AGREEMENT, E, OWNER, R, grant
 
 DOC = yaml.load((ROOT / "workflows/ci.yml").read_bytes(), Loader=Unique)
@@ -68,6 +70,80 @@ class Workflow(unittest.TestCase):
             mutate(altered)
             with self.assertRaises(ValueError):
                 check_monitor(altered)
+
+    def test_command(self):
+        doc = yaml.load((ROOT / "workflows/cli.yml").read_bytes(), Loader=Unique)
+        check_command(doc)
+        jobs = doc["jobs"]
+        self.assertEqual(set(jobs), {"test", "build", "wheels", "install", "attest", "public"})
+        self.assertNotIn("IATI required", [job["name"] for job in jobs.values()])
+        # Every target is built on a machine that can run it, and installed on one that did not build it.
+        built = {leg["target"]: leg["os"] for leg in jobs["build"]["strategy"]["matrix"]["include"]}
+        self.assertEqual(set(built.values()), set(jobs["install"]["strategy"]["matrix"]["os"]))
+        self.assertEqual(len(built), 5)
+        self.assertEqual(jobs["build"]["env"]["IATI_BUILD_COMMIT"], "${{ github.sha }}")
+        self.assertIn("windows-2025", jobs["test"]["strategy"]["matrix"]["os"])
+        # A release tag is read from the environment and checked before it is used.
+        timing = jobs["public"]["steps"][-2]["run"]
+        self.assertEqual(jobs["public"]["env"]["RELEASE"], "${{ inputs.release }}")
+        self.assertNotIn("inputs.", timing)
+        self.assertIn(r'[[ "$RELEASE" =~ ^iati-cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]]', timing)
+        def repinned(altered):
+            # With the digest recomputed, only the stated rules stand in the way.
+            saved, check_config.COMMAND_WORKFLOW = check_config.COMMAND_WORKFLOW, digest(altered)
+            try:
+                check_command(altered)
+            finally:
+                check_config.COMMAND_WORKFLOW = saved
+
+        repinned(deepcopy(doc))
+        rules = [
+            lambda d: d["on"].update(pull_request_target={}),
+            lambda d: d["on"].update(release={"types": ["published"]}),
+            lambda d: d["permissions"].update(contents="write"),
+            lambda d: d["jobs"]["build"].update(permissions={"contents": "write"}),
+            lambda d: d["jobs"]["wheels"].update(permissions={"id-token": "write"}),
+            lambda d: d["jobs"]["attest"]["permissions"].update(contents="write"),
+            lambda d: d["jobs"]["attest"]["permissions"].update(packages="write"),
+            lambda d: d["jobs"]["attest"].update({"if": "always()"}),
+            lambda d: d["jobs"]["attest"].update({"if": d["jobs"]["attest"]["if"] + " || true"}),
+            lambda d: d["jobs"]["attest"].update(needs=["install"]),
+            lambda d: d["jobs"]["attest"]["steps"].insert(0, {"run": "make release"}),
+            lambda d: d["jobs"]["attest"]["steps"].pop(),
+            lambda d: d["jobs"]["install"].update(needs="build"),
+            lambda d: d["jobs"]["wheels"].update(needs="test"),
+            lambda d: d["jobs"]["build"]["steps"][0]["with"].update({"persist-credentials": True}),
+            lambda d: d["jobs"]["build"]["steps"][0].update(uses="actions/checkout@v7"),
+            lambda d: d["jobs"]["build"]["steps"][-1].update(uses="softprops/action-gh-release@" + "a" * 40),
+            lambda d: d["jobs"]["build"]["steps"][3].update({"continue-on-error": True}),
+            lambda d: d["jobs"]["build"]["steps"][3].update(env={"CARGO_REGISTRY_TOKEN": "${{ secrets.CRATES }}"}),
+            lambda d: d["jobs"]["wheels"]["steps"][-1].update(env={"GH_TOKEN": "${{ github.token }}"}),
+            lambda d: d["jobs"]["test"].update(name="IATI required"),
+            lambda d: d["jobs"].update(required=deepcopy(d["jobs"]["test"])),
+            lambda d: d["jobs"]["test"].update(environment="release"),
+            *(
+                lambda d, term=term: d["jobs"]["attest"].update(
+                    {"if": d["jobs"]["attest"]["if"].replace(term, "true")}
+                )
+                for term in check_config.PROVENANCE
+            ),
+        ]
+        for index, mutate in enumerate(rules):
+            altered = deepcopy(doc)
+            mutate(altered)
+            with self.subTest(rule=index), self.assertRaises(ValueError):
+                repinned(altered)
+        # Anything else, such as a weakened step, differs from the reviewed digest.
+        for mutate in [
+            lambda d: d["jobs"]["test"]["steps"][-1].update(run="true"),
+            lambda d: d["jobs"]["build"]["steps"][4].update(run="true"),
+            lambda d: d["jobs"]["install"]["steps"].pop(),
+            lambda d: d["jobs"]["build"]["strategy"]["matrix"]["include"].pop(),
+        ]:
+            altered = deepcopy(doc)
+            mutate(altered)
+            with self.assertRaises(ValueError):
+                check_command(altered)
 
     def test_gate(self):
         check_ci(DOC)

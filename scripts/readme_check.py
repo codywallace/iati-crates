@@ -45,7 +45,10 @@ def example(page, package, root=False):
 
 def run(crates, *, packaged):
     pages = {"root": w.ROOT / "README.md"}
-    pages.update({name: crates[name] / "README.md" for name in w.CATALOG})
+    # A command's guide shows commands. The rehearsal installs and runs it instead.
+    pages.update(
+        {name: crates[name] / "README.md" for name in w.CATALOG if name not in w.COMMANDS}
+    )
     env = dict(os.environ, CARGO_NET_OFFLINE="true")
     if not env.get("CARGO_TARGET_DIR"):
         env["CARGO_TARGET_DIR"] = str(w.ROOT / "target")

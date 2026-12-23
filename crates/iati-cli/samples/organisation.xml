@@ -1,0 +1,23 @@
+<iati-organisations version="2.03">
+  <iati-organisation default-currency="USD" xml:lang="en">
+    <organisation-identifier>GB-CHC-999999</organisation-identifier>
+    <name><narrative>Example</narrative></name>
+    <reporting-org ref="GB-CHC-999999" type="21"><narrative>Example</narrative></reporting-org>
+    <total-budget status="1">
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+      <value value-date="2020-01-01">2000.00</value>
+      <budget-line ref="L1"><value value-date="2020-01-01">1300</value><narrative>Learning</narrative></budget-line>
+      <budget-line ref="L2"><value value-date="2020-01-01">700</value><narrative>Operations</narrative></budget-line>
+    </total-budget>
+    <recipient-country-budget status="1">
+      <recipient-country code="KE"/>
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+      <value value-date="2020-01-01">900</value>
+    </recipient-country-budget>
+    <total-expenditure>
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+      <value value-date="2020-12-31">800</value>
+      <expense-line ref="E1"><value value-date="2020-12-31">800</value><narrative>Delivery</narrative></expense-line>
+    </total-expenditure>
+  </iati-organisation>
+</iati-organisations>

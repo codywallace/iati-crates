@@ -175,6 +175,62 @@ fn strict_metadata_and_planning_cardinality() {
 }
 
 #[test]
+fn lenient_reading_keeps_unusable_classifications_as_written() {
+    let payment = "<transaction><transaction-type code='3'/><transaction-date iso-date='2024-02-29'/><value value-date='2024-02-29'>5</value></transaction>";
+    let cases = [
+        (
+            "<sector percentage='50'/><sector code='11110' percentage='50'/>",
+            "code",
+        ),
+        (
+            "<recipient-country code='KE' percentage='150'/>",
+            "percentage",
+        ),
+        ("<recipient-region code=' ' vocabulary='1'/>", "code"),
+        (
+            "<budget><period-start iso-date='2021-01-01'/><period-end iso-date='2020-12-31'/><value value-date='2021-01-01'>9</value></budget>",
+            "reversed planned period",
+        ),
+    ];
+    for (declared, problem) in cases {
+        let xml = fragment(&format!("{declared}{payment}"));
+        // A strict reader names the problem and stops.
+        let refused = extended(&xml).unwrap_err().to_string();
+        assert!(refused.contains(problem), "{refused}");
+        // A lenient reader keeps the money and the declaration for the caller to judge.
+        let lenient = Options {
+            extended: true,
+            ..Options::default()
+        };
+        let activity = with_options(xml.as_bytes(), lenient)
+            .next()
+            .unwrap()
+            .unwrap();
+        assert_eq!(activity.transactions.len(), 1, "{declared}");
+        let details = &activity.details;
+        match problem {
+            "code" => assert!(details.allocations.iter().any(|a| a.code.is_empty())),
+            "percentage" => {
+                assert_eq!(details.allocations[0].percentage, Some(150.into()))
+            }
+            _ => assert!(details.planned[0].end.unwrap() < details.planned[0].start),
+        }
+    }
+    // Text that is not a number has no faithful representation, so it still fails.
+    let xml = fragment("<sector code='11110' percentage='half'/>");
+    let lenient = Options {
+        extended: true,
+        ..Options::default()
+    };
+    assert!(
+        with_options(xml.as_bytes(), lenient)
+            .next()
+            .unwrap()
+            .is_err()
+    );
+}
+
+#[test]
 fn legacy_extension_and_financial_projection_are_independent() {
     for version in ["2.01", "2.02", "2.03"] {
         let row = "<transaction><transaction-type code='3'/><transaction-date iso-date='2024-02-29'/><value value-date='2024-02-29'>-3.00</value><sector code='01'/><sector code='02'/><extra xmlns='urn:foreign'><value>42</value></extra></transaction>";

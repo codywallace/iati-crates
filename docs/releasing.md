@@ -1,6 +1,6 @@
 # Releasing the Rust packages
 
-Use one version for the coordinated 0.2 candidate and retain the existing per-package tag format. For example, a release of `iati-types` at version `0.2.0` would have tag `iati-types-v0.2.0`. A release of the facade would use `iati-crates-v0.2.0`. Multiple package tags may identify the same commit. Keep every existing tag and registry version immutable.
+Use one version for a coordinated release and retain the existing per-package tag format. Twelve packages are released together: the eleven libraries and `iati-cli`, which installs the `iati` command. For example, a release of `iati-types` at version `0.2.0` would have tag `iati-types-v0.2.0`. A release of the facade would use `iati-crates-v0.2.0`. Multiple package tags may identify the same commit. Keep every existing tag and registry version immutable.
 
 **Routine CI stops after verification.** A passing build, a merged PR or an available token is never authorisation to publish. Only the chief maintainer approves the exact packages, versions, source commit, tag names and release notes for distribution.
 
@@ -26,7 +26,7 @@ The plan derives a conservative order from Cargo metadata, including optional an
 
 ### Rehearse with isolated consumers
 
-Prime the public dependency cache with `cargo fetch --locked`. The [rehearsal](../scripts/rehearse.py) uses `cargo vendor --frozen` in a fresh temporary directory, then invokes `cargo package --frozen --allow-dirty -p NAME` once per member. It checks each archive before making it available in the temporary directory source. Each downstream client requests only exact candidate versions, verifies the resolved checksum and runs its README program offline. No registry, tag or repository settings change. Keep the hashes from the same compiler and source tree. A different compiler may change the compressed bytes and dependent lockfile checksums.
+Prime the public dependency cache with `cargo fetch --locked`. The [rehearsal](../scripts/rehearse.py) uses `cargo vendor --frozen` in a fresh temporary directory, then invokes `cargo package --frozen --allow-dirty -p NAME` once per member. It checks each archive before making it available in the temporary directory source. Each downstream client requests only exact candidate versions, verifies the resolved checksum and runs its README program offline. For `iati-cli` the client is the installed command: the rehearsal runs `cargo install --frozen` from the directory source and requires the documented first answer. No registry, tag or repository settings change. Keep the hashes from the same compiler and source tree. A different compiler may change the compressed bytes and dependent lockfile checksums.
 
 Before release, replace development-only installation text with versioned examples for the intended release and verify them in the rehearsal. Keep the local checkout instructions intact for source users. Any change to a crate README, manifest, data file or source invalidates earlier candidate hashes.
 
@@ -65,6 +65,16 @@ Follow the [Cargo publishing guide](https://doc.rust-lang.org/cargo/reference/pu
 
 Once the first release of a crate is confirmed, add its name to [the registry list](../.github/registry.toml) and run `python3 -B scripts/workspace.py render`. The root table and package badges then link to live versions, docs and download counts. Review the generated diff and update development status and installation text in a follow-up PR. Download counters belong to individual packages. Adding them together would count transitive installations multiple times.
 
+## Executables and wheels for the command
+
+`iati-cli` is also distributed as executables for Linux, macOS and Windows and as Python wheels that carry them. The [Command workflow](../.github/workflows/cli.yml) builds and tests these files. It holds no registry or release credential, so publication stays with the owner.
+
+1. When the release commit is on `main` and its checks have passed, the owner starts the workflow there with `gh workflow run cli.yml --ref main -f attest=true`. It builds five targets from that commit, checks how each program is linked, installs each archive and wheel on a second machine with no compiler on the path, and records build provenance for the files named in `SHA256SUMS`. The provenance job runs only for the owner's own request on `main`.
+2. Download the `iati-release` artifact of that run into a new, empty directory. Run `python3 -B scripts/dist.py verify DIR --commit SHA`. It requires one archive and one wheel for each target, matching checksums, the reviewed licence texts, and programs built from that commit. Run `gh attestation verify FILE --repo codywallace/iati-crates` for each file.
+3. Publish `iati-cli` and create its tag as described above. Then attach the verified files and `SHA256SUMS` to the release for `iati-cli-vVERSION`. Never replace an attached file. A fix needs a new version.
+4. Download the public files and compare them with `SHA256SUMS` again. Start the workflow with `-f release=iati-cli-vVERSION` to time every install route on five platforms from the public addresses. [onboard.sh](../scripts/onboard.sh) runs the same routes on one machine. Describe a route in the README only after it has passed.
+
+The executables carry checksums and build provenance and no vendor code signature. The wheels are attached to the release and are on no package index. Say both in the release notes.
 
 ## Future Trusted Publishing
 

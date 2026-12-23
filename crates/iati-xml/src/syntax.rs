@@ -75,6 +75,22 @@ pub fn name_char(c: char) -> bool {
         || matches!(c, '-'|'.'|'0'..='9'|'\u{b7}'|'\u{300}'..='\u{36f}'|'\u{203f}'..='\u{2040}')
 }
 pub fn qname(s: &str) -> bool {
+    // IATI names are ASCII, so decide those in one pass over the bytes.
+    let (mut colons, mut first) = (0, true);
+    for byte in s.bytes() {
+        match byte {
+            b':' if first || colons == 1 => return false,
+            b':' => (colons, first) = (1, true),
+            b'A'..=b'Z' | b'a'..=b'z' | b'_' => first = false,
+            b'-' | b'.' | b'0'..=b'9' if !first => {}
+            0x80.. => return qname_any(s),
+            _ => return false,
+        }
+    }
+    !first
+}
+/// The same rule for names with characters beyond ASCII.
+fn qname_any(s: &str) -> bool {
     s.matches(':').count() <= 1
         && s.split(':').all(|part| {
             let mut chars = part.chars();
@@ -90,4 +106,69 @@ pub fn valid_declaration(k: &str, value: &str) -> bool {
         && value.len() <= 4096
         && value != XMLNS
         && (k == "xmlns:xml") == (value == XML)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{qname, qname_any};
+
+    #[test]
+    fn the_single_pass_name_check_agrees_with_the_general_rule() {
+        let names = [
+            "code",
+            "iso-date",
+            "value-date",
+            "xml:lang",
+            "xmlns:iati-extra",
+            "_x",
+            "a.b",
+            "A1",
+            "",
+            ":",
+            "a:",
+            ":a",
+            "a:b:c",
+            "a::b",
+            "1a",
+            "-a",
+            ".a",
+            "a:1",
+            "a:-b",
+            "a b",
+            "a<b",
+            "a=b",
+            "a\u{0}",
+            "é",
+            "été",
+            "a:é",
+            "é:a",
+            "aé",
+            "a·b",
+            "·a",
+            "é:",
+            "a:b:é",
+            "1é",
+            "a é",
+            "名前",
+            "x:名前",
+            "a\u{300}",
+            "\u{300}a",
+        ];
+        for name in names {
+            assert_eq!(qname(name), qname_any(name), "{name:?}");
+        }
+        // Every pair of the characters that matter, so no state is missed.
+        let alphabet = ['a', 'Z', '_', '1', '-', '.', ':', ' ', 'é', '·'];
+        for a in alphabet {
+            for b in alphabet {
+                for c in alphabet {
+                    for d in alphabet {
+                        let name: String = [a, b, c, d].iter().collect();
+                        assert_eq!(qname(&name), qname_any(&name), "{name:?}");
+                    }
+                }
+            }
+        }
+        assert!(qname("xml:lang") && qname("iso-date") && !qname("a:b:c") && !qname(""));
+    }
 }

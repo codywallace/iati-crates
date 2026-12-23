@@ -2,7 +2,7 @@
 
 <!-- iati:badges -->
 [![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
-[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
 [![iati-transform on crates.io](https://img.shields.io/crates/v/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform downloads](https://img.shields.io/crates/d/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform docs.rs](https://img.shields.io/docsrs/iati-transform)](https://docs.rs/iati-transform/)
@@ -16,8 +16,8 @@ Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.t
 
 ```toml
 [dependencies]
-iati-transform = "0.2.0"
-iati-types = "0.2.0"
+iati-transform = "0.3.0"
+iati-types = "0.3.0"
 ```
 
 The default `serde` feature enables serialisation. Add `fx` for historical conversion. Use the companion `iati-types` crate to construct records.
@@ -95,6 +95,62 @@ assert_eq!(report.coverage().seen, 0);
 ```
 
 Native sums and uncovered amounts accumulate as wide integers at scale 28. A final native value must fit `Decimal` exactly. Converted sums retain the working precision in `Amount::Converted`. Use `Report::amount_at` for either representation. The older `total_for` and `year_total` helpers return native amounts only.
+
+## Divide a payment once
+
+`shares::divide` splits one transaction among its recipients or sectors under a single stated policy. A classification on the transaction takes the whole amount. Otherwise the activity's percentages apply when they total exactly 100, or lie within a tolerance you pass. Anything else comes back whole as `Basis::Undeclared` or `Basis::Unresolved` with a reason. Nothing is split evenly, guessed or dropped.
+
+`Division::amounts` divides exactly at twelve decimal places and gives the remainder to the last part, so the parts always add up to the payment. Read the publication with extended options, because the default projection omits these classifications. `Report::count` and `count_at` return how many transactions contributed to a group. These are new in 0.3.0.
+
+## Read codes with white space
+
+Some publications carry `<transaction-type code="3 "/>`. That text is not the code `3`. The default keeps every code as published, so the payment has no known type: a strict report stops and shows the code in quotes, and a report that collects issues counts the payment outside every group. `Codes::Trimmed` reads such a code without its surrounding white space.
+
+```rust
+use iati_transform::{Codes, Totals};
+use iati_types::{Activity, Money, Transaction, TxType};
+
+let day = "2020-01-01".parse()?;
+let mut value = Money::new(100.into());
+value.currency = Some("USD".parse()?);
+value.value_date = Some(day);
+let mut padded = Transaction::new(TxType::Unknown(0), day, value);
+padded.set_code("3 ")?;
+let mut activity = Activity::new("A");
+activity.transactions.push(padded);
+
+let error = Totals::new().for_activity(&activity).unwrap_err();
+assert_eq!(error.to_string(), "A, transaction 1: unknown code \"3 \"");
+let published = Totals::new().collect_issues().for_activity(&activity)?;
+assert_eq!((published.coverage().selected, published.padded_codes), (0, 1));
+
+let trimmed = Totals::new().codes(Codes::Trimmed).for_activity(&activity)?;
+assert_eq!((trimmed.coverage().selected, trimmed.padded_codes), (1, 1));
+assert_eq!(trimmed.count_at(None, TxType::Disbursement, &"USD".parse()?), 1);
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+`Report::padded_codes` counts the affected transactions under either policy, so a report can always say how many payments the choice moves. Run both to see the difference in the totals. Accumulators merge only under one policy. `Codes` is new in 0.3.0.
+
+## Ask one question of XML and SQL
+
+`request::Request` holds one totals question: a type code, a period taken from the transaction date, an optional division by recipient or sector, and an optional target currency. `Request::group` places a row in its group as XML is read. `Request::sql` writes the same question for DuckDB or PostgreSQL over the tables that the `iati` command exports. Both follow the rules in the module documentation, so the answer does not depend on the route.
+
+```rust
+use iati_transform::request::{By, Dialect, Period, Request};
+
+let question = Request {
+    only: Some("3".into()),
+    period: Period::Year,
+    by: By::Sector,
+    target: None,
+};
+let statement = question.sql(Dialect::DuckDb);
+assert!(statement.contains("sectors"));
+assert_ne!(statement, question.sql(Dialect::Postgres));
+```
+
+The module is new in 0.3.0. The [repository's engine check](https://github.com/codywallace/iati-crates/blob/main/scripts/engines.py) runs the generated statements on both engines against answers calculated from XML by separate code.
 
 ## Track which transactions count
 

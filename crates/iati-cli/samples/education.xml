@@ -1,0 +1,43 @@
+<iati-activities version="2.03" xmlns:x="urn:example">
+  <iati-activity xml:lang="en" default-currency="GBP" x:source="test">
+    <iati-identifier>GB-CHC-999999-01</iati-identifier>
+    <reporting-org ref="GB-CHC-999999" type="21"><narrative>Example</narrative></reporting-org>
+    <title><narrative>Education</narrative><narrative xml:lang="fr">Éducation</narrative></title>
+    <description><narrative>Training</narrative></description>
+    <participating-org ref="GB-CHC-999999" role="1"><narrative>Example</narrative></participating-org>
+    <activity-status code="2"/>
+    <activity-date type="1" iso-date="2019-09-01"/>
+    <recipient-country code="KE"/>
+    <location ref="L1"><name><narrative>Nairobi</narrative></name></location>
+    <location ref="L2"><name><narrative>Mombasa</narrative></name></location>
+    <sector code="11110" percentage="60"/>
+    <sector vocabulary="1" code="11120" percentage="40"/>
+    <budget type="1" status="1">
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+      <value value-date="2020-01-01">1000.00</value>
+    </budget>
+    <planned-disbursement type="1">
+      <period-start iso-date="2020-01-01"/><period-end iso-date="2020-07-01"/>
+      <value value-date="2020-01-01">175.00</value>
+    </planned-disbursement>
+    <transaction ref="T1">
+      <transaction-type code="3"/><transaction-date iso-date="2020-01-03"/>
+      <value value-date="2019-12-31">100.00</value>
+    </transaction>
+    <transaction ref="T2">
+      <transaction-type code="3"/><transaction-date iso-date="2020-01-04"/>
+      <value currency="USD" value-date="2020-01-01">-20.00</value>
+    </transaction>
+    <result type="1">
+      <title><narrative>Participants</narrative></title>
+      <indicator measure="1">
+        <title><narrative>People trained</narrative></title>
+        <baseline year="2019" value="0"/>
+        <period><period-start iso-date="2020-01-01"/><period-end iso-date="2020-12-31"/>
+          <target value="25"/><actual value="28"/>
+        </period>
+      </indicator>
+    </result>
+    <x:local>start<x:sector code="IGNORE"/>end</x:local>
+  </iati-activity>
+</iati-activities>

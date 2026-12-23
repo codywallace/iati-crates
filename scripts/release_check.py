@@ -35,9 +35,11 @@ def source_files(manifest):
         "examples": {".rs"},
         "data": {".json"},
         "tools": {".py"},
+        "samples": {".xml", ".json"},
     }
     top = {
         "README.md",
+        "build.rs",
         *w.NOTICE_HASHES,
         "COVERAGE.md",
         "RULES.md",

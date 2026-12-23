@@ -1,0 +1,4 @@
+# Fixtures and the sample publications are embedded and compared byte for byte,
+# and their checksums are part of what the tests expect. Check every text file
+# out with line feeds on every platform.
+* text=auto eol=lf

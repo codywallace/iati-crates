@@ -23,6 +23,40 @@ For an optional PostgreSQL check use a disposable database with permission to cr
 
 [stage.sql](stage.sql) defines the temporary tables. [merge.sql](merge.sql) checks existing occurrence and valuation keys for conflicting content. The script loads the same file in two transactions, compares the rows with Polars and verifies 201 flows and 185 valuations after each load. Two deliberately conflicting replays test rollback for an altered native amount and an altered valuation. PostgreSQL removes the temporary tables at disconnect. A production loader should retain source manifests, use immutable snapshot IDs and commit only verified complete files.
 
+## Query a dataset from the command
+
+The [`iati` command](../crates/iati-cli/README.md) writes the [dataset format](../docs/dataset.md): immutable Parquet files, one per publication for each table, and a manifest that names the files of the current export. The commands below build it from this checkout. The checks need `duckdb`, `polars` and `pyarrow`. Add `psycopg[binary]` for PostgreSQL.
+
+```sh
+cargo run --release --locked -p iati-cli -- sample target/review/demo
+cargo run --release --locked -p iati-cli -- export target/review/demo --out target/review/iati-data
+.venv/bin/python -m pip install 'duckdb==2.0.1' 'pyarrow==27.0.0'
+.venv/bin/python analytics/dataset.py target/review/iati-data --sample
+```
+
+[dataset.py](dataset.py) takes the file lists from the manifest's `tables` entry and asks one question three ways: how much moved, by transaction type, year and currency? DuckDB runs [dataset.sql](dataset.sql) over views of those files, Polars scans lazily and PyArrow reads the Arrow tables directly. The run fails unless all three return identical counts and exact signed sums, the manifest's own totals agree, and every transaction's recipient and sector shares add up to its amount. `--sample` also requires the bundled sample's known answers, including the two pound payments behind the 2020 total.
+
+| Option | Use |
+| --- | --- |
+| `--expect FILE` | Compare with CSV from `iati totals --format csv`, so Rust and the engines must agree |
+| `--postgres DSN` | Load every table into temporary PostgreSQL tables, one publication per transaction. Require the same answer after loading again, after replacing every publication and after an interrupted load. |
+| `--schema NAME` | Keep the PostgreSQL tables in a schema of that name instead |
+| `--jobs N` | With `--schema`, load that many publications at once on separate connections |
+| `--engines LIST` | Run only some of `duckdb`, `polars` and `pyarrow` |
+| `--repeat N`, `--json FILE` | Time the first and repeated queries and save the timings |
+
+The PostgreSQL loader creates each table from the Arrow schema with its occurrence key from the `iati.key` metadata. It records what it stored for each publication. An unchanged publication is skipped, a changed one has its rows deleted and replaced in one transaction, and one that left the dataset is removed. Use a disposable database and keep credentials out of the command line.
+
+Without Python, the command writes the statements itself. `iati sql DIR | duckdb` creates the views that [dataset.sql](dataset.sql) reads, and `iati sql DIR --dialect postgres --keys | psql` loads every table in one transaction. [engines.py](../scripts/engines.py) checks both against answers calculated from the XML by separate code.
+
+```sh
+(target/release/iati sql target/review/iati-data; cat analytics/dataset.sql) | duckdb
+```
+
+## Data Commons observations
+
+[datacommons.py](datacommons.py) is an experimental prototype. It turns the same dataset into country and year observations in the Data Commons shape and joins one pinned observation offline. It uploads nothing. See the [mapping and its limits](../docs/datacommons.md).
+
 ## Export a large XML file
 
 Use the native streaming example for a local, verified source. Choose a real immutable snapshot ID and stable dataset ID. The example emits bounded batches and promotes the temporary output after the XML reader and Parquet writer both finish.

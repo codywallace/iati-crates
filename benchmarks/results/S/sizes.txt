@@ -1,0 +1,7 @@
+stored bytes
+22224	runs/S/corpus
+6996	runs/S/crates-export
+14844	runs/S/crates-priced
+20464	runs/S/crates-full
+267012	runs/S/cdfd/output/csv
+132960	comparators/iati-cloud/run/solr-home

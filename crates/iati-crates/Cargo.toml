@@ -73,6 +73,10 @@ name="relational"
 required-features=["analytics"]
 
 [[example]]
+name = "relational_stream"
+required-features = ["analytics"]
+
+[[example]]
 name = "full"
 required-features = ["finance","validation","full-json"]
 

@@ -1,3 +1,36 @@
 # Only add a package after confirming its public owner and first downloadable release.
 # The list controls badge links, never publication or rights.
-published = ["iati-types", "iati-transform", "iati-xml"]
+published = [
+    "iati-types",
+    "iati-xml",
+    "iati-transform",
+    "iati-fx",
+    "iati-schema",
+    "iati-codelists",
+    "iati-json",
+    "iati-bulk",
+    "iati-validator",
+    "iati-arrow",
+    "iati-crates",
+]
+
+# All-version downloads, counted once per exact package ID. One installation can fetch
+# several packages, so the total counts downloads and not users. README rendering reads
+# this file and never the network. Replace it with python3 -B scripts/workspace.py refresh.
+
+[snapshot]
+version = "0.2.0"
+date = 2026-12-22
+
+[snapshot.downloads]
+iati-arrow = 5
+iati-bulk = 5
+iati-codelists = 7
+iati-crates = 4
+iati-fx = 11
+iati-json = 5
+iati-schema = 8
+iati-transform = 375
+iati-types = 6785
+iati-validator = 6
+iati-xml = 5898

@@ -2,41 +2,63 @@
 
 <!-- iati:badges -->
 [![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
-[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](./LICENSE)
-[![No registry release](https://img.shields.io/badge/crates.io-unreleased-666666)](https://github.com/codywallace/iati-crates)
+[![Tested with nextest](https://img.shields.io/badge/tested%20with-nextest-007EC6)](https://nexte.st/)<br>
+[![iati-crates on crates.io](https://img.shields.io/crates/v/iati-crates)](https://crates.io/crates/iati-crates)
+[![iati-crates docs.rs](https://img.shields.io/docsrs/iati-crates)](https://docs.rs/iati-crates/)
+[![Combined all-time crates.io downloads across 11 published crates, 13,109 on 22 Dec 2026](https://img.shields.io/badge/11%20crates%20%C2%B7%20all--time%20downloads-13%2C109%20%C2%B7%2022%20Dec%202026-087e83)](#choose-a-crate)
 <!-- /iati:badges -->
-
-[![Tested with nextest](https://img.shields.io/badge/tested%20with-nextest-007EC6)](https://nexte.st/)
-[![Combined all-time crates.io downloads across three published crates, 12,389 on 16 Dec 2026](https://img.shields.io/badge/3%20crates%20%C2%B7%20all--time%20downloads-12%2C389%20%C2%B7%2016%20Dec%202026-087e83)](#choose-a-crate)
-<!-- Refresh from GET /api/v1/crates with repeated ids[] from cargo metadata and per_page=100.
-Check .github/registry.toml, then sum downloads once per published ID (iati-types, iati-xml, iati-transform) and date the snapshot. -->
 
 <p align="center">
   <img src="docs/assets/ferris-iati.svg" width="760" alt="Ferris at a laptop tracing XML and JSON publications through activities and transactions to tables and charts.">
 </p>
 
-**IATI Crates maps nested XML and JSON into typed Rust models for activities, transactions and organisations.**
+**Read IATI XML and JSON in Rust. Analyse transactions, budgets and expenditure with SQL or dataframes.**
 
-The [International Aid Transparency Initiative (IATI) Standard](https://iatistandard.org/en/iati-standard/) defines how organisations report development and humanitarian funding. An activity can span several countries and sectors and contain its own budgets, transactions and results. Separate organisation files cover overall expenditure and budgets for individual countries or regions.
+Publishers using the [International Aid Transparency Initiative (IATI) Standard](https://iatistandard.org/en/iati-standard/) report development and humanitarian funding in nested records. A single payment can belong to an activity with several sectors and locations. IATI Crates keeps those relationships intact so you can filter by sector, count the payment once and trace it back to its source.
 
-The [Bulk Data Service](https://bulk-data.iatistandard.org/) provides JSON indexes and cached XML publications. The [Datastore API](https://docs.datastore.iatistandard.org/en/latest/api/) can return matching activities as nested JSON. Even after parsing the JSON, your application still has to interpret codes, keep repeated fields together and resolve defaults. A publisher can specify the currency on each transaction or set it once for the activity.
+Start with [`iati-crates`](https://docs.rs/iati-crates/) for a single Rust API, or choose one of the [specialist crates](#choose-a-crate). If you work in SQL or dataframes, [export Parquet once](#count-each-payment-once) and stay in your own tools.
 
-[Quick start](#try-it-offline) · [Rust API](#read-an-activity) · [Budgets](#find-an-organisation-budget) · [Sources](#choose-a-source) · [Validation](#choose-which-records-count) · [Analytics](#count-each-payment-once) · [Crates](#choose-a-crate) · [Performance](#how-much-memory-does-it-use)
+| I want to… | Start here |
+| --- | --- |
+| Add IATI support to a Rust app | [Install from crates.io](#install-in-a-rust-project) and [read an activity](#read-an-activity) |
+| Query disbursements in SQL or Python | [Export once](#count-each-payment-once), then use [DuckDB](#query-the-export-with-duckdb), [Polars or PyArrow](#read-the-same-export-in-polars-or-pyarrow) or [PostgreSQL](#load-the-export-into-postgresql) |
+| Process large publications | [Export a whole snapshot](#keep-a-dataset-current) or [work with Arrow batches](crates/iati-arrow/README.md) |
+| Build a reporting pipeline | [Rerun the export safely](#keep-a-dataset-current), [choose the source](#choose-a-source) and [set a validation policy](#choose-which-records-count) |
+| Check a financial figure | [Convert disbursements](#convert-disbursements-at-historical-rates) or [read an organisation budget](#find-an-organisation-budget) |
 
-## Why Rust for IATI?
+The eleven library crates are on crates.io. This source is 0.3.0, which adds the `iati` command and the Parquet dataset it writes. Until 0.3.0 is on crates.io, build the command from a checkout. Each section says when it needs one.
 
-`iati-crates` handles the parsing and field mapping so you can reuse the same transformations across analytics pipelines and aid information management systems.
+## Install in a Rust project
 
-- **Type safety.** Code `3` means *finalisation* in `activity-status` and *disbursement* in `transaction-type`. Use `.only(TxType::Disbursement)` to select disbursements. Passing the string `"3"` instead is a compile-time error.
-- **Error handling.** `Option` tells you whether a transaction specifies its own currency. If both the currency and the activity default are missing, `effective_currency` returns a `MissingCurrency` error through `Result`.
-- **Memory control.** Stream XML one record at a time, borrow the fields you need and drop each record as you go. [Peak memory](#how-much-memory-does-it-use) depends on record size and what you retain.
-- **Your reporting rules.** Opt into local validation or official Validator reports. Choose whether to annotate or filter records, which transactions to aggregate and how to convert currencies.
+Add this dependency to `Cargo.toml`. The alias `iati` keeps imports short. The defaults give you XML parsing and transaction totals. For Arrow and Parquet exports, add `features = ["analytics"]` to the dependency. Rust 1.95 or newer is required.
+
+<!-- iati:install -->
+```toml
+[dependencies]
+iati = { package = "iati-crates", version = "0.2.0" }
+```
+<!-- /iati:install -->
+
+<details>
+<summary>Use a local checkout instead</summary>
+
+If your project sits beside this repository, replace the registry dependency with the local path.
+
+<!-- iati:dependency -->
+```toml
+[dependencies]
+iati = { package = "iati-crates", path = "../iati-crates/crates/iati-crates" }
+```
+<!-- /iati:dependency -->
+
+</details>
 
 ## Try it offline
 
-How much did one activity disburse in US dollars? Run the [example](crates/iati-crates/examples/disbursements.rs) from the **repository root** with **Rust 1.95+**. Cache dependencies once with `cargo fetch --locked` if needed.
+How much did one activity disburse in US dollars? Run the [example](crates/iati-crates/examples/disbursements.rs) from a [repository checkout](https://github.com/codywallace/iati-crates) with Rust 1.95+. Fetch dependencies once with `cargo fetch --locked`. The calculation uses local files and needs no API key.
 
 ```sh
 d=crates/iati-crates/tests/data
@@ -50,20 +72,192 @@ cargo run --quiet --locked --offline \
 
 The [activity](crates/iati-crates/tests/data/wwf.xml) and [monthly rates](crates/iati-crates/tests/data/rates.json) are synthetic. The three transfers total **CNY 350,070** and **GBP 800** before conversion.
 
+## Count each payment once
+
+**How much was disbursed in each year and currency?** The `iati` command answers from local XML and writes Parquet for SQL and dataframes. Build it from a checkout with Rust 1.95+ until 0.3.0 is published. After the export, your own tools read the files.
+
+### Ask the first question
+
+```sh
+cargo install --locked --path crates/iati-cli
+iati sample demo
+iati totals demo --type 3
+```
+
+```text
+type  period  currency  transactions  amount
+3     2017    CNY                  2  350070
+3     2017    GBP                  1     800
+3     2019    USD                  1      75
+3     2020    GBP                  2     200
+3     2020    USD                  3     460
+```
+
+The four synthetic publications are built into the command, so the first answer needs no download. Periods come from the transaction date. Amounts stay exact, signed and in the published currency. The 2020 dollars are USD 500 less two USD 20 refunds. Add `--to USD --rates demo/rates.json` to price each payment at its value date, or `--by recipient` to divide each payment once among its countries. The [command guide](crates/iati-cli/README.md) lists every question.
+
+### Export once for SQL and dataframes
+
+```sh
+iati export demo --out iati-data
+```
+
+This writes one Parquet file per publication for each [table](docs/dataset.md), and a `manifest.json` that names the files of the current export with their counts, totals and checksums. A file never changes once written. A later export adds files and replaces the manifest in one step, so **let the command name the files**. A pattern such as `*.parquet` can also match the files of an earlier export and count their amounts twice.
+
+### Query the export with DuckDB
+
+`iati sql` writes one view per table over exactly the files the manifest lists. Nothing is imported.
+
+```sh
+iati sql iati-data | duckdb iati.duckdb
+```
+
+Open `iati.duckdb` in [DuckDB](https://duckdb.org/docs/stable/data/parquet/overview) and query the views.
+
+```sql
+SELECT year(transaction_date) AS year, currency,
+       count(*) AS transactions, sum(amount) AS amount
+FROM transactions
+WHERE type_code = '3'
+GROUP BY ALL ORDER BY ALL;
+```
+
+To inspect the payments behind one row, select them. `dataset`, `activity_ordinal` and `transaction_ordinal` locate each one in its source file.
+
+```sql
+SELECT dataset, activity_ordinal, transaction_ordinal, activity_id, amount
+FROM transactions
+WHERE type_code = '3' AND year(transaction_date) = 2020 AND currency = 'GBP';
+```
+
+For one answer with no database file, `iati sql iati-data --totals --type 3 | duckdb` adds the first question to the views. It accepts the grouping options of `iati totals`.
+
+### Read the same export in Polars or PyArrow
+
+`iati files` prints the paths of one table, one to a line. [Scan them lazily](https://docs.pola.rs/api/python/stable/reference/api/polars.scan_parquet.html) and collect the grouped result.
+
+```python
+import subprocess
+
+import polars as pl
+
+def files(table):
+    listing = subprocess.run(
+        ["iati", "files", "iati-data", table], check=True, capture_output=True, text=True
+    )
+    return listing.stdout.splitlines()
+
+totals = (
+    pl.scan_parquet(files("transactions"))
+    .filter(pl.col("type_code") == "3")
+    .group_by(pl.col("transaction_date").dt.year().alias("year"), "currency")
+    .agg(pl.len().alias("transactions"), pl.col("amount").sum())
+    .sort("year", "currency")
+    .collect()
+)
+print(totals)
+```
+
+[PyArrow](https://arrow.apache.org/docs/python/dataset.html) takes the same list.
+
+```python
+import pyarrow.dataset as ds
+
+payments = ds.dataset(files("transactions"), format="parquet").to_table(
+    filter=ds.field("type_code") == "3"
+)
+```
+
+DuckDB, Polars and PyArrow each return the five rows above from the sample.
+
+### Load the export into PostgreSQL
+
+The same command writes a `psql` script: typed tables, every row copied, one transaction. A failed step leaves the previous tables untouched.
+
+```sh
+iati sql iati-data --dialect postgres --keys | psql --dbname analysis
+```
+
+```sql
+SELECT extract(year FROM transaction_date) AS year, currency,
+       count(*) AS transactions, sum(amount) AS amount
+FROM iati.transactions
+WHERE type_code = '3'
+GROUP BY 1, 2 ORDER BY 1, 2;
+```
+
+Use a database you can afford to reload. The script replaces only tables that an earlier `iati sql` load created in its schema.
+
+### Filter by sector without multiplying totals
+
+An activity with two sectors has two rows in `allocations`. A plain join would return each of its payments twice. Test membership with `EXISTS` or a semi-join on the activity key.
+
+```sql
+SELECT year(t.transaction_date) AS year, t.currency,
+       count(*) AS transactions, sum(t.amount) AS amount
+FROM transactions AS t
+WHERE t.type_code = '3' AND EXISTS (
+    SELECT 1 FROM allocations AS a
+    WHERE (a.snapshot, a.dataset, a.activity_ordinal)
+        = (t.snapshot, t.dataset, t.activity_ordinal)
+      AND a.dimension = 'sector' AND a.code IN ('11110', '11120'))
+GROUP BY ALL ORDER BY ALL;
+```
+
+The sample keeps one payment in 2019, two in pounds and three in dollars in 2020. To split money between sectors or countries, sum `sectors` or `recipients` instead. Each payment is [divided once](docs/dataset.md#divide-a-payment-once) and its parts add up to the payment.
+
+[dataset.sql](analytics/dataset.sql) holds these queries for the views. [dataset.py](analytics/dataset.py) asks the same question in DuckDB, lazy Polars and PyArrow, optionally loads PostgreSQL, and fails unless every engine returns identical counts and signed sums. [engines.py](scripts/engines.py) checks the statements `iati sql` writes against answers calculated from the XML without this code. A program without the command can read `tables.<name>.files` in `manifest.json`, which is the same list.
+
+<details>
+<summary>Use the released Rust exporter instead of the command</summary>
+
+The library crates export the full model without the command. The [Rust example](crates/iati-crates/examples/relational.rs) writes `nodes`, `fields` and `money` Parquet files for a synthetic [activity](crates/iati-crates/tests/data/full-activity.xml) and [organisation](crates/iati-crates/tests/data/full-organisation.xml). Run it from the repository root with a new output directory.
+
+```sh
+cargo run --release --locked -p iati-crates --features analytics \
+  --example relational -- target/guide
+```
+
+Only two of the ten monetary rows are disbursements. Select transactions of type `3` before summing, which leaves out the organisation's budgets and expenditure.
+
+```sql
+SELECT year(CAST(transaction_date AS DATE)) AS year, currency,
+       count(*) AS transactions, sum(amount) AS amount
+FROM read_parquet('target/guide/*-money.parquet')
+WHERE kind = 'transaction' AND type_code = '3'
+GROUP BY ALL ORDER BY ALL;
+```
+
+Expect **GBP 100.00** and **USD −20.00** in 2020. The [PostgreSQL walkthrough](analytics/README.md#full-model-tables-and-sql) loads the same tables, repeats the load and tests rollback on conflicting data. Use a disposable database.
+
+</details>
+
+## Keep a dataset current
+
+Point the export at a directory of publications and run it again whenever they change.
+
+```sh
+iati export publications/ --out iati-data --skip-refused
+iati verify iati-data
+```
+
+- **Replay is safe.** A publication is identified by the SHA-256 of its bytes. An unchanged one is skipped. A changed one gets new files, so stale rows disappear and nothing is counted twice.
+- **Readers see one whole export.** Files are immutable and carry a digest of their content in their names. The manifest is replaced in one step after every file it lists is in place, and it is the only list of current files. Files it stops listing stay for one hour by default, set with `--retain`, so a reader that began with the previous manifest can finish.
+- **Nothing partial is published.** A publication is accepted only when the reader reaches a clean end of input. A refused publication keeps its last good copy, the manifest says `"complete": false` and the exit code is 3.
+- **A failure is never mistaken for a refusal.** An unreadable input or a failed write ends the run with exit code 1 and stores no verdict about the publication. The previous export stays in place.
+- **Verdicts follow the program.** The manifest records the version and build that wrote it. A newer build, or other settings, reads every publication again, including those refused before.
+- **Every total is checkable.** The manifest lists each file with its checksum and each publication with its counts and signed totals by currency. `iati verify` recomputes every checksum, and `iati export --rebuild` replaces a damaged file.
+
+The [dataset guide](docs/dataset.md) gives the format, its versioning and the rules for readers in full. A dataset written by the earlier prototype has no versioned files. Export it into a new directory.
+
+Add `--full` for the `nodes`, `fields` and `money` tables of the complete model, including organisation budgets. Add `--to USD --rates FILE` for converted amounts and a `valuations` table that records the rate used or the reason none applied.
+
+Real publications carry blemishes. A code published as `"3 "` is kept as written, shown in quotes and counted, and `--codes trimmed` reads it as `3`. One invalid record refuses its publication unless you pass `--skip-invalid-records`, which leaves the record out, counts it and marks the dataset incomplete. The [command guide](crates/iati-cli/README.md#what-is-read) shows both.
+
+For durable ingestion, `dataset.py --postgres` loads the Parquet files into PostgreSQL one publication per transaction and checks a repeated load. The [replay walkthrough](analytics/README.md#replaying-an-immutable-import) covers conflict detection and rollback. Rust code can build the same Arrow batches with [`iati::arrow::view`](crates/iati-arrow/README.md).
+
 ## Read an activity
 
-For totals, the **financial projection** reads typed transactions and exact decimal amounts without building the entire activity tree. Choose the **full versioned model** when you also need repeated sectors, multilingual narratives or results indicators.
-
-In a Rust project beside this checkout, add the dependency to the existing `[dependencies]` section in `Cargo.toml`. Here `iati` is an alias for the library the workspace examples import as `iati_crates`.
-
-<!-- iati:dependency -->
-```toml
-[dependencies]
-iati = { package = "iati-crates", path = "../iati-crates/crates/iati-crates" }
-```
-<!-- /iati:dependency -->
-
-Copy [wwf.xml](crates/iati-crates/tests/data/wwf.xml) to `activities.xml` in your project root. In its final transaction, code `3` means disbursement. The value inherits GBP from the activity.
+With the [registry dependency](#install-in-a-rust-project), copy [wwf.xml](https://github.com/codywallace/iati-crates/blob/main/crates/iati-crates/tests/data/wwf.xml) to `activities.xml` in your project root. The last transfer has no currency of its own, so it inherits GBP from the activity. Code `3` in `transaction-type` means disbursement.
 
 ```xml
 <transaction>
@@ -147,31 +341,11 @@ let payments = Totals::new()
 
 For other rate sources, enable `imf` for [historical IMF rates](crates/iati-fx/README.md) or supply a [custom provider](crates/iati-crates/examples/custom_provider.rs).
 
-<details>
-<summary>Reproduce the synthetic calculations and compare historical controls</summary>
-
-Run the [three synthetic scenarios](crates/iati-crates/tests/data/README.md) and their [independent decimal calculation](scripts/references.py) from the repository root.
-
-```sh
-cargo test --locked -p iati-crates --features fx,validator --test references
-python3 -B scripts/references.py
-```
-
-The separately verified historical controls used private publisher and IMF inputs. The public tests use invented amounts with the same flow counts.
-
-| Historical control | Code 3 disbursements | Net USD |
-| --- | ---: | ---: |
-| USAID Bolivia | 202 | 28,183,938.00 |
-| WWF UK | 3 | 928,766.78 |
-| Malaria Consortium | 182 | 459,429.00 |
-
-These are controls for selected flows. The Malaria Consortium extract also contains 16 expenditures that stay outside the disbursement total.
-
-</details>
+Run the [independent financial checks](scripts/references.py) against the [synthetic fixtures](crates/iati-crates/tests/data/README.md). See [financial verification](docs/verification.md) for the historical controls.
 
 ## Find an organisation budget
 
-What did an organisation commit to Zambia in 2027? The [organisation example](crates/iati-crates/examples/organisation_budgets.rs) reads a [separate publication](crates/iati-crates/tests/data/zambia-2.03.xml) from the repository root.
+What did an organisation budget for Zambia in 2027? The [organisation example](crates/iati-crates/examples/organisation_budgets.rs) reads a [separate publication](crates/iati-crates/tests/data/zambia-2.03.xml) from the repository root.
 
 ```sh
 cargo run --locked -p iati-crates --no-default-features \
@@ -212,188 +386,62 @@ A GBP 100 payment priced on its December 2019 value date and a USD 20 reversal g
 | [Bulk Data Service](crates/iati-crates/examples/bulk_stream.rs) | Publication files, including activities outside the index. Check for missing or stale copies. |
 | [Datastore API](crates/iati-crates/examples/datastore.rs) | Indexed rows matching a query. The service can omit critically invalid activities while keeping eligible siblings. |
 
-Both network examples below run inside a fallible async function. Neither makes Validator requests or adds validation filters.
+Record the source and revision when you compare totals. The [Bulk service](https://bulk-data.iatistandard.org/) lists cached XML publications in a JSON index. The [Datastore API](https://docs.datastore.iatistandard.org/en/latest/api/) searches an index of eligible records.
 
-<details>
-<summary>Download and verify one Bulk publication</summary>
-
-Enable `bulk`. Supply a fresh directory `dir` to the anonymous [Bulk client](crates/iati-bulk/README.md). Check completion for the selected dataset before reading its XML.
-
-```rust
-use iati::bulk::{Client, Scope};
-
-let client = Client::new()?;
-let index = client.index().await?;
-let dataset = index.datasets().iter()
-    .find(|d| d.short_name == "wwf-uk-cn")
-    .ok_or("unknown dataset")?;
-let result = client.sync(&index, &dir, &[&dataset.id]).await?;
-result.require_complete(Scope::Selected)?;
-```
-
-The [streaming example](crates/iati-crates/examples/bulk_stream.rs) also enables `schema` to count transactions. This command uses the live service.
-
-```sh
-cargo run --locked -p iati-crates --features bulk,schema \
-  --example bulk_stream -- wwf-uk-cn target/wwf-new
-```
-
-</details>
-
-### Page through the Datastore
-
-Enable `datastore` and pass a Gateway key as `key`. Read at most four pages of 25 matching activities for Zambia.
-
-```rust
-let store = iati::Datastore::new(key);
-let mut pages = store.activities().country("ZM").page_size(25).pager()?;
-for _ in 0..4 {
-    let Some(page) = pages.next_page(Ok).await? else { break };
-    println!("{} activities", page.rows.len());
-}
-```
-
-See [paging and limits](docs/validation.md#search-and-page). The lower-level [datastore.rs](crates/iati-crates/examples/datastore.rs) reads `IATI_DATASTORE_API_KEY` from its process environment and uses `full-json,datastore` to inspect nested transactions and budgets. Keep keys out of logs and command arguments.
+- [Verify a Bulk publication and stream records](crates/iati-crates/examples/bulk_stream.rs) with `bulk,schema`.
+- [Page through Datastore results](crates/iati-crates/examples/datastore.rs) with `full-json,datastore`. Use [bounded pages](docs/validation.md#search-and-page) for large result sets. Keep API keys out of logs and command arguments.
 
 ## Choose which records count
 
-Use `validation` for local rules and codelists. Replay saved reports offline with `validator` or retrieve published reports with `validator-http`. Adding `with_validation` alone annotates records. **Filtering is a separate choice.**
+Use `validation` for local rules and codelists, `validator` to replay saved reports and `validator-http` for published reports. Adding `with_validation` annotates the records. Filtering requires an explicit [policy and scope](docs/validation.md#evidence-and-policy-decisions).
 
-With `datastore,validator-http`, reuse `store` and a key authorised for both services. A page alone cannot prove an identifier is unique. Supply a document `id` and its `inventory`. A [complete publication scan](docs/validation.md#use-the-original-publication) with `bulk,schema,validator` builds the inventory for that revision.
+A [test publication](docs/verification-validator.md) illustrates why scope matters. Annotation retained all 1,000 activities. `NoCritical` retained 985 at activity scope and zero at document scope. Missing or stale evidence remains unresolved. Check financial completeness separately.
 
-```rust
-use iati::validator::{Client, Detail, LookupBudget, Policy, Scope, Unknown};
-
-let mut reports = Client::new(key)?.session(Detail::Full, LookupBudget::default());
-let mut reviewed = store.activities().document(id).page_size(4)
-    .with_validation(&mut reports)
-    .inventory(&inventory)
-    .validation_policy(Scope::Activity, Policy::NoCritical)
-    .unknown(Unknown::Abort)
-    .pager()?;
-if let Some(page) = reviewed.next_page(Ok).await? {
-    println!("{:?}", page.coverage);
-}
-```
-
-This [policy](docs/validation.md#evidence-and-policy-decisions) excludes activities with critical findings. Missing or stale evidence stays unresolved, so `Abort` stops the page. Check financial eligibility separately. Submitting XML requires `validator-submit` and an explicit call.
-
-One report covered all [1,000 activities in the test publication](docs/verification-validator.md). Annotation retained **1,000**. `NoCritical` retained **985** at activity scope and **0** at document scope.
-
-Try [offline Bulk replay](crates/iati-crates/examples/bulk_reports.rs) with `bulk,validation,validator`. For live annotation, [datastore_reports.rs](crates/iati-crates/examples/datastore_reports.rs) takes the shared Gateway key from a secret manager on standard input.
-
-## Count each payment once
-
-Return to the [two-sector activity](crates/iati-crates/tests/data/full-activity.xml). The [Rust exporter](crates/iati-crates/examples/relational.rs) builds Arrow tables for nodes, fields and money, then writes separate Parquet files for the activity and [an organisation](crates/iati-crates/tests/data/full-organisation.xml). Run from the repository root with a new output directory.
-
-```sh
-cargo run --locked -p iati-crates --features analytics \
-  --example relational -- target/guide
-```
-
-<details>
-<summary>Build the Arrow tables and set up Python</summary>
-
-With `analytics`, take a parsed activity `record` and output path `dir` as in `relational.rs`. Give each occurrence a stable snapshot, dataset and ordinal.
-
-```rust
-use iati::arrow::relational::Source;
-use std::fs::File;
-
-let source = Source { snapshot: "example-v2", dataset: "activity", ordinal: 1 };
-let tables = source.tables(record, "en")?;
-let out = |name: &str| File::create_new(dir.join(format!("activity-{name}.parquet")));
-tables.write_parquet([out("nodes")?, out("fields")?, out("money")?])?;
-```
-
-From the repository root, prepare the [Python examples](analytics/README.md#full-model-tables-and-sql) and start an interpreter.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install 'polars==2.2.0' 'psycopg[binary]==3.3.10'
-.venv/bin/python
-```
-
-</details>
-
-### Group transfers in Polars
-
-Filter the money DataFrame to code `3` transactions before summing. This leaves out the organisation’s USD 2,000 total budget and USD 800 total expenditure, including their detail lines.
-
-```python
-import polars as pl
-
-money = pl.read_parquet("target/guide/*-money.parquet")
-totals = (
-    money.filter((pl.col("kind") == "transaction") & (pl.col("type_code") == "3"))
-    .group_by("currency")
-    .agg(pl.col("amount").sum())
-    .sort("currency")
-)
-for currency, amount in totals.iter_rows():
-    print(f"{currency} {amount:.2f}")
-```
-
-```text
-GBP 100.00
-USD -20.00
-```
-
-To filter by sector, use a **semi-join** in [Polars](analytics/relational.py) or **`EXISTS`** in [PostgreSQL](analytics/relational.sql). Match the snapshot, dataset and record ordinal. Both approaches test membership without making a copy of the payment for every sector.
-
-<details>
-<summary>Load the tables and run the same calculation in PostgreSQL</summary>
-
-Before starting Python, point libpq (`PGHOST`, `PGDATABASE`, `PGUSER`) at a **disposable PostgreSQL 16 database** with permission to create temporary tables. Continue in the Polars session above. The [loader](analytics/replay.py) and query must share a connection because the [tables and views](analytics/relational.sql) disappear on disconnect.
-
-```python
-from pathlib import Path
-import psycopg
-from analytics.replay import load_model
-
-nodes = pl.read_parquet("target/guide/*-nodes.parquet")
-fields = pl.read_parquet("target/guide/*-fields.parquet")
-with psycopg.connect("application_name=iati_check", autocommit=True) as db:
-    db.execute(Path("analytics/relational.sql").read_text())
-    load_model(db, (nodes, fields, money))
-    rows = db.execute("""
-        SELECT currency, sum(amount) AS net
-        FROM actual_disbursements
-        GROUP BY currency ORDER BY currency
-    """).fetchall()
-    for currency, amount in rows:
-        print(f"{currency} {amount:.2f}")
-```
-
-The view selects code `3` transactions. Expect the same **GBP 100.00** and **USD −20.00**. Run `.venv/bin/python analytics/relational.py target/guide 'application_name=iati_check'` to check replay, conflict rollback and sector totals.
-
-</details>
+Start with [offline Bulk replay](crates/iati-crates/examples/bulk_reports.rs) or the [Datastore example with reports](crates/iati-crates/examples/datastore_reports.rs). Use a [complete publication inventory](docs/validation.md#use-the-original-publication) to attribute findings when identifiers repeat. Uploading XML requires `validator-submit` and an explicit call.
 
 ## Choose a crate
 
-Use `iati-crates` for a single entry point or depend directly on any specialist. The default facade enables `xml` and `transform`. Disable default features for types alone. Facade feature names below can differ from a specialist’s own features.
+The eleven library crates are on crates.io, and `iati-cli` joins them with 0.3.0. Start with `iati-crates` for XML parsing and transaction totals, or depend directly on a specialist crate. The feature names below apply to `iati-crates`. Disable default features for shared types alone.
 
 <!-- iati:catalog -->
-| Crate | Use it to | Facade features | Registry |
-| --- | --- | --- | --- |
-| [iati-crates](crates/iati-crates) | Combine the specialists through one API | Defaults or types only | Unreleased |
-| [iati-types](crates/iati-types) | Share activity, transaction and money types | Always present | [![iati-types on crates.io](https://img.shields.io/crates/v/iati-types)](https://crates.io/crates/iati-types) [![iati-types downloads](https://img.shields.io/crates/d/iati-types)](https://crates.io/crates/iati-types) [![iati-types docs.rs](https://img.shields.io/docsrs/iati-types)](https://docs.rs/iati-types/) |
-| [iati-xml](crates/iati-xml) | Stream financial fields from XML | `xml` · default | [![iati-xml on crates.io](https://img.shields.io/crates/v/iati-xml)](https://crates.io/crates/iati-xml) [![iati-xml downloads](https://img.shields.io/crates/d/iati-xml)](https://crates.io/crates/iati-xml) [![iati-xml docs.rs](https://img.shields.io/docsrs/iati-xml)](https://docs.rs/iati-xml/) |
-| [iati-transform](crates/iati-transform) | Roll up native amounts and review omissions | `transform` · default | [![iati-transform on crates.io](https://img.shields.io/crates/v/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform downloads](https://img.shields.io/crates/d/iati-transform)](https://crates.io/crates/iati-transform) [![iati-transform docs.rs](https://img.shields.io/docsrs/iati-transform)](https://docs.rs/iati-transform/) |
-| [iati-fx](crates/iati-fx) | Value flows with historical rates | `fx`, `imf` | Unreleased |
-| [iati-schema](crates/iati-schema) | Read full activity and organisation trees | `schema`, `legacy`, `validation`, `full-json` | Unreleased |
-| [iati-codelists](crates/iati-codelists) | Resolve codes, labels and vocabularies | `codelists` | Unreleased |
-| [iati-json](crates/iati-json) | Read JSON and query the Datastore | `json`, `full-json`, `datastore` | Unreleased |
-| [iati-bulk](crates/iati-bulk) | Verify archives and sync publications | `bulk` | Unreleased |
-| [iati-validator](crates/iati-validator) | Inspect official reports and apply policies | `validator`, `validator-http`, `validator-submit` | Unreleased |
-| [iati-arrow](crates/iati-arrow) | Export transactions, fields and quality tables | `arrow`, `parquet`, `analytics`, `quality` | Unreleased |
+| Crate | Purpose and features |
+| :--- | :--- |
+| **[iati-crates](https://crates.io/crates/iati-crates/0.2.0)**<br>[Guide](crates/iati-crates)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-crates/0.2.0/iati_crates/) | Access all ten specialist crates through one API<br>Defaults to `xml` and `transform` |
+| **[iati-types](https://crates.io/crates/iati-types/0.2.0)**<br>[Guide](crates/iati-types)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-types/0.2.0/iati_types/) | Share activity, transaction and money types<br>Always included |
+| **[iati-xml](https://crates.io/crates/iati-xml/0.2.0)**<br>[Guide](crates/iati-xml)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-xml/0.2.0/iati_xml/) | Stream financial fields from XML<br>`xml` · default |
+| **[iati-transform](https://crates.io/crates/iati-transform/0.2.0)**<br>[Guide](crates/iati-transform)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-transform/0.2.0/iati_transform/) | Sum transactions by currency<br>`transform` · default |
+| **[iati-fx](https://crates.io/crates/iati-fx/0.2.0)**<br>[Guide](crates/iati-fx)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-fx/0.2.0/iati_fx/) | Convert amounts using historical exchange rates<br>`fx`, `imf` |
+| **[iati-schema](https://crates.io/crates/iati-schema/0.2.0)**<br>[Guide](crates/iati-schema)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-schema/0.2.0/iati_schema/) | Read full activities and organisations<br>`schema`, `legacy`, `validation`, `full-json` |
+| **[iati-codelists](https://crates.io/crates/iati-codelists/0.2.0)**<br>[Guide](crates/iati-codelists)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-codelists/0.2.0/iati_codelists/) | Resolve codes, labels and vocabularies<br>`codelists` |
+| **[iati-json](https://crates.io/crates/iati-json/0.2.0)**<br>[Guide](crates/iati-json)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-json/0.2.0/iati_json/) | Read JSON and query the Datastore<br>`json`, `full-json`, `datastore` |
+| **[iati-bulk](https://crates.io/crates/iati-bulk/0.2.0)**<br>[Guide](crates/iati-bulk)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-bulk/0.2.0/iati_bulk/) | Verify archives and sync publications<br>`bulk` |
+| **[iati-validator](https://crates.io/crates/iati-validator/0.2.0)**<br>[Guide](crates/iati-validator)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-validator/0.2.0/iati_validator/) | Read Validator reports and filter records by severity<br>`validator`, `validator-http`, `validator-submit` |
+| **[iati-arrow](https://crates.io/crates/iati-arrow/0.2.0)**<br>[Guide](crates/iati-arrow)&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/iati-arrow/0.2.0/iati_arrow/) | Export Arrow tables and Parquet files<br>`arrow`, `parquet`, `analytics`, `quality` |
+| **[iati-cli](crates/iati-cli)**<br>[Guide](crates/iati-cli)&nbsp;·&nbsp;Unreleased | Answer questions and export Parquet from a terminal<br>Installs the `iati` command |
 <!-- /iati:catalog -->
 
 The `serde` feature adds model derives. The `finance` feature combines `schema`, `xml`, `transform` and `fx`. Version 2.03 is the default. The full reader supports 2.01 and 2.02 with `legacy`. The financial reader has separate runtime options. Preserve the source bytes when you need an audit trail. XML writing is outside the current scope.
 
+## How does it compare?
+
+The [benchmark report](docs/benchmarks.md) runs this repository's working tree beside [IATI Tables](https://github.com/IATI/iati-tables), the [Country Development Finance Data](https://github.com/iati-data-access/data-backend) flattener and [IATI.cloud](https://github.com/zimmerman-team/IATI.cloud) on the same publications. Each tool's totals were checked against independently calculated answers before any time was compared.
+
+| Same job, 1,000,000 synthetic transactions | IATI Crates | Comparator | Processor time |
+| --- | ---: | ---: | ---: |
+| XML into typed PostgreSQL tables | 52.6 s | IATI Tables, 217 s | 8 times less |
+| XML into analysis files with US dollar amounts by recipient and sector | 0.84 s | CDFD flattener, 125 s | 15 times less |
+| XML into a running query server | 52.6 s | IATI.cloud, 251 s | 23 times less |
+
+- **Without a database.** `iati totals` read those million transactions in 0.27 s, and a real 12 GB snapshot in about 9 s with 209 MB of memory.
+- **Where it is behind.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster. It refuses 4% of real publications whole, mostly version 1 files that the other tools read. It has no hosted service and no released executable.
+- **On real publications.** On a 327-publication sample, IATI Tables and IATI Crates agreed on all 365,419 transactions in the files both accepted.
+- **The first answer.** From a machine without Rust to a correct first total took 39 to 45 s, most of it one compile. Later answers take milliseconds.
+
+These are medians from one laptop that was in use, measured on 22 December 2026 on the source before 0.3.0. Elapsed time rewards using more cores, so processor time is the like-for-like column. The report gives the ranges, the method and the limits.
+
 ## How much memory does it use?
 
-The following measurements used local release builds on an Apple M6. The [projection benchmark](scripts/memory.py) generated one transaction per record. The [full-model benchmark](scripts/schema_memory.py) used two per small record. Times are five-run medians and memory is process peak RSS. The workloads exercise different fields and sizes.
+These previously recorded parser measurements used local release builds on an Apple M6. The [projection benchmark](scripts/memory.py) generated one transaction per record. The [full-model benchmark](scripts/schema_memory.py) used two per small record. Times are five-run medians and memory is process peak RSS. The workloads exercise different fields and sizes.
 
 | Local release workload | Elapsed | Peak resident memory |
 | --- | ---: | ---: |
@@ -405,12 +453,15 @@ Collecting the financial records used 166.30 MiB. Streaming helps most when many
 
 These local measurements used Rust 1.100.1 and a warm filesystem cache. They exclude live network latency. In the [repeated archive comparison](docs/verification-maintainer.md#archive-replay) the two readers agreed on financial fields for **11,180,229 transactions** in files both accepted. Their acceptance criteria differ. Check the [coverage matrix](docs/coverage.md) when selecting a reader.
 
+These tests measure the Rust readers only. Export, indexing and query time depend on the rest of your pipeline.
+
 ## Standards and development
 
 - [Standards sources](standards/README.md) · [Schema paths](crates/iati-schema/schema-paths.tsv) · [Codelist coverage](crates/iati-codelists/COVERAGE.md) · [Local rules](crates/iati-schema/RULES.md)
 - [Migration](docs/migration.md) · [Financial checks](docs/verification.md) · [Schema verification](docs/verification-next.md) · [Validation and analytics](docs/verification-validator.md)
 - [Current verification](docs/verification-owner.md) · [Release readiness](docs/release-readiness.md) · [Maintainer controls](docs/maintainers.md) · [Upstream monitoring](docs/upstream-watch.md)
 - [Release history](CHANGELOG.md) · [Third-party notices](docs/legal/THIRD-PARTY-NOTICES.md) · [Contributor FAQ](docs/legal/CLA-FAQ.md) · [Report a security issue](.github/SECURITY.md)
+- [Dataset format](docs/dataset.md) · [Benchmarks](docs/benchmarks.md) · [Adoption review](docs/adoption.md) · [Query architecture](docs/architecture.md) · [Data Commons prototype](docs/datacommons.md)
 
 Start with `bash scripts/dev.sh quick`. Run `bash scripts/dev.sh full` before review. The full check requires Python 3.12 or newer. We welcome [AI-assisted contributions](.github/CONTRIBUTING.md#ai-assisted-contributions-are-welcome) with human review.
 

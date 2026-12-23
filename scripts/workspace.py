@@ -1,44 +1,67 @@
-"""Render small README sections and plan release order without using registry credentials."""
+"""Render small README sections and plan release order without using registry credentials.
+
+`check`, `render` and `plan` read local files only. `refresh` is the one command that
+contacts crates.io, and it runs only when a maintainer asks for it.
+"""
 
 from __future__ import annotations
 
 import argparse
+import collections
+import datetime
 import hashlib
 import graphlib
 import json
+import os
 import re
 import subprocess
 import sys
 import tomllib
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/codywallace/iati-crates"
 CI = f"{REPO}/actions/workflows/ci.yml"
 SHIELDS = "https://img.shields.io"
-# Descriptions and features refer to the facade.
+REGISTRY = ROOT / ".github/registry.toml"
+REGISTRY_API = "https://crates.io/api/v1/crates"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+# Descriptions and features refer to the facade. The last entry is the command.
 CATALOG = {
-    "iati-crates": ("Combine the specialists through one API", "Defaults or types only"),
-    "iati-types": ("Share activity, transaction and money types", "Always present"),
+    "iati-crates": (
+        "Access all ten specialist crates through one API",
+        "Defaults to `xml` and `transform`",
+    ),
+    "iati-types": ("Share activity, transaction and money types", "Always included"),
     "iati-xml": ("Stream financial fields from XML", "`xml` · default"),
-    "iati-transform": ("Roll up native amounts and review omissions", "`transform` · default"),
-    "iati-fx": ("Value flows with historical rates", "`fx`, `imf`"),
+    "iati-transform": ("Sum transactions by currency", "`transform` · default"),
+    "iati-fx": ("Convert amounts using historical exchange rates", "`fx`, `imf`"),
     "iati-schema": (
-        "Read full activity and organisation trees",
+        "Read full activities and organisations",
         "`schema`, `legacy`, `validation`, `full-json`",
     ),
     "iati-codelists": ("Resolve codes, labels and vocabularies", "`codelists`"),
     "iati-json": ("Read JSON and query the Datastore", "`json`, `full-json`, `datastore`"),
     "iati-bulk": ("Verify archives and sync publications", "`bulk`"),
     "iati-validator": (
-        "Inspect official reports and apply policies",
+        "Read Validator reports and filter records by severity",
         "`validator`, `validator-http`, `validator-submit`",
     ),
     "iati-arrow": (
-        "Export transactions, fields and quality tables",
+        "Export Arrow tables and Parquet files",
         "`arrow`, `parquet`, `analytics`, `quality`",
     ),
+    "iati-cli": (
+        "Answer questions and export Parquet from a terminal",
+        "Installs the `iati` command",
+    ),
 }
+# Packages that install a program. Their guides show commands in place of a Rust program.
+COMMANDS = {"iati-cli"}
+# One dated registry observation: the released version and all-version downloads per package.
+Snapshot = collections.namedtuple("Snapshot", "version date downloads")
 
 
 def metadata():
@@ -56,11 +79,30 @@ def metadata():
     }
 
 
-def registry():
-    names = tomllib.loads((ROOT / ".github/registry.toml").read_text())["published"]
+def registry(path=REGISTRY):
+    names = tomllib.loads(Path(path).read_text(encoding="utf-8"))["published"]
     if len(set(names)) != len(names) or set(names) - CATALOG.keys():
         raise ValueError("Unknown or repeated registry entry")
     return set(names)
+
+
+def snapshot(path=REGISTRY):
+    """Return the recorded registry observation, or None before the first one. Reads no network."""
+    conf = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    seen = conf.get("snapshot")
+    if seen is None:
+        return None
+    version, day, downloads = seen.get("version"), seen.get("date"), seen.get("downloads")
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Registry snapshot needs one released version")
+    if type(day) is not datetime.date:
+        raise ValueError("Registry snapshot needs a calendar date")
+    # TOML rejects a repeated key, so each package can be counted only once.
+    if not isinstance(downloads, dict) or downloads.keys() != set(conf["published"]):
+        raise ValueError("Registry snapshot must count every published package exactly once")
+    if any(type(count) is not int or count < 0 for count in downloads.values()):
+        raise ValueError("Registry snapshot downloads must be whole numbers")
+    return Snapshot(version, day, dict(sorted(downloads.items())))
 
 
 def registry_badges(name, published):
@@ -74,7 +116,29 @@ def registry_badges(name, published):
     )
 
 
-def header(name, version, minimum, published, *, root=False):
+def shield(label, message, colour):
+    """Address a static badge. The badge service reads a single hyphen as a separator."""
+
+    def part(text):
+        return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
+
+    return f"{SHIELDS}/badge/{part(label)}-{part(message)}-{colour}"
+
+
+def combined_downloads(observed):
+    """Badge for the dated total. One installation can fetch several packages."""
+    count, total = len(observed.downloads), sum(observed.downloads.values())
+    day = f"{observed.date.day} {MONTHS[observed.date.month - 1]} {observed.date.year}"
+    crates = "1 crate" if count == 1 else f"{count} crates"
+    alt = (
+        f"Combined all-time crates.io downloads across {count} published "
+        f"{'crate' if count == 1 else 'crates'}, {total:,} on {day}"
+    )
+    image = shield(f"{crates} · all-time downloads", f"{total:,} · {day}", "087e83")
+    return f"[![{alt}]({image})](#choose-a-crate)"
+
+
+def header(name, version, minimum, published, *, root=False, observed=None):
     license_url = "./LICENSE" if root else "https://spdx.org/licenses/AGPL-3.0-only.html"
     badges = [
         f"[![Workspace CI on main]({CI}/badge.svg?branch=main)]({CI})",
@@ -82,7 +146,19 @@ def header(name, version, minimum, published, *, root=False):
         f"[![Minimum Rust {minimum}]({SHIELDS}/badge/rust-{minimum}-934522?logo=rust)](https://rustup.rs/)",
         f"[![GNU AGPL v3 only]({SHIELDS}/badge/license-AGPL--3.0--only-426750)]({license_url})",
     ]
-    if name in published:
+    if root:
+        badges.append(
+            f"[![Tested with nextest]({SHIELDS}/badge/tested%20with-nextest-007EC6)](https://nexte.st/)"
+        )
+    if name in published and root:
+        # The root page shows the dated total for every package in place of one package's count.
+        link = f"https://crates.io/crates/{name}"
+        badges[-1] += "<br>"
+        badges.append(f"[![{name} on crates.io]({SHIELDS}/crates/v/{name})]({link})")
+        badges.append(f"[![{name} docs.rs]({SHIELDS}/docsrs/{name})](https://docs.rs/{name}/)")
+        if observed:
+            badges.append(combined_downloads(observed))
+    elif name in published:
         badges.append(registry_badges(name, published))
     elif root:
         # A first release ships its own README. Keep pre-release status on the root page.
@@ -92,13 +168,105 @@ def header(name, version, minimum, published, *, root=False):
     return "\n".join(badges)
 
 
-def table(published):
-    rows = ["| Crate | Use it to | Facade features | Registry |", "| --- | --- | --- | --- |"]
+def table(published, observed=None):
+    """Two columns stay readable on a narrow screen. Links name the last version seen released."""
+    rows = ["| Crate | Purpose and features |", "| :--- | :--- |"]
+    pin = f"/{observed.version}" if observed else ""
     for name, (role, feature) in CATALOG.items():
-        rows.append(
-            f"| [{name}](crates/{name}) | {role} | {feature} | {registry_badges(name, published)} |"
-        )
+        guide = f"[Guide](crates/{name})"
+        if name in published:
+            library = f"{name.replace('-', '_')}/" if observed else ""
+            title = f"**[{name}](https://crates.io/crates/{name}{pin})**"
+            links = f"{guide}&nbsp;·&nbsp;[API&nbsp;docs](https://docs.rs/{name}{pin}/{library})"
+        else:
+            title = f"**[{name}](crates/{name})**"
+            links = f"{guide}&nbsp;·&nbsp;Unreleased"
+        rows.append(f"| {title}<br>{links} | {role}<br>{feature} |")
     return "\n".join(rows)
+
+
+def install(published, observed):
+    """Registry dependency for the root page. It never names a version the registry lacks."""
+    if "iati-crates" not in published or not observed:
+        return "The wrapper has no registry release yet. Use the local checkout below."
+    return (
+        "```toml\n[dependencies]\n"
+        f'iati = {{ package = "iati-crates", version = "{observed.version}" }}\n```'
+    )
+
+
+def tally(names, response):
+    """Sum all-version downloads once per exact package ID and agree on one released version."""
+    found = {}
+    for crate in response.get("crates", []):
+        name = crate.get("id")
+        if name not in names:
+            continue  # A search can return look-alike names. Count exact IDs only.
+        if name in found:
+            raise ValueError(f"the registry listed {name} twice")
+        count = crate.get("downloads")
+        if type(count) is not int or count < 0:
+            raise ValueError(f"the registry gave no download count for {name}")
+        found[name] = (count, crate.get("max_stable_version"))
+    missing = sorted(set(names) - found.keys())
+    if missing:
+        raise ValueError(f"the registry omitted {', '.join(missing)}")
+    versions = {version for _, version in found.values()}
+    version = next(iter(versions))
+    if len(versions) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", version or ""):
+        raise ValueError("the published packages do not share one stable version")
+    return Snapshot(version, None, {name: found[name][0] for name in sorted(found)})
+
+
+def fetch_registry(names):
+    """One anonymous read of public package metadata. Sends no credentials."""
+    if len(names) > 100:
+        raise ValueError("more packages than one registry page holds")
+    query = urllib.parse.urlencode([("ids[]", name) for name in names] + [("per_page", "100")])
+    # crates.io asks automated clients to identify themselves. Set your own contact if you prefer.
+    agent = os.environ.get("IATI_REGISTRY_USER_AGENT", "iati-crates-readme-refresh")
+    request = urllib.request.Request(
+        f"{REGISTRY_API}?{query}", headers={"Accept": "application/json", "User-Agent": agent}
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def refresh(path=REGISTRY, *, today=None, fetch=fetch_registry):
+    """Record a new dated total. Any failure leaves the previous dated total in place."""
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    names, old = registry(path), snapshot(path)
+    try:
+        seen = tally(names, fetch(sorted(names)))
+    except (OSError, ValueError, KeyError, AttributeError) as err:
+        kept = (
+            f"Kept {sum(old.downloads.values()):,} from {old.date.isoformat()}"
+            if old
+            else "No earlier snapshot exists"
+        )
+        raise ValueError(f"Registry refresh failed: {err}. {kept}") from err
+    day = today or datetime.datetime.now(datetime.timezone.utc).date()
+    lines = [
+        text.split("\n[snapshot]", 1)[0].rstrip("\n"),
+        "",
+        "[snapshot]",
+        f'version = "{seen.version}"',
+        f"date = {day.isoformat()}",
+        "",
+        "[snapshot.downloads]",
+        *(f"{name} = {count}" for name, count in seen.downloads.items()),
+    ]
+    staged = path.with_name(path.name + ".part")
+    staged.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    try:
+        if registry(staged) != names or snapshot(staged) != seen._replace(date=day):
+            raise ValueError("Registry refresh failed: the new snapshot did not read back")
+        os.replace(staged, path)
+    finally:
+        staged.unlink(missing_ok=True)
+    total = sum(seen.downloads.values())
+    print(f"Recorded {total:,} downloads across {len(names)} packages at {seen.version} on {day}")
 
 
 def replace(text, tag, value):
@@ -245,6 +413,7 @@ def validate(packages):
         # Reviewed subset of the public crates.io categories.
         allowed = {
             "api-bindings",
+            "command-line-utilities",
             "compression",
             "data-structures",
             "database",
@@ -261,7 +430,7 @@ def validate(packages):
     release_plan(packages)
 
 
-def render(packages, published, write=False):
+def render(packages, published, write=False, observed=None):
     validate(packages)
     pending = {}
     for name in [None, *CATALOG]:
@@ -270,10 +439,18 @@ def render(packages, published, write=False):
         if path.resolve() != path:
             raise ValueError(f"Refusing redirected README {path}")
         original = path.read_text(encoding="utf-8")
-        badges = header(p["name"], p["version"], p["rust_version"], published, root=name is None)
+        badges = header(
+            p["name"],
+            p["version"],
+            p["rust_version"],
+            published,
+            root=name is None,
+            observed=observed,
+        )
         new = replace(original, "badges", badges)
         if not name:
-            new = replace(new, "catalog", table(published))
+            new = replace(new, "catalog", table(published, observed))
+            new = replace(new, "install", install(published, observed))
         if new != original:
             pending[path] = new
     if pending and not write:
@@ -321,8 +498,12 @@ def release_plan(packages):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("check", "render", "plan"))
+    parser.add_argument("command", choices=("check", "render", "plan", "refresh"))
     args = parser.parse_args()
+    if args.command == "refresh":
+        refresh()
+        print("Run python3 -B scripts/workspace.py render to update the README files")
+        return
     packages = metadata()
     validate(packages)
     if args.command == "plan":
@@ -332,7 +513,7 @@ def main():
         for n, (name, tag, deps) in enumerate(release_plan(packages), 1):
             print(f"{n:>2}  {tag:<35}  after {', '.join(deps) or 'no siblings'}")
     else:
-        render(packages, registry(), write=args.command == "render")
+        render(packages, registry(), write=args.command == "render", observed=snapshot())
 
 
 if __name__ == "__main__":

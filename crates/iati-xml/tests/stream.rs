@@ -132,3 +132,71 @@ fn every_truncation_is_fatal_even_after_a_complete_record() {
     }
     assert_eq!(iati_xml::parse_activities(&doc).unwrap().len(), 2);
 }
+
+#[test]
+fn a_failure_says_where_it_is_in_plain_words() {
+    let bad = ONE.replace("A</iati-identifier>", "B</iati-identifier>").replace(
+        "</iati-activity>",
+        "<transaction><transaction-type code='3'/><transaction-date iso-date='2024-13-01'/><value value-date='2024-01-01'>1</value></transaction></iati-activity>",
+    );
+    let doc = format!("<iati-activities version='2.03'>{ONE}{bad}</iati-activities>");
+    let options = iati_xml::Options {
+        source: "example.xml".into(),
+        ..Default::default()
+    };
+    let error = iati_xml::with_options(doc.as_bytes(), options)
+        .find_map(Result::err)
+        .unwrap()
+        .to_string();
+    // The second record and its failing transaction, without debug formatting.
+    assert!(error.starts_with("example.xml: byte "), "{error}");
+    assert!(error.contains(", record 2 (B), transaction "), "{error}");
+    assert!(
+        error.ends_with(r#": invalid ISO civil date "2024-13-01""#),
+        "{error}"
+    );
+    assert!(!error.contains("Some("), "{error}");
+
+    // A fault in the record itself names no transaction, even after one was read.
+    let outside = ONE.replace("A</iati-identifier>", "B</iati-identifier>").replace(
+        "</iati-activity>",
+        "<transaction><transaction-type code='3'/><transaction-date iso-date='2024-01-01'/><value value-date='2024-01-01'>1</value></transaction><iati-identifier>C</iati-identifier></iati-activity>",
+    );
+    let doc = format!("<iati-activities version='2.03'>{ONE}{outside}</iati-activities>");
+    let error = iati_xml::activities(doc.as_bytes())
+        .find_map(Result::err)
+        .unwrap();
+    // The field still counts the transactions read so far, as it did in 0.2.0.
+    assert!(matches!(
+        &error,
+        iati_xml::ParseError::At {
+            transaction: 2,
+            ordinal: 2,
+            ..
+        }
+    ));
+    let error = error.to_string();
+    assert!(
+        error.ends_with("iati-identifier, record 2 (B): duplicate identifier"),
+        "{error}"
+    );
+    assert!(!error.contains("transaction"), "{error}");
+
+    // Outside any record there is no record or transaction to name.
+    let error = iati_xml::activities("<iati-activities version='1.05'/>".as_bytes())
+        .find_map(Result::err)
+        .unwrap()
+        .to_string();
+    assert!(error.starts_with("input: byte "), "{error}");
+    assert!(
+        error.ends_with(
+            ": unsupported version 1.05. This reader accepts IATI 2.03, and 2.01 and 2.02 with \
+             the legacy option"
+        ),
+        "{error}"
+    );
+    assert!(
+        !error.contains("record") && !error.contains("transaction"),
+        "{error}"
+    );
+}

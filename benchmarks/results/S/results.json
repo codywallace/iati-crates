@@ -1,0 +1,1455 @@
+{
+ "environment": {
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpus": 12,
+  "python": "3.12.16",
+  "load_average_before": [
+   10.38232421875,
+   16.76611328125,
+   18.0908203125
+  ],
+  "load_average_after": [
+   12.59716796875,
+   15.8603515625,
+   17.60693359375
+  ],
+  "corpus": "S: 20 files, 250 activities each, 20 transactions each",
+  "iati": "iati 0.2.0",
+  "workers": "12"
+ },
+ "warmup_rounds": 1,
+ "measured_rounds": 5,
+ "results": {
+  "crates-totals": {
+   "command": "$REPO/target/dist/iati totals $IATI_BENCH_HOME/runs/S/corpus --format csv",
+   "wall_median_s": 0.0395,
+   "wall_min_s": 0.0364,
+   "wall_max_s": 0.0529,
+   "cpu_median_s": 0.2688,
+   "peak_rss_median": 39632896,
+   "tree_rss_median": null,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 322895872
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2276294656
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 475070464
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.0395,
+     "cpu_s": 0.2716,
+     "peak_rss": 40861696,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 301498368
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 472399872
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0529,
+     "cpu_s": 0.2578,
+     "peak_rss": 34766848,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 399310848
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0383,
+     "cpu_s": 0.2688,
+     "peak_rss": 37339136,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 322895872
+      },
+      "solr": {
+       "cpu_s": 0.05,
+       "tree_rss": 2297249792
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0364,
+     "cpu_s": 0.2545,
+     "peak_rss": 40615936,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 326729728
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0442,
+     "cpu_s": 0.2761,
+     "peak_rss": 39632896,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 305315840
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2277818368
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 478461952
+      }
+     }
+    }
+   ]
+  },
+  "crates-export": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/corpus --out $IATI_BENCH_HOME/runs/S/crates-export --quiet",
+   "wall_median_s": 0.0755,
+   "wall_min_s": 0.0727,
+   "wall_max_s": 0.0962,
+   "cpu_median_s": 0.5475,
+   "peak_rss_median": 191709184,
+   "tree_rss_median": null,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 322912256
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2276294656
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 475070464
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.0962,
+     "cpu_s": 0.6025,
+     "peak_rss": 207945728,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 287784960
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0755,
+     "cpu_s": 0.5545,
+     "peak_rss": 191414272,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 401473536
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0768,
+     "cpu_s": 0.5412,
+     "peak_rss": 191709184,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 322912256
+      },
+      "solr": {
+       "cpu_s": 0.06,
+       "tree_rss": 2302738432
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0733,
+     "cpu_s": 0.5331,
+     "peak_rss": 186155008,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.04,
+       "tree_rss": 328974336
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0727,
+     "cpu_s": 0.5475,
+     "peak_rss": 197541888,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 305315840
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2277818368
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 478461952
+      }
+     }
+    }
+   ]
+  },
+  "crates-export-priced": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/corpus --out $IATI_BENCH_HOME/runs/S/crates-priced --to USD --rates $IATI_BENCH_HOME/runs/S/corpus-rates.json --quiet",
+   "wall_median_s": 0.1117,
+   "wall_min_s": 0.0996,
+   "wall_max_s": 0.1218,
+   "cpu_median_s": 0.8459,
+   "peak_rss_median": 241827840,
+   "tree_rss_median": null,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 305315840
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2276294656
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 475070464
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.1218,
+     "cpu_s": 0.9213,
+     "peak_rss": 253902848,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 287784960
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.1123,
+     "cpu_s": 0.8459,
+     "peak_rss": 243793920,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 301498368
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 472399872
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.1092,
+     "cpu_s": 0.8553,
+     "peak_rss": 241827840,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 322945024
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0996,
+     "cpu_s": 0.8217,
+     "peak_rss": 239091712,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 329007104
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.1117,
+     "cpu_s": 0.8435,
+     "peak_rss": 241451008,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 305315840
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2277818368
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 478461952
+      }
+     }
+    }
+   ]
+  },
+  "crates-export-full": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/corpus --out $IATI_BENCH_HOME/runs/S/crates-full --full --to USD --rates $IATI_BENCH_HOME/runs/S/corpus-rates.json --quiet",
+   "wall_median_s": 0.2242,
+   "wall_min_s": 0.2207,
+   "wall_max_s": 0.2466,
+   "cpu_median_s": 1.7327,
+   "peak_rss_median": 296108032,
+   "tree_rss_median": 295616512,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 305315840
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 474677248
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.2466,
+     "cpu_s": 1.8374,
+     "peak_rss": 323895296,
+     "tree_rss": 323633152,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 287784960
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2242,
+     "cpu_s": 1.7214,
+     "peak_rss": 297254912,
+     "tree_rss": 296845312,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 301498368
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.01,
+       "tree_rss": 472432640
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2207,
+     "cpu_s": 1.7714,
+     "peak_rss": 296108032,
+     "tree_rss": 295616512,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 405798912
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2316,
+     "cpu_s": 1.7327,
+     "peak_rss": 276447232,
+     "tree_rss": 276201472,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 329056256
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2237,
+     "cpu_s": 1.725,
+     "peak_rss": 272416768,
+     "tree_rss": 272187392,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 305315840
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2277818368
+      },
+      "mongo": {
+       "cpu_s": 0.01,
+       "tree_rss": 478511104
+      }
+     }
+    }
+   ]
+  },
+  "crates-postgres": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/corpus --out $IATI_BENCH_HOME/runs/S/crates-pg --full --to USD --rates $IATI_BENCH_HOME/runs/S/corpus-rates.json --quiet && $IATI_BENCH_HOME/envs/analyst/bin/python -B $REPO/benchmarks/load_postgres.py $IATI_BENCH_HOME/runs/S/crates-pg 'host=127.0.0.1 port=54391 user=iatitables dbname=iaticrates' bench > $IATI_BENCH_HOME/runs/S/crates-pg-totals.csv",
+   "wall_median_s": 5.3438,
+   "wall_min_s": 2.2049,
+   "wall_max_s": 9.6185,
+   "cpu_median_s": 2.5821,
+   "peak_rss_median": 330858496,
+   "tree_rss_median": 331907072,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 2.95,
+     "tree_rss_median": 854343680
+    },
+    "solr": {
+     "cpu_median_s": 0.01,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.02,
+     "tree_rss_median": 474677248
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 9.6185,
+     "cpu_s": 2.7901,
+     "peak_rss": 356990976,
+     "tree_rss": 358219776,
+     "servers": {
+      "postgres": {
+       "cpu_s": 3.7,
+       "tree_rss": 841990144
+      },
+      "solr": {
+       "cpu_s": 0.02,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.03,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 5.3438,
+     "cpu_s": 2.6443,
+     "peak_rss": 330858496,
+     "tree_rss": 331284480,
+     "servers": {
+      "postgres": {
+       "cpu_s": 3.26,
+       "tree_rss": 854343680
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.02,
+       "tree_rss": 472432640
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 2.2966,
+     "cpu_s": 2.5632,
+     "peak_rss": 336789504,
+     "tree_rss": 338345984,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.26,
+       "tree_rss": 1003716608
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 2.2049,
+     "cpu_s": 2.5821,
+     "peak_rss": 311328768,
+     "tree_rss": 311099392,
+     "servers": {
+      "postgres": {
+       "cpu_s": 2.67,
+       "tree_rss": 842547200
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.01,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 7.2222,
+     "cpu_s": 2.4432,
+     "peak_rss": 330711040,
+     "tree_rss": 331907072,
+     "servers": {
+      "postgres": {
+       "cpu_s": 2.95,
+       "tree_rss": 860356608
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2277818368
+      },
+      "mongo": {
+       "cpu_s": 0.02,
+       "tree_rss": 478511104
+      }
+     }
+    }
+   ]
+  },
+  "crates-replay": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/corpus --out $IATI_BENCH_HOME/runs/S/base --quiet",
+   "wall_median_s": 0.0159,
+   "wall_min_s": 0.0144,
+   "wall_max_s": 0.034,
+   "cpu_median_s": 0.0589,
+   "peak_rss_median": 20938752,
+   "tree_rss_median": null,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 304775168
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 474677248
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.034,
+     "cpu_s": 0.0647,
+     "peak_rss": 19890176,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 295157760
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.01,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0159,
+     "cpu_s": 0.0613,
+     "peak_rss": 17793024,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 302022656
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 472268800
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0144,
+     "cpu_s": 0.0587,
+     "peak_rss": 24133632,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 464519168
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0158,
+     "cpu_s": 0.0576,
+     "peak_rss": 20938752,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 304775168
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0165,
+     "cpu_s": 0.0589,
+     "peak_rss": 23101440,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 329072640
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    }
+   ]
+  },
+  "crates-refresh": {
+   "command": "$REPO/target/dist/iati export $IATI_BENCH_HOME/runs/S/revised --out $IATI_BENCH_HOME/runs/S/crates-refresh --quiet",
+   "wall_median_s": 0.0293,
+   "wall_min_s": 0.0282,
+   "wall_max_s": 0.052,
+   "cpu_median_s": 0.0751,
+   "peak_rss_median": 35880960,
+   "tree_rss_median": null,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 304775168
+    },
+    "solr": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.0,
+     "tree_rss_median": 474677248
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.052,
+     "cpu_s": 0.0881,
+     "peak_rss": 35880960,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 295387136
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2229092352
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 468074496
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0339,
+     "cpu_s": 0.0811,
+     "peak_rss": 33800192,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 302137344
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 472268800
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0282,
+     "cpu_s": 0.0741,
+     "peak_rss": 35028992,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 464519168
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 474677248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0291,
+     "cpu_s": 0.0749,
+     "peak_rss": 36749312,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 304775168
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.0293,
+     "cpu_s": 0.0751,
+     "peak_rss": 36831232,
+     "tree_rss": null,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 329089024
+      },
+      "solr": {
+       "cpu_s": 0.0,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.0,
+       "tree_rss": 475938816
+      }
+     }
+    }
+   ]
+  },
+  "iati-tables": {
+   "command": "bash $REPO/benchmarks/comparators/iati-tables/run.sh $IATI_BENCH_HOME/runs/S/corpus bench-S",
+   "wall_median_s": 18.7102,
+   "wall_min_s": 18.4196,
+   "wall_max_s": 47.7523,
+   "cpu_median_s": 40.6165,
+   "peak_rss_median": 192839680,
+   "tree_rss_median": 650674176,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 3.81,
+     "tree_rss_median": 1110589440
+    },
+    "solr": {
+     "cpu_median_s": 0.03,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.07,
+     "tree_rss_median": 474693632
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 47.7523,
+     "cpu_s": 50.5874,
+     "peak_rss": 194052096,
+     "tree_rss": 647577600,
+     "servers": {
+      "postgres": {
+       "cpu_s": 5.06,
+       "tree_rss": 1264091136
+      },
+      "solr": {
+       "cpu_s": 0.1,
+       "tree_rss": 2229108736
+      },
+      "mongo": {
+       "cpu_s": 0.37,
+       "tree_rss": 468238336
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 22.3,
+     "cpu_s": 43.6535,
+     "peak_rss": 192839680,
+     "tree_rss": 652804096,
+     "servers": {
+      "postgres": {
+       "cpu_s": 3.43,
+       "tree_rss": 1110589440
+      },
+      "solr": {
+       "cpu_s": 0.04,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.08,
+       "tree_rss": 472367104
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 18.6925,
+     "cpu_s": 40.6165,
+     "peak_rss": 193069056,
+     "tree_rss": 651558912,
+     "servers": {
+      "postgres": {
+       "cpu_s": 3.81,
+       "tree_rss": 1089126400
+      },
+      "solr": {
+       "cpu_s": 0.03,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.07,
+       "tree_rss": 474693632
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 18.4196,
+     "cpu_s": 40.0146,
+     "peak_rss": 191234048,
+     "tree_rss": 645414912,
+     "servers": {
+      "postgres": {
+       "cpu_s": 3.37,
+       "tree_rss": 1258045440
+      },
+      "solr": {
+       "cpu_s": 0.03,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.06,
+       "tree_rss": 475119616
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 18.7102,
+     "cpu_s": 39.6509,
+     "peak_rss": 191348736,
+     "tree_rss": 650674176,
+     "servers": {
+      "postgres": {
+       "cpu_s": 4.08,
+       "tree_rss": 1035452416
+      },
+      "solr": {
+       "cpu_s": 0.03,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.07,
+       "tree_rss": 476020736
+      }
+     }
+    }
+   ]
+  },
+  "cdfd-flatten": {
+   "command": "bash $REPO/benchmarks/comparators/cdfd/run.sh $IATI_BENCH_HOME/runs/S/corpus $IATI_BENCH_HOME/runs/S/cdfd $IATI_BENCH_HOME/runs/S/rates-cdfd.csv",
+   "wall_median_s": 13.1777,
+   "wall_min_s": 12.7522,
+   "wall_max_s": 24.8065,
+   "cpu_median_s": 15.4128,
+   "peak_rss_median": 147668992,
+   "tree_rss_median": 149848064,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.01,
+     "tree_rss_median": 304988160
+    },
+    "solr": {
+     "cpu_median_s": 0.01,
+     "tree_rss_median": 2269134848
+    },
+    "mongo": {
+     "cpu_median_s": 0.13,
+     "tree_rss_median": 474660864
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 24.8065,
+     "cpu_s": 19.2951,
+     "peak_rss": 148340736,
+     "tree_rss": 150585344,
+     "servers": {
+      "postgres": {
+       "cpu_s": 1.59,
+       "tree_rss": 472104960
+      },
+      "solr": {
+       "cpu_s": 0.04,
+       "tree_rss": 2228322304
+      },
+      "mongo": {
+       "cpu_s": 0.09,
+       "tree_rss": 468238336
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 15.2708,
+     "cpu_s": 16.3648,
+     "peak_rss": 147668992,
+     "tree_rss": 149848064,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 303235072
+      },
+      "solr": {
+       "cpu_s": 0.02,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.14,
+       "tree_rss": 472563712
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 13.1777,
+     "cpu_s": 15.4128,
+     "peak_rss": 148520960,
+     "tree_rss": 150749184,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.02,
+       "tree_rss": 304578560
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.13,
+       "tree_rss": 474660864
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 12.7522,
+     "cpu_s": 15.3128,
+     "peak_rss": 147226624,
+     "tree_rss": 149405696,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 304988160
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.14,
+       "tree_rss": 475283456
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 12.9838,
+     "cpu_s": 15.2755,
+     "peak_rss": 147095552,
+     "tree_rss": 149471232,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 305201152
+      },
+      "solr": {
+       "cpu_s": 0.01,
+       "tree_rss": 2276294656
+      },
+      "mongo": {
+       "cpu_s": 0.13,
+       "tree_rss": 476184576
+      }
+     }
+    }
+   ]
+  },
+  "iati-cloud-index": {
+   "command": "$IATI_BENCH_HOME/comparators/iati-cloud/envs/venv/bin/python -I $REPO/benchmarks/comparators/iati-cloud/index_local.py --no-instrument --stable-ids --workers 12 --clear --input $IATI_BENCH_HOME/runs/S/corpus --report $IATI_BENCH_HOME/runs/S/iati-cloud-index.json",
+   "wall_median_s": 21.827,
+   "wall_min_s": 17.8217,
+   "wall_max_s": 22.831,
+   "cpu_median_s": 105.974,
+   "peak_rss_median": 162758656,
+   "tree_rss_median": 4277862400,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.01,
+     "tree_rss_median": 305299456
+    },
+    "solr": {
+     "cpu_median_s": 17.35,
+     "tree_rss_median": 2280079360
+    },
+    "mongo": {
+     "cpu_median_s": 0.56,
+     "tree_rss_median": 475791360
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 21.827,
+     "cpu_s": 107.4617,
+     "peak_rss": 162758656,
+     "tree_rss": 4208656384,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 301400064
+      },
+      "solr": {
+       "cpu_s": 17.39,
+       "tree_rss": 2263007232
+      },
+      "mongo": {
+       "cpu_s": 0.58,
+       "tree_rss": 472875008
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 22.831,
+     "cpu_s": 109.6791,
+     "peak_rss": 163086336,
+     "tree_rss": 4207542272,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.45,
+       "tree_rss": 339574784
+      },
+      "solr": {
+       "cpu_s": 17.35,
+       "tree_rss": 2278817792
+      },
+      "mongo": {
+       "cpu_s": 0.59,
+       "tree_rss": 475217920
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 17.8217,
+     "cpu_s": 105.974,
+     "peak_rss": 161087488,
+     "tree_rss": 4286316544,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 304742400
+      },
+      "solr": {
+       "cpu_s": 16.32,
+       "tree_rss": 2280079360
+      },
+      "mongo": {
+       "cpu_s": 0.56,
+       "tree_rss": 475791360
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 22.2629,
+     "cpu_s": 103.417,
+     "peak_rss": 161923072,
+     "tree_rss": 4277862400,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.03,
+       "tree_rss": 315965440
+      },
+      "solr": {
+       "cpu_s": 17.08,
+       "tree_rss": 2302640128
+      },
+      "mongo": {
+       "cpu_s": 0.54,
+       "tree_rss": 476725248
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 20.6077,
+     "cpu_s": 105.5522,
+     "peak_rss": 162807808,
+     "tree_rss": 4298833920,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.01,
+       "tree_rss": 305299456
+      },
+      "solr": {
+       "cpu_s": 17.44,
+       "tree_rss": 2319794176
+      },
+      "mongo": {
+       "cpu_s": 0.56,
+       "tree_rss": 478642176
+      }
+     }
+    }
+   ]
+  },
+  "iati-cloud-refresh": {
+   "command": "$IATI_BENCH_HOME/comparators/iati-cloud/envs/venv/bin/python -I $REPO/benchmarks/comparators/iati-cloud/index_local.py --no-instrument --stable-ids --workers 12 --update --keep-work --input $IATI_BENCH_HOME/runs/S/revised/synthetic-s1-000.xml --report $IATI_BENCH_HOME/runs/S/iati-cloud-refresh.json",
+   "wall_median_s": 4.4082,
+   "wall_min_s": 3.4483,
+   "wall_max_s": 5.8077,
+   "cpu_median_s": 3.6779,
+   "peak_rss_median": 156155904,
+   "tree_rss_median": 425623552,
+   "servers": {
+    "postgres": {
+     "cpu_median_s": 0.1,
+     "tree_rss_median": 322879488
+    },
+    "solr": {
+     "cpu_median_s": 0.97,
+     "tree_rss_median": 2289172480
+    },
+    "mongo": {
+     "cpu_median_s": 0.03,
+     "tree_rss_median": 475070464
+    }
+   },
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 5.8077,
+     "cpu_s": 3.6779,
+     "peak_rss": 156139520,
+     "tree_rss": 427147264,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 301498368
+      },
+      "solr": {
+       "cpu_s": 1.51,
+       "tree_rss": 2263449600
+      },
+      "mongo": {
+       "cpu_s": 0.03,
+       "tree_rss": 472580096
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 5.7192,
+     "cpu_s": 5.3285,
+     "peak_rss": 160268288,
+     "tree_rss": 430981120,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.26,
+       "tree_rss": 398098432
+      },
+      "solr": {
+       "cpu_s": 0.97,
+       "tree_rss": 2269134848
+      },
+      "mongo": {
+       "cpu_s": 0.05,
+       "tree_rss": 474710016
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 4.4082,
+     "cpu_s": 3.7427,
+     "peak_rss": 156155904,
+     "tree_rss": 413499392,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.1,
+       "tree_rss": 322879488
+      },
+      "solr": {
+       "cpu_s": 0.97,
+       "tree_rss": 2289172480
+      },
+      "mongo": {
+       "cpu_s": 0.03,
+       "tree_rss": 475070464
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 4.3405,
+     "cpu_s": 3.6175,
+     "peak_rss": 156090368,
+     "tree_rss": 425377792,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.14,
+       "tree_rss": 326729728
+      },
+      "solr": {
+       "cpu_s": 0.56,
+       "tree_rss": 2289352704
+      },
+      "mongo": {
+       "cpu_s": 0.03,
+       "tree_rss": 475971584
+      }
+     }
+    },
+    {
+     "exit": 0,
+     "wall_s": 3.4483,
+     "cpu_s": 3.6315,
+     "peak_rss": 156221440,
+     "tree_rss": 425623552,
+     "servers": {
+      "postgres": {
+       "cpu_s": 0.0,
+       "tree_rss": 305315840
+      },
+      "solr": {
+       "cpu_s": 0.61,
+       "tree_rss": 2313453568
+      },
+      "mongo": {
+       "cpu_s": 0.02,
+       "tree_rss": 478494720
+      }
+     }
+    }
+   ]
+  }
+ }
+}

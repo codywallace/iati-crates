@@ -58,14 +58,28 @@ def read(args, name):
 # A lint baseline, never a trusted result. Independently approve policy changes.
 WORKFLOW = "94f7f22003b220e50d331322eb80ed58efd0d36db31b4e64e6ab7ffe47d0deb1"
 WATCH_WORKFLOW = "6bb4f726f45b8224d77c8137100053536134bc5af56e14fa7eb361aef795aae2"
+COMMAND_WORKFLOW = "a7371aed05ddc6aad81460fab057ee8009620e95913cc6e30b0ca01f350b49ab"
 DRIVERS = {
-    "dev.sh": "d2245e5315431d1e4de82a0046109a78c498780db428b67f194c5272ab84a730",
-    "check.sh": "256a587a6430616d0e5e1f8d075d51aee1de0f5de8e0e3780e1bd8b4369b0fdc",
+    "dev.sh": "6dd3401fcc0f33b347fcaafa4be9ac01bc6398f366c125bb6726c160a9c46b62",
+    "check.sh": "39a432279776e327240c3d451c93ed476ae08ea9815b2e6f5791e420beca19b2",
     "examples.sh": "08a70021185df63599672a20eb2d9c0925fcf856c88e601ab49113dad9c11868",
     "iati_upstream.py": "74ae98de26de01426ddfa72c2197fff790f66f8de6480d0fa5048fc39d45302b",
     "assurance.py": "2e69f60b26a39b2ecc3e667433936541f84b094ca53908efadb3d97b265ead67",
     "compare_tracker.py": "1377e2493d64b7a06834467632e49a045a20b1d0624a9e1046d42531378ab77e",
+    "dist.py": "c98b111db3f394a72b7b37e20a7e94ffa8aa17a97734b83be29f199bec3ffc40",
+    "onboard.sh": "f071591ecae8a575cf646eff6a4ea437ad0084290b5df064279f953d64f9c4c7",
 }
+# The provenance job signs for the repository. It runs for the owner's own request on main.
+PROVENANCE = (
+    "github.event_name == 'workflow_dispatch'",
+    "inputs.attest",
+    "github.repository == 'codywallace/iati-crates'",
+    "github.repository_id == '1069485870'",
+    "github.ref == 'refs/heads/main'",
+    "github.actor_id == '115330226'",
+    "github.triggering_actor == 'codywallace'",
+    "github.workflow_sha == github.sha",
+)
 
 
 class Unique(yaml.SafeLoader):
@@ -91,6 +105,52 @@ def check_monitor(doc):
         checkout = job["steps"][0]
         if checkout["with"] != {"ref": "${{ github.sha }}", "persist-credentials": False}:
             raise ValueError("Untrusted checkout")
+
+
+def check_command(doc):
+    """Builds and tests the command. It may attest what it built and can publish nothing."""
+    if digest(doc) != COMMAND_WORKFLOW:
+        raise ValueError("Unreviewed command workflow")
+    if doc["permissions"] != {"contents": "read"} or set(doc["on"]) != {
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+    }:
+        raise ValueError("Unexpected workflow privilege boundary")
+    jobs = doc["jobs"]
+    for key, job in jobs.items():
+        if key == "required" or job["name"] == "IATI required":
+            raise ValueError("Duplicate mandatory check name")
+        extra = {"contents": "read", "id-token": "write", "attestations": "write"}
+        if job.get("permissions") != (extra if key == "attest" else None):
+            raise ValueError("Only the provenance job may hold more than read access")
+        if job.get("continue-on-error") or "secrets" in job or "environment" in job:
+            raise ValueError("Review command job security")
+        for step in job["steps"]:
+            action = step.get("uses")
+            if step.get("continue-on-error") or (
+                action and not re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", action)
+            ):
+                raise ValueError("Optional step or unpinned action")
+            if "secrets." in json.dumps(step) or "github.token" in json.dumps(step):
+                raise ValueError("The command workflow takes no credential")
+            if (
+                action
+                and action.startswith("actions/checkout@")
+                and step["with"]["persist-credentials"] is not False
+            ):
+                raise ValueError("Checkout must not retain credentials")
+    attest = jobs["attest"]
+    used = [step.get("uses", "").split("@")[0] for step in attest["steps"]]
+    if used != ["actions/download-artifact", "actions/attest-build-provenance"]:
+        raise ValueError("The provenance job runs no repository code")
+    terms = [term.strip() for term in attest["if"].split("&&")]
+    if any(term not in terms for term in PROVENANCE) or "||" in attest["if"]:
+        raise ValueError("Provenance is recorded for the owner's request on main only")
+    if set(attest["needs"]) != {"test", "install"} or jobs["install"]["needs"] != "wheels":
+        raise ValueError("Provenance follows the tests and the install check")
+    if jobs["wheels"]["needs"] != "build":
+        raise ValueError("Wheels are made from the built executables")
 
 
 def check_ci(doc):
@@ -142,6 +202,7 @@ def main():
     workflows = ROOT / "workflows"
     if sorted(p.name for p in workflows.iterdir() if p.suffix.lower() in {".yaml", ".yml"}) != [
         "ci.yml",
+        "cli.yml",
         "iati-upstream.yml",
     ]:
         raise ValueError("Review additional workflows for duplicate check names")
@@ -169,6 +230,8 @@ def main():
         jsonschema.validate(doc, read(args, kind))
         if path.name == "ci.yml":
             check_ci(doc)
+        elif path.name == "cli.yml":
+            check_command(doc)
         elif path.name == "iati-upstream.yml":
             check_monitor(doc)
         print("Validated", path.name)

@@ -11,13 +11,24 @@ import tomllib
 from pathlib import Path
 
 import workspace
+from dist import first_answer
 from readme_check import example
 from release_check import review_archive
 
 
+def installed(tmp, cargo, name, version):
+    """Install the exact candidate as a user would, then ask the first question offline."""
+    home = tmp / f"client-{name}"
+    desk = home / "desk"
+    desk.mkdir(parents=True)
+    # The packaged lockfile decides every dependency. Nothing comes from this checkout.
+    cargo("install", "--frozen", "--root", home, "--version", f"={version}", name, cwd=desk)
+    first_answer(home / "bin" / ("iati.exe" if os.name == "nt" else "iati"), desk, expected=version)
+
+
 def rehearse(tmp):
     packages = workspace.metadata()
-    workspace.render(packages, workspace.registry())
+    workspace.render(packages, workspace.registry(), observed=workspace.snapshot())
     target = tmp / "target"
     directory = tmp / "vendor"
     env = dict(os.environ, CARGO_TARGET_DIR=str(target), CARGO_NET_OFFLINE="true")
@@ -54,6 +65,10 @@ def rehearse(tmp):
             json.dumps({"package": digest, "files": files})
         )
 
+        if name in workspace.COMMANDS:
+            installed(tmp, cargo, name, package["version"])
+            print(f"Verified {tag} sha256={digest}", flush=True)
+            continue
         # A new application with version requirements only, no dependency path or patch.
         client = tmp / f"client-{name}"
         (client / "src").mkdir(parents=True)

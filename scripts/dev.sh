@@ -13,6 +13,11 @@ case "${1:-quick}" in
     quick|full|nextest|repo) ;;
     *) echo "Usage: bash scripts/dev.sh [quick|fmt|full|nextest|repo]" >&2; exit 2 ;;
 esac
+# The repository scripts need tomllib and current syntax. Say so before the first traceback.
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' 2>/dev/null; then
+    echo "These checks need Python 3.12 or newer as python3. Found $(python3 -V 2>&1 || echo none)." >&2
+    exit 1
+fi
 
 # Query names only. Keep example credentials in documentation, outside dotenv files.
 git rev-parse --show-toplevel >/dev/null
@@ -33,6 +38,7 @@ python3 -B scripts/financial_fixtures.py
 python3 -B scripts/test_workspace.py
 python3 -B scripts/test_assurance.py
 python3 -B scripts/test_release_check.py
+python3 -B scripts/test_dist.py
 python3 -B scripts/test_compare_tracker.py
 python3 -B scripts/test_iati_upstream.py
 case "${1:-quick}" in

@@ -21,6 +21,7 @@ iati-schema = { workspace=true, optional=true }
 iati-codelists = { workspace=true, optional=true }
 iati-types.workspace = true
 iati-fx.workspace = true
+iati-transform.workspace = true
 chrono.workspace = true
 rust_decimal.workspace = true
 thiserror.workspace = true

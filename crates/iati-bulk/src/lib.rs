@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 #![doc=include_str!("../README.md")]
+
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 mod archive;
 mod transport;
 pub use archive::{Limits, Snapshot};

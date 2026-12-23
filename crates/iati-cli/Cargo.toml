@@ -1,0 +1,33 @@
+[package]
+name = "iati-cli"
+description = "Query IATI publications and export them to Parquet from the command line."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["iati", "cli", "parquet", "analytics", "aid"]
+categories = ["command-line-utilities", "finance"]
+
+[[bin]]
+name = "iati"
+path = "src/main.rs"
+
+[dependencies]
+iati = { package = "iati-crates", version = "0.3.0", path = "../iati-crates", default-features = false, features = ["xml", "transform", "fx", "analytics", "legacy"] }
+clap = { version = "4.6", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[build-dependencies]
+sha2.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true

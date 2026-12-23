@@ -10,7 +10,7 @@ from pathlib import Path
 
 from accessors import exercise
 from release_check import review_archive
-from workspace import NOTICE_HASHES
+from workspace import COMMANDS, NOTICE_HASHES
 from readme_check import run as run_readmes
 
 root = Path(__file__).resolve().parents[1]
@@ -168,6 +168,8 @@ fn every_frozen_quote_matches_the_provider_response() {
     cargo("test", "--quiet", cwd=consumer)
     graph = json.loads(cargo("metadata", "--format-version", "1", cwd=consumer))
     for name in crates:
+        if name in COMMANDS:
+            continue  # A program is installed, never linked.
         instances = [p for p in graph["packages"] if p["name"] == name]
         assert (
             len(instances) == 1
@@ -183,8 +185,12 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     target = Path(meta["target_directory"])
     os.environ["CARGO_TARGET_DIR"] = str(target)
-    packages = {p["name"]: p for p in meta["packages"]}
-    assert len(packages) == 11
+    members = {p["name"]: p for p in meta["packages"]}
+    # Every member is released: eleven libraries and the command.
+    private = sorted(name for name, p in members.items() if p["publish"] == [])
+    assert private == [], private
+    packages = members
+    assert len(packages) == 12 and COMMANDS <= packages.keys()
     graph = json.loads(
         cargo("metadata", "--locked", "--all-features", "--format-version", "1")
     )
@@ -214,9 +220,9 @@ with tempfile.TemporaryDirectory() as tmp:
             archive.extractall(tmp, filter="data")
         packaged[name] = tmp / folder
         files = [Path(name) for name in [*NOTICE_HASHES, "README.md"]]
-        for pattern in ("*.json", "*.tsv", "RULES.md", "COVERAGE.md"):
+        for pattern in ("*.json", "*.tsv", "RULES.md", "COVERAGE.md", "build.rs"):
             files.extend(p.relative_to(local[name]) for p in local[name].glob(pattern))
-        for area in ("src", "tests", "examples", "data", "tools"):
+        for area in ("src", "tests", "examples", "data", "tools", "samples"):
             files.extend(
                 file.relative_to(local[name])
                 for file in (local[name] / area).rglob("*")

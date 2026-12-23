@@ -114,7 +114,8 @@ impl Snapshot {
         let mut members = BTreeMap::new();
         for i in 0..z.len() {
             let entry = z.by_index(i)?;
-            let n = entry.name();
+            // A name the reader cannot decode refuses the archive.
+            let n = entry.name()?;
             if entry.enclosed_name().is_none()
                 || n.contains('\\')
                 || n.trim_end_matches('/')
