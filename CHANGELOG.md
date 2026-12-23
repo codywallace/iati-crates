@@ -31,6 +31,7 @@ Twelve packages at one version: the eleven libraries and the new `iati-cli`, whi
 - `iati_xml::ParseError::At` displays as `file: byte N at path, record N (id), transaction N: cause`. It omits the record and transaction when the fault lies outside one. Unsupported encodings and versions are named, and an unknown transaction type is shown in quotes. The fields and variants are unchanged.
 - Every valuation identity differs from the one 0.2.0 gave, because it includes the `iati-fx` version. Converted amounts are unchanged. Replace stored valuations or keep the two identities apart, so that no flow is counted twice.
 - `iati-arrow` now depends on `iati-transform`.
+- `iati-bulk` requires `zip` 9.0.5 or later in place of 6. No release of 6 carries the fixes for four published advisories against that archive reader: GHSA-m665-v7pm-7grj, GHSA-9hj8-73fh-9963, GHSA-q7v9-x93c-xqv3 and GHSA-8hxf-qr8p-62x4. `iati_bulk::Error::Zip` therefore carries the newer error type, and an entry whose name cannot be decoded refuses the archive. Reading a real 15,167-member archive gave the same audit, byte for byte, under both versions.
 - A dataset written by a development build of the command before this release is refused. Export it into a new directory.
 
 ### Analytics, benchmarks and documentation
