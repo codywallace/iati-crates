@@ -2,6 +2,10 @@
 // 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 #![doc = include_str!("../README.md")]
 #![forbid(unsafe_code)]
+
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 use std::marker::PhantomData;
 mod lexical;
 mod reader;

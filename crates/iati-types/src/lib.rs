@@ -6,6 +6,9 @@
 //! Other downstream crates (e.g. 'iati-xml', 'iati-transform') can provide parsing, serialization,
 //! validation, and codelist lookups.
 
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 mod metadata;
 pub use metadata::*;
 pub mod money;

@@ -2,6 +2,7 @@
 // 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 //! XML with a UTF-16 BOM is decoded strictly, one bounded buffer at a time.
 //! No replacement characters are inserted on malformed or truncated input.
+//! The projection ships the same module. scripts/check.sh verifies parity.
 use std::io::{self, BufRead, Read};
 
 pub(crate) struct Utf16<R> {
@@ -23,7 +24,17 @@ impl<R: BufRead> Utf16<R> {
 
     fn unit(&mut self) -> io::Result<u16> {
         let mut pair = [0; 2];
-        self.source.read_exact(&mut pair)?;
+        // An odd byte, or half of a surrogate pair, at the end of the input.
+        self.source.read_exact(&mut pair).map_err(|e| {
+            if e.kind() == io::ErrorKind::UnexpectedEof {
+                io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "UTF-16 input ends inside a character",
+                )
+            } else {
+                e
+            }
+        })?;
         Ok(if self.big_endian {
             u16::from_be_bytes(pair)
         } else {

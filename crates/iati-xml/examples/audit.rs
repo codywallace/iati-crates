@@ -16,6 +16,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             match r? {
                 Record::Activity(a) => println!("{}", serde_json::to_string(&a)?),
                 Record::Organisation(o) => println!("{}", serde_json::to_string(&o)?),
+                // Only reported when `Options::recover` is set, which it is not here.
+                Record::Omitted(o) => eprintln!("omitted: {}", o.error),
             }
         }
     }

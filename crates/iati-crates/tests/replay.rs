@@ -40,8 +40,29 @@ fn canonical_replay_and_no_network() {
     let expected = digest(query(&rates).for_activity(&a).unwrap());
     assert_eq!(expected, digest(query(&replayed).for_activity(&a).unwrap()));
     // Includes the valuation policy and toolkit version. Review when releasing.
+    // 0.3.0 changed only the version inside the identity. The priced row is the
+    // one 0.2.0 produced, and the earlier digest is reproduced from it below.
     assert_eq!(
         expected,
+        "f8f799680eecbf3f6d01d44496ea3b2582f89f3bbd052deb9aad98217b4bb177"
+    );
+    let earlier = format!(
+        "{:x}",
+        Sha256::digest(format!(
+            "iati-fx/0.2.0/monthly-average/half-even-28/{}/USD/value-date",
+            rates.digest()
+        ))
+    );
+    let mut h = Sha256::new();
+    h.update(&earlier);
+    for row in query(&rates).for_activity(&a).unwrap().rows() {
+        h.update(format!(
+            "|{:?}|{}|{}|{}",
+            row.period, row.type_code, row.currency, row.amount
+        ));
+    }
+    assert_eq!(
+        format!("{:x}", h.finalize()),
         "f1f67a146e57f801c443a0d27c46273852923111031f491f6cb5f985eab6b9c3"
     );
     a.transactions.reverse();

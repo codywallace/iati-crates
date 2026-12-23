@@ -3,7 +3,7 @@
 //! Version 3 record-grain tables. Only the money table carries typed amounts.
 //! Require the source occurrence key on every join, including self joins.
 use super::{Error, Result};
-use arrow_array::{ArrayRef, Decimal128Array, LargeStringArray, RecordBatch, UInt64Array};
+use arrow_array::{Array, ArrayRef, Decimal128Array, LargeStringArray, RecordBatch, UInt64Array};
 use arrow_schema::{Field, Schema};
 use iati_codelists::{Context, List, Version};
 use iati_schema::{Content, Inherited, Node};
@@ -276,6 +276,9 @@ impl Source<'_> {
         let v = Version::parse(r.version.as_str()).ok_or(Error::Key)?;
         let mut rows = Rows::default();
         rows.walk(record, None, 1, Inherited::default(), v, language)?;
+        self.build(&rows, r.version.as_str(), v, language)
+    }
+    fn build(&self, rows: &Rows<'_>, version: &str, v: Version, language: &str) -> Result<Tables> {
         let el = &rows.nodes;
         let nodes = self.batch(
             "nodes",
@@ -284,10 +287,7 @@ impl Source<'_> {
                 ("node_id", numbers(el.iter().map(|e| Some(e.id)))),
                 ("parent_id", numbers(el.iter().map(|e| e.parent))),
                 ("position", numbers(el.iter().map(|e| Some(e.position)))),
-                (
-                    "version",
-                    strings(el.iter().map(|_| Some(r.version.as_str()))),
-                ),
+                ("version", strings(el.iter().map(|_| Some(version)))),
                 (
                     "kind",
                     strings(el.iter().map(|e| Some(e.node.name().qualified.as_str()))),
@@ -367,10 +367,28 @@ impl Source<'_> {
         })
     }
 }
+impl Tables {
+    /// The nodes, fields and money schemas, available before any record is read.
+    pub fn schemas() -> Result<[arrow_schema::SchemaRef; 3]> {
+        let source = Source {
+            snapshot: "-",
+            dataset: "-",
+            ordinal: 1,
+        };
+        let version = Version::parse("2.03").ok_or(Error::Key)?;
+        let empty = source.build(&Rows::default(), "2.03", version, "en")?;
+        Ok([
+            empty.nodes.schema(),
+            empty.fields.schema(),
+            empty.money.schema(),
+        ])
+    }
+}
 #[cfg(feature = "parquet")]
 impl Tables {
     /// Write one occurrence to three new Parquet streams. Use temporary files and
     /// publish the set atomically only after all writes and input verification succeed.
+    /// Use [`Writer`] to keep many records in one bounded set of files.
     pub fn write_parquet<W: std::io::Write + Send>(&self, outputs: [W; 3]) -> Result<()> {
         for (out, b) in outputs
             .into_iter()
@@ -381,5 +399,100 @@ impl Tables {
             writer.close()?;
         }
         Ok(())
+    }
+}
+
+/// Appends many records to one nodes, fields and money stream.
+///
+/// Memory is bounded by one record plus one row group for each table, and the
+/// number of open files stays at three for a publication of any size. Stage the
+/// outputs and publish them only after the reader certifies a clean end of input.
+#[cfg(feature = "parquet")]
+pub struct Writer<W: std::io::Write + Send> {
+    outputs: [parquet::arrow::ArrowWriter<W>; 3],
+    previous: Option<(String, String, u64)>,
+    records: u64,
+}
+#[cfg(feature = "parquet")]
+impl<W: std::io::Write + Send> Writer<W> {
+    /// Outputs are the nodes, fields and money streams in that order.
+    pub fn new(outputs: [W; 3]) -> Result<Self> {
+        use parquet::file::{metadata::KeyValue, properties::WriterProperties};
+        let mut schemas = Tables::schemas()?.into_iter();
+        let mut open = |out: W| -> Result<_> {
+            let schema = schemas.next().ok_or(Error::Key)?;
+            let meta = schema
+                .metadata()
+                .iter()
+                .map(|(k, v)| KeyValue::new(k.clone(), v.clone()))
+                .collect();
+            let properties = WriterProperties::builder()
+                .set_compression(parquet::basic::Compression::SNAPPY)
+                .set_max_row_group_size(crate::view::ROW_GROUP)
+                .set_created_by(concat!("iati-arrow ", env!("CARGO_PKG_VERSION")).to_owned())
+                .set_key_value_metadata(Some(meta))
+                .build();
+            Ok(parquet::arrow::ArrowWriter::try_new(
+                out,
+                schema,
+                Some(properties),
+            )?)
+        };
+        let [nodes, fields, money] = outputs;
+        Ok(Self {
+            outputs: [open(nodes)?, open(fields)?, open(money)?],
+            previous: None,
+            records: 0,
+        })
+    }
+    /// Append one record. Occurrence keys must strictly increase, so a repeated
+    /// or reordered record is refused before any of its rows are written.
+    pub fn write(&mut self, tables: &Tables) -> Result<()> {
+        let text = |name: &str| {
+            let column = tables.nodes.column_by_name(name)?;
+            let column = column.as_any().downcast_ref::<LargeStringArray>()?;
+            (!column.is_empty()).then(|| column.value(0))
+        };
+        let ordinal = tables
+            .nodes
+            .column_by_name("record_ordinal")
+            .and_then(|c| c.as_any().downcast_ref::<UInt64Array>())
+            .filter(|c| !c.is_empty())
+            .map(|c| c.value(0));
+        let (Some(snapshot), Some(dataset), Some(ordinal)) =
+            (text("snapshot"), text("dataset"), ordinal)
+        else {
+            return Err(Error::Key);
+        };
+        if let Some((s, d, n)) = &self.previous
+            && (s.as_str(), d.as_str(), *n) >= (snapshot, dataset, ordinal)
+        {
+            return Err(Error::Key);
+        }
+        for (out, batch) in
+            self.outputs
+                .iter_mut()
+                .zip([&tables.nodes, &tables.fields, &tables.money])
+        {
+            if batch.num_rows() > 0 {
+                out.write(batch)?;
+            }
+        }
+        self.previous = Some((snapshot.into(), dataset.into(), ordinal));
+        self.records += 1;
+        Ok(())
+    }
+    /// Records appended so far.
+    pub fn records(&self) -> u64 {
+        self.records
+    }
+    /// Write every footer and return the outputs for syncing and checksums.
+    pub fn close(self) -> Result<[W; 3]> {
+        let [nodes, fields, money] = self.outputs;
+        Ok([
+            nodes.into_inner()?,
+            fields.into_inner()?,
+            money.into_inner()?,
+        ])
     }
 }

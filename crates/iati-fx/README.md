@@ -2,9 +2,10 @@
 
 <!-- iati:badges -->
 [![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
-[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
+[![iati-fx on crates.io](https://img.shields.io/crates/v/iati-fx)](https://crates.io/crates/iati-fx) [![iati-fx downloads](https://img.shields.io/crates/d/iati-fx)](https://crates.io/crates/iati-fx) [![iati-fx docs.rs](https://img.shields.io/docsrs/iati-fx)](https://docs.rs/iati-fx/)
 <!-- /iati:badges -->
 
 **Value transactions against a reproducible historical rate snapshot and retain the inputs behind each conversion.**
@@ -15,8 +16,8 @@ Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.t
 
 ```toml
 [dependencies]
-iati-fx = "0.2.0"
-iati-types = "0.2.0"
+iati-fx = "0.3.0"
+iati-types = "0.3.0"
 ```
 
 Offline by default. Enable `imf` for the asynchronous client. The pricing example also uses the shared `iati-types` model.

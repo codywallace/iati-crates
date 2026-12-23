@@ -67,6 +67,7 @@ impl Accumulator<'_, '_> {
         if self.query.period != other.query.period
             || self.query.only != other.query.only
             || self.query.limit != other.query.limit
+            || self.query.codes != other.query.codes
             || a.valuation_id != b.valuation_id
         {
             self.failed = true;
@@ -86,10 +87,14 @@ impl Accumulator<'_, '_> {
         for (reason, n) in b.counts {
             *a.counts.entry(reason).or_default() += n;
         }
+        for (key, n) in b.tally {
+            *a.tally.entry(key).or_default() += n;
+        }
         let available = self.query.limit.unwrap_or(0).saturating_sub(a.issues.len());
         a.issues.extend(b.issues.into_iter().take(available));
         a.repaired_rows
             .extend(b.repaired_rows.into_iter().map(|n| n + a.coverage.seen));
+        a.padded_codes += b.padded_codes;
         a.coverage.seen += b.coverage.seen;
         a.coverage.selected += b.coverage.selected;
         a.coverage.identity += b.coverage.identity;

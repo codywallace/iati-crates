@@ -23,6 +23,9 @@
 #![forbid(unsafe_code)]
 #![doc=include_str!("../README.md")]
 
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 mod model;
 mod scope;
 mod snapshot;

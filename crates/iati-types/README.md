@@ -2,7 +2,7 @@
 
 <!-- iati:badges -->
 [![Workspace CI on main](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codywallace/iati-crates/actions/workflows/ci.yml)
-[![Source 0.2.0](https://img.shields.io/badge/source-0.2.0-44546a)](https://github.com/codywallace/iati-crates)
+[![Source 0.3.0](https://img.shields.io/badge/source-0.3.0-44546a)](https://github.com/codywallace/iati-crates)
 [![Minimum Rust 1.95](https://img.shields.io/badge/rust-1.95-934522?logo=rust)](https://rustup.rs/)
 [![GNU AGPL v3 only](https://img.shields.io/badge/license-AGPL--3.0--only-426750)](https://spdx.org/licenses/AGPL-3.0-only.html)
 [![iati-types on crates.io](https://img.shields.io/crates/v/iati-types)](https://crates.io/crates/iati-types) [![iati-types downloads](https://img.shields.io/crates/d/iati-types)](https://crates.io/crates/iati-types) [![iati-types docs.rs](https://img.shields.io/docsrs/iati-types)](https://docs.rs/iati-types/)
@@ -16,7 +16,7 @@ Use Rust 1.95 or later. For the crates.io release, add the following to `Cargo.t
 
 ```toml
 [dependencies]
-iati-types = "0.2.0"
+iati-types = "0.3.0"
 ```
 
 Disable the default `serde` feature if you do not need model serialisation.

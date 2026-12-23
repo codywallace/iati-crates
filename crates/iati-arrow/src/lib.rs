@@ -1,6 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // 2026 project edition. Retain applicable earlier grants and attribution in THIRD-PARTY-NOTICES.md.
 #![doc=include_str!("../README.md")]
+
+/// The version of this crate, for provenance records.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// The Arrow and Parquet crates these batches are built with. Use the re-exports
+/// to read columns without matching version numbers by hand.
+pub use arrow_array;
+pub use arrow_schema;
+#[cfg(feature = "parquet")]
+pub use parquet;
+
 use arrow_array::{
     BooleanArray, Date32Array, Decimal128Array, RecordBatch, StringArray, UInt64Array,
 };
@@ -419,6 +430,8 @@ mod tests {
 
 #[cfg(feature = "full")]
 pub mod relational;
+
+pub mod view;
 
 #[cfg(feature = "quality")]
 pub mod quality;
