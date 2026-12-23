@@ -1,0 +1,34 @@
+{
+ "machine": {
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "processor": "Apple M6",
+  "cpus": 12
+ },
+ "command": "iati 0.2.0",
+ "corpus": "synthetic.py defaults: 20 files, 5,000 activities, 100,000 transactions",
+ "method": "one thread, smallest processor time and median peak memory of 21 runs",
+ "workloads": {
+  "totals": {
+   "cpu_s": 0.1327,
+   "peak_rss": 10715136
+  },
+  "totals by recipient": {
+   "cpu_s": 0.1909,
+   "peak_rss": 28508160
+  },
+  "totals in US dollars": {
+   "cpu_s": 0.2532,
+   "peak_rss": 14860288
+  },
+  "export": {
+   "cpu_s": 0.3033,
+   "peak_rss": 35454976
+  },
+  "export with full model": {
+   "cpu_s": 0.7585,
+   "peak_rss": 38649856
+  }
+ }
+}

@@ -1,0 +1,46 @@
+input: 327 files, 344372601 bytes
+== IATI Crates
+refused publications: 13
+365419 of 365419 transactions selected from 24219 activities in 314 publications
+== IATI Tables
+section=totals groups=748 counts=checked largest_difference=1.060E+7 problems=40 (groups on one side only: 22)
+agreement: shared=748 identical=730 within_tolerance=0 amount_differs=14 count_differs=4 only_first=0 only_second=22 transactions_first=365419 transactions_second=365866
+  unexpected group ('', '', 'EUR ')
+  unexpected group ('1', '2017', '')
+  unexpected group ('2', '2001', '')
+  unexpected group ('2', '2002', '')
+  unexpected group ('2', '2003', '')
+-- on the publications IATI Crates accepted, amounts within 0.000001
+section=totals groups=748 counts=checked largest_difference=7.000E-10 problems=0
+agreement: shared=748 identical=734 within_tolerance=14 amount_differs=0 count_differs=0 only_first=0 only_second=0 transactions_first=365419 transactions_second=365419
+== CDFD flattener, types 1 to 4, amounts only
+section=totals groups=585 counts=not compared largest_difference=6.273E+8 problems=223 (groups on one side only: 105)
+agreement: shared=480 identical=143 within_tolerance=219 amount_differs=118 count_differs=0 only_first=105 only_second=0
+  missing group ('1', '2002', 'EUR')
+  missing group ('1', '2003', 'EUR')
+  missing group ('1', '2004', 'EUR')
+  missing group ('1', '2005', 'EUR')
+  missing group ('1', '2006', 'EUR')
+-- activity by activity
+activities with a transaction of type 1 to 4: 23231, with 312116 transactions
+activities CDFD wrote rows for: 20841, with 296468 transactions
+sums by activity, type, year and currency in those activities: 77653. Equal within 0.000001: 77653. Different: 0. Only in IATI Crates: 0. Only in CDFD: 0
+activities CDFD left out, by what they declare:
+  in a publication CDFD abandoned: 1299 activities, 2256 transactions
+  no recipient on the activity: 719 activities, 2369 transactions
+  a recipient region and no country: 360 activities, 10994 transactions
+  a recipient country: 12 activities, 29 transactions
+abandoned: 'fmo-7001_disclosure_overview.xml': "UnknownCurrencyException('Unknown currency: MRO')"
+== IATI.cloud, disbursements
+  270 datasets: 'Successfully indexed'
+  50 datasets: 'Data was not present in the data dump.'
+  7 datasets: 'Unable to index the processed dataset.'
+  transactions indexed: 365866
+section=totals groups=175 counts=checked largest_difference=3.756E+5 problems=1
+agreement: shared=175 identical=91 within_tolerance=83 amount_differs=0 count_differs=1 only_first=0 only_second=0 transactions_first=80240 transactions_second=80243
+  ('3', '2018', 'GBP'): expected 580 / 298173804.8430339983, found 583 / 298549407.84303385
+== One run of each: elapsed s, processor s with the servers it used, peak process MB
+crates-totals           0.26      2.43      64
+iati-tables           222.52    445.69     908
+cdfd-flatten           49.24     51.28     643
+iati-cloud-index      334.95   1134.60    3221

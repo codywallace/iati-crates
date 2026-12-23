@@ -1,0 +1,7 @@
+# IATI Tables pins fastavro==1.9.3, which ships no macOS arm64 wheel for CPython 3.10
+# (only macosx_11_0_x86_64), and its sdist no longer builds with current Cython
+# ("'PyInt_AS_LONG' is not a constant, variable or function identifier").
+# 1.9.5 is the nearest release with a cp310 macosx universal2 wheel.
+# fastavro is imported by iati_tables/export.py but only used by export_bigquery(),
+# which never runs locally (no GOOGLE_SERVICE_ACCOUNT), so this does not affect timings or output.
+fastavro==1.9.5
