@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [ubuntu-24.04, macos-26, windows-2025]
     env:
       RUSTUP_TOOLCHAIN: stable
     steps:
@@ -72,7 +72,7 @@ jobs:
             os: ubuntu-24.04-arm
             flags: ""
           - target: aarch64-apple-darwin
-            os: macos-15
+            os: macos-26
             flags: ""
           - target: x86_64-apple-darwin
             os: macos-15-intel
@@ -157,7 +157,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-15-intel, windows-2025]
     steps:
       - name: Check out the install script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -214,7 +214,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-15-intel, windows-2025]
     env:
       RELEASE: ${{ inputs.release }}
       RUSTUP_TOOLCHAIN: stable

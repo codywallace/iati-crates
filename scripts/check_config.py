@@ -58,7 +58,7 @@ def read(args, name):
 # A lint baseline, never a trusted result. Independently approve policy changes.
 WORKFLOW = "94f7f22003b220e50d331322eb80ed58efd0d36db31b4e64e6ab7ffe47d0deb1"
 WATCH_WORKFLOW = "6bb4f726f45b8224d77c8137100053536134bc5af56e14fa7eb361aef795aae2"
-COMMAND_WORKFLOW = "72c98286c82afb755c76ad572dd465acd410a330e66d2821abd9771939bbf4b4"
+COMMAND_WORKFLOW = "a7371aed05ddc6aad81460fab057ee8009620e95913cc6e30b0ca01f350b49ab"
 DRIVERS = {
     "dev.sh": "6dd3401fcc0f33b347fcaafa4be9ac01bc6398f366c125bb6726c160a9c46b62",
     "check.sh": "39a432279776e327240c3d451c93ed476ae08ea9815b2e6f5791e420beca19b2",
