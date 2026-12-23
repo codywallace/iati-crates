@@ -219,6 +219,25 @@ class Releases(unittest.TestCase):
                 self.archive()
             self.contents[key] = self.contents[key][:-1]
 
+    def test_a_command_package_carries_its_build_script_and_samples(self):
+        added = (("build.rs", b"fn main() {}\n"), ("samples/a.xml", b"<a/>"), ("samples/rates.json", b"{}"))
+        for file, contents in added:
+            (self.path / file).parent.mkdir(parents=True, exist_ok=True)
+            (self.path / file).write_bytes(contents)
+            self.contents[file] = contents
+        self.archive()
+        # Each is compared with the reviewed source, and nothing else rides along.
+        self.contents["samples/a.xml"] = b"<b/>"
+        with self.assertRaisesRegex(ValueError, "differs"):
+            self.archive()
+        self.contents["samples/a.xml"] = b"<a/>"
+        for path in ("samples/notes.txt", "samples/.hidden.xml", "build.sh"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.archive([(path, b"")])
+        self.contents.pop("build.rs")
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.archive()
+
     def test_renamed_dependency_and_target_path(self):
         self.contents["Cargo.toml"] += (
             b'\n[build-dependencies.alias]\npackage="iati-types"\nversion="0.1"'
