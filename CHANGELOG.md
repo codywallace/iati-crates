@@ -1,8 +1,16 @@
 # Changelog
 
-## 0.3.0
+## Unreleased
 
-Twelve packages at one version: the eleven libraries and the new `iati-cli`, which installs the `iati` command. The [migration guide](docs/migration.md#moving-from-02-to-03) lists every change that can affect a caller.
+Repository tooling and documentation only. No package has changed since 0.3.0.
+
+- `python3 -B scripts/workspace.py refresh` records a new download total after a package joins [the registry list](.github/registry.toml). It used to refuse the changed list before it read the registry.
+- [onboard.sh](scripts/onboard.sh) finds `curl` before it narrows the search path, so the public release can be timed on Windows. A download that leaves no file now stops the run with its address.
+- The [benchmark report](docs/benchmarks.md) measures 0.3.0: the one-million-transaction comparison, the real snapshot with the released executable, and the first answer from the public release on Linux, macOS and Windows.
+
+## 0.3.0 · 23 December 2026
+
+Twelve packages at one version, published to crates.io together: the eleven libraries and the new `iati-cli`, which installs the `iati` command. The [migration guide](docs/migration.md#moving-from-02-to-03) lists every change that can affect a caller.
 
 ### The `iati` command
 
@@ -12,7 +20,7 @@ Twelve packages at one version: the eleven libraries and the new `iati-cli`, whi
 - A failed read or write ends the run and is never stored as a refusal. A run with other settings must name every publication or prune. A manifest is checked before any path in it is used. `--by` totals a code within its code list and counts each transaction once.
 - Show white space around published codes. `"3 "` is kept as written, printed in quotes and counted. `--codes trimmed` reads it as `3`, and the count stays in the answer and the manifest.
 - Add `--skip-invalid-records` to leave out a record that cannot be accepted where the default refuses its publication. Each omission is named and counted, the result is marked incomplete and the exit code is 3. A document that is not well formed or ends early is still refused whole.
-- Build executables for Linux, macOS and Windows in [CI](.github/workflows/cli.yml), with archives, checksums, Python wheels and build provenance prepared by [dist.py](scripts/dist.py). The owner publishes them after verification.
+- Build executables for Linux, macOS and Windows in [CI](.github/workflows/cli.yml), with archives, checksums, Python wheels and build provenance prepared by [dist.py](scripts/dist.py). The owner publishes them after verification. Those of 0.3.0 are attached to [the iati-cli release](https://github.com/codywallace/iati-crates/releases/tag/iati-cli-v0.3.0).
 
 ### Libraries
 

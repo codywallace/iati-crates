@@ -9,12 +9,12 @@ What the machine already had is listed under "preinstalled" in the result.
 Journeys, each timed step by step:
 
   toolchain  Install Rust with rustup into WORK_DIR. Needs the network.
-  command    Build the iati command from this checkout with empty Cargo caches,
-             then sample, first answer, first Parquet export and a rerun.
+  command    Install the released iati command from crates.io with empty Cargo
+             caches, then sample, first answer, first Parquet export and a rerun.
   rust       A new Cargo project using the released crate and the README example.
-  binary     The built command copied to an empty directory and run without Cargo.
-             This stands in for a downloaded release. No release exists yet, so
-             the download itself is not timed.
+  binary     A built command copied to an empty directory and run without Cargo.
+             The download is not part of this journey. scripts/onboard.sh times a
+             released archive from its public address through to the first answer.
   analyst    A new Python environment with DuckDB and Polars, then the first
              question asked of the Parquet files in SQL and as a lazy dataframe.
 
@@ -128,6 +128,12 @@ def clean_env(work, *paths):
     }
 
 
+def released():
+    """The version the README describes, from the recorded registry snapshot."""
+    registry = (REPO / ".github/registry.toml").read_text(encoding="utf-8")
+    return tomllib.loads(registry)["snapshot"]["version"]
+
+
 def toolchain(work):
     env = clean_env(work)
     run = Journey("toolchain", env)
@@ -154,15 +160,11 @@ def command(work):
         sys.exit("command: run the toolchain journey first")
     env = clean_env(work, cargo)
     run = Journey("command", env)
-    source = work / "checkout"
-    # The command is not in a release yet. Copy this checkout without its build output.
-    shutil.copytree(
-        REPO,
-        source,
-        ignore=shutil.ignore_patterns("target", ".git", "local-docs", ".env", ".venv", "__pycache__"),
-    )
-    # One typed command downloads the dependencies it needs and builds in release mode.
-    run.step("download and build", ["cargo", "install", "--locked", "--path", "crates/iati-cli"], source)
+    version = released()
+    # One typed command downloads the released package and its dependencies from crates.io
+    # and builds in release mode. The exact version keeps a later release out of the result.
+    install = ["cargo", "install", "--locked", "--version", f"={version}", "iati-cli"]
+    run.step("download and build", install, work)
     desk = work / "desk-command"
     desk.mkdir()
     run.step("sample data", ["iati", "sample", "demo"], desk)
@@ -185,16 +187,15 @@ def command(work):
     again = dict(env, CARGO_TARGET_DIR=str(work / "target-again"))
     begin = time.perf_counter()
     subprocess.run(
-        ["cargo", "build", "--release", "--locked", "--offline", "--quiet", "-p", "iati-cli"],
-        cwd=source,
+        [*install, "--offline", "--quiet", "--root", work / "again"],
+        cwd=work,
         env=again,
         check=True,
     )
     found = run.result("first answer")
     found["compile_only_seconds"] = round(time.perf_counter() - begin, 3)
     found["binary_bytes"] = (cargo / "iati").stat().st_size
-    found["source_bytes"] = sum(f.stat().st_size for f in source.rglob("*") if f.is_file())
-    found["not_timed"] = "Getting the source. The command is not in a release yet."
+    found["released_version"] = version
     return found
 
 
@@ -210,7 +211,7 @@ def rust(work):
     run = Journey("rust", env)
     page = (REPO / "README.md").read_text(encoding="utf-8")
     code = re.search(r"<!-- iati:example -->\n```rust\n(.*?)\n```", page, re.S).group(1)
-    version = tomllib.loads((REPO / ".github/registry.toml").read_text())["snapshot"]["version"]
+    version = released()
     run.step("cargo new", ["cargo", "new", "--quiet", "first-query"], work)
     project = work / "first-query"
     # Two edits the person makes by hand: one dependency line and the README program.
@@ -257,7 +258,7 @@ def binary(work, built):
     tool = ["otool", "-L"] if sys.platform == "darwin" else ["ldd"]
     listed = subprocess.run([*tool, str(built)], capture_output=True, text=True).stdout
     found["linked_libraries"] = [line.split()[0] for line in listed.splitlines()[1:] if line.strip()]
-    found["not_timed"] = "Downloading the executable. No release exists yet."
+    found["not_timed"] = "Downloading the executable. scripts/onboard.sh times a released archive."
     return found
 
 

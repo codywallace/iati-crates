@@ -1,0 +1,440 @@
+{
+ "environment": {
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpus": 12,
+  "python": "3.12.16",
+  "load_average_before": [
+   6.9091796875,
+   14.3212890625,
+   13.85009765625
+  ],
+  "load_average_after": [
+   16.73291015625,
+   15.88037109375,
+   14.44921875
+  ],
+  "released": "iati 0.3.0 (commit:f35155964ef636d4c9738d1be3be944537c7660e)",
+  "local": "iati 0.3.0 (source:b4d6afaf989bcf01)"
+ },
+ "warmup_rounds": 1,
+ "measured_rounds": 5,
+ "results": {
+  "released-totals": {
+   "command": "$IATI_BENCH_HOME/release/unpacked-1798048727/iati-0.3.0-aarch64-apple-darwin/iati totals $IATI_BENCH_HOME/runs/M030b/corpus --format csv",
+   "wall_median_s": 0.2348,
+   "wall_min_s": 0.2267,
+   "wall_max_s": 0.2539,
+   "cpu_median_s": 2.4207,
+   "peak_rss_median": 47611904,
+   "tree_rss_median": 47595520,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.2267,
+     "cpu_s": 2.3622,
+     "peak_rss": 47923200,
+     "tree_rss": 47628288,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2346,
+     "cpu_s": 2.4207,
+     "peak_rss": 44761088,
+     "tree_rss": 44679168,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2348,
+     "cpu_s": 2.3915,
+     "peak_rss": 49889280,
+     "tree_rss": 49545216,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2399,
+     "cpu_s": 2.4627,
+     "peak_rss": 47611904,
+     "tree_rss": 47595520,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2539,
+     "cpu_s": 2.535,
+     "peak_rss": 45858816,
+     "tree_rss": 45858816,
+     "servers": {}
+    }
+   ]
+  },
+  "local-totals": {
+   "command": "$IATI_BENCH_HOME/release/iati-local-93626e9 totals $IATI_BENCH_HOME/runs/M030b/corpus --format csv",
+   "wall_median_s": 0.2312,
+   "wall_min_s": 0.2026,
+   "wall_max_s": 0.2586,
+   "cpu_median_s": 2.379,
+   "peak_rss_median": 46448640,
+   "tree_rss_median": 46514176.0,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.2026,
+     "cpu_s": 2.1975,
+     "peak_rss": 45973504,
+     "tree_rss": null,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2281,
+     "cpu_s": 2.3268,
+     "peak_rss": 46448640,
+     "tree_rss": 46432256,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2312,
+     "cpu_s": 2.379,
+     "peak_rss": 45645824,
+     "tree_rss": 45645824,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2381,
+     "cpu_s": 2.3973,
+     "peak_rss": 51134464,
+     "tree_rss": 51134464,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.2586,
+     "cpu_s": 2.494,
+     "peak_rss": 46596096,
+     "tree_rss": 46596096,
+     "servers": {}
+    }
+   ]
+  },
+  "released-export": {
+   "command": "$IATI_BENCH_HOME/release/unpacked-1798048727/iati-0.3.0-aarch64-apple-darwin/iati export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/released-export --quiet",
+   "wall_median_s": 0.5871,
+   "wall_min_s": 0.5187,
+   "wall_max_s": 0.6391,
+   "cpu_median_s": 5.1446,
+   "peak_rss_median": 222969856,
+   "tree_rss_median": 222380032,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.5187,
+     "cpu_s": 4.9202,
+     "peak_rss": 222969856,
+     "tree_rss": 222380032,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.5749,
+     "cpu_s": 5.1446,
+     "peak_rss": 245186560,
+     "tree_rss": 243220480,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.6391,
+     "cpu_s": 5.129,
+     "peak_rss": 229769216,
+     "tree_rss": 223264768,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.5871,
+     "cpu_s": 5.2571,
+     "peak_rss": 194740224,
+     "tree_rss": 194707456,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.6068,
+     "cpu_s": 5.2589,
+     "peak_rss": 209649664,
+     "tree_rss": 209076224,
+     "servers": {}
+    }
+   ]
+  },
+  "local-export": {
+   "command": "$IATI_BENCH_HOME/release/iati-local-93626e9 export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/local-export --quiet",
+   "wall_median_s": 0.5806,
+   "wall_min_s": 0.5177,
+   "wall_max_s": 0.6147,
+   "cpu_median_s": 5.238,
+   "peak_rss_median": 217006080,
+   "tree_rss_median": 213204992,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.5177,
+     "cpu_s": 4.9673,
+     "peak_rss": 213762048,
+     "tree_rss": 213204992,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.5765,
+     "cpu_s": 5.2493,
+     "peak_rss": 217006080,
+     "tree_rss": 213024768,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.5806,
+     "cpu_s": 5.1306,
+     "peak_rss": 223789056,
+     "tree_rss": 223084544,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.6147,
+     "cpu_s": 5.2707,
+     "peak_rss": 205127680,
+     "tree_rss": 204832768,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.591,
+     "cpu_s": 5.238,
+     "peak_rss": 229081088,
+     "tree_rss": 228409344,
+     "servers": {}
+    }
+   ]
+  },
+  "released-priced": {
+   "command": "$IATI_BENCH_HOME/release/unpacked-1798048727/iati-0.3.0-aarch64-apple-darwin/iati export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/released-priced --to USD --rates $IATI_BENCH_HOME/runs/M030b/corpus-rates.json --quiet",
+   "wall_median_s": 0.9058,
+   "wall_min_s": 0.8192,
+   "wall_max_s": 0.9137,
+   "cpu_median_s": 8.2929,
+   "peak_rss_median": 274628608,
+   "tree_rss_median": 274628608,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.8192,
+     "cpu_s": 7.9588,
+     "peak_rss": 274628608,
+     "tree_rss": 274628608,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.9059,
+     "cpu_s": 8.3774,
+     "peak_rss": 291143680,
+     "tree_rss": 290799616,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.9137,
+     "cpu_s": 8.3037,
+     "peak_rss": 272596992,
+     "tree_rss": 272515072,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.9058,
+     "cpu_s": 8.2166,
+     "peak_rss": 282673152,
+     "tree_rss": 282476544,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.8948,
+     "cpu_s": 8.2929,
+     "peak_rss": 259014656,
+     "tree_rss": 254377984,
+     "servers": {}
+    }
+   ]
+  },
+  "local-priced": {
+   "command": "$IATI_BENCH_HOME/release/iati-local-93626e9 export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/local-priced --to USD --rates $IATI_BENCH_HOME/runs/M030b/corpus-rates.json --quiet",
+   "wall_median_s": 0.8827,
+   "wall_min_s": 0.8535,
+   "wall_max_s": 1.0052,
+   "cpu_median_s": 8.3123,
+   "peak_rss_median": 273661952,
+   "tree_rss_median": 273383424,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 0.8535,
+     "cpu_s": 7.8691,
+     "peak_rss": 286244864,
+     "tree_rss": 286212096,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.0052,
+     "cpu_s": 8.0043,
+     "peak_rss": 273661952,
+     "tree_rss": 273154048,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.9224,
+     "cpu_s": 8.3706,
+     "peak_rss": 273629184,
+     "tree_rss": 273383424,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.8664,
+     "cpu_s": 8.3388,
+     "peak_rss": 285032448,
+     "tree_rss": 282443776,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 0.8827,
+     "cpu_s": 8.3123,
+     "peak_rss": 260128768,
+     "tree_rss": 259948544,
+     "servers": {}
+    }
+   ]
+  },
+  "released-full": {
+   "command": "$IATI_BENCH_HOME/release/unpacked-1798048727/iati-0.3.0-aarch64-apple-darwin/iati export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/released-full --full --to USD --rates $IATI_BENCH_HOME/runs/M030b/corpus-rates.json --quiet",
+   "wall_median_s": 1.783,
+   "wall_min_s": 1.6753,
+   "wall_max_s": 1.8358,
+   "cpu_median_s": 16.97,
+   "peak_rss_median": 351387648,
+   "tree_rss_median": 349782016,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 1.8194,
+     "cpu_s": 16.6127,
+     "peak_rss": 350306304,
+     "tree_rss": 348520448,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.676,
+     "cpu_s": 16.8038,
+     "peak_rss": 344752128,
+     "tree_rss": 343130112,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.783,
+     "cpu_s": 17.0371,
+     "peak_rss": 352714752,
+     "tree_rss": 350404608,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.6753,
+     "cpu_s": 16.97,
+     "peak_rss": 351387648,
+     "tree_rss": 349782016,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.8358,
+     "cpu_s": 17.2114,
+     "peak_rss": 353042432,
+     "tree_rss": 351092736,
+     "servers": {}
+    }
+   ]
+  },
+  "local-full": {
+   "command": "$IATI_BENCH_HOME/release/iati-local-93626e9 export $IATI_BENCH_HOME/runs/M030b/corpus --out $IATI_BENCH_HOME/runs/released-vs-local-1798048742/local-full --full --to USD --rates $IATI_BENCH_HOME/runs/M030b/corpus-rates.json --quiet",
+   "wall_median_s": 1.7437,
+   "wall_min_s": 1.7185,
+   "wall_max_s": 1.8388,
+   "cpu_median_s": 17.0206,
+   "peak_rss_median": 367296512,
+   "tree_rss_median": 365068288,
+   "servers": {},
+   "runs": [
+    {
+     "exit": 0,
+     "wall_s": 1.7255,
+     "cpu_s": 16.427,
+     "peak_rss": 367558656,
+     "tree_rss": 365068288,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.7185,
+     "cpu_s": 16.6637,
+     "peak_rss": 367296512,
+     "tree_rss": 365445120,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.7437,
+     "cpu_s": 17.0331,
+     "peak_rss": 350617600,
+     "tree_rss": 348962816,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.8388,
+     "cpu_s": 17.1618,
+     "peak_rss": 367689728,
+     "tree_rss": 366084096,
+     "servers": {}
+    },
+    {
+     "exit": 0,
+     "wall_s": 1.7912,
+     "cpu_s": 17.0206,
+     "peak_rss": 356237312,
+     "tree_rss": 354516992,
+     "servers": {}
+    }
+   ]
+  }
+ }
+}

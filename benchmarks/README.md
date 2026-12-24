@@ -109,7 +109,7 @@ Full commit identifiers, download checksums and version pins are in each `env.sh
 "$IATI_BENCH_PYTHON" benchmarks/ttfsq.py "$IATI_BENCH_HOME/ttfsq" --out ttfsq.json
 ```
 
-The destination must not exist. The script installs Rust, builds the command, creates a Cargo project from the released crate and creates a Python environment, each with empty caches inside that directory. It lists what the machine already had. The first answer is checked against the sample's known values, so a wrong answer fails the journey instead of scoring a fast time.
+The destination must not exist. The script installs Rust, installs the released command from crates.io, creates a Cargo project from the released crate and creates a Python environment, each with empty caches inside that directory. It lists what the machine already had. The first answer is checked against the sample's known values, so a wrong answer fails the journey instead of scoring a fast time. [onboard.sh](../scripts/onboard.sh) times the released archive and wheels in the same way, from their public addresses.
 
 ## Guard against a regression
 

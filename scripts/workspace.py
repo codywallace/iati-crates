@@ -99,7 +99,10 @@ def snapshot(path=REGISTRY):
         raise ValueError("Registry snapshot needs a calendar date")
     # TOML rejects a repeated key, so each package can be counted only once.
     if not isinstance(downloads, dict) or downloads.keys() != set(conf["published"]):
-        raise ValueError("Registry snapshot must count every published package exactly once")
+        raise ValueError(
+            "Registry snapshot must count every published package exactly once. "
+            "After changing the list, run python3 -B scripts/workspace.py refresh"
+        )
     if any(type(count) is not int or count < 0 for count in downloads.values()):
         raise ValueError("Registry snapshot downloads must be whole numbers")
     return Snapshot(version, day, dict(sorted(downloads.items())))
@@ -236,15 +239,23 @@ def refresh(path=REGISTRY, *, today=None, fetch=fetch_registry):
     """Record a new dated total. Any failure leaves the previous dated total in place."""
     path = Path(path)
     text = path.read_text(encoding="utf-8")
-    names, old = registry(path), snapshot(path)
+    names = registry(path)
+    # A first release joins the list before any snapshot counts it. That earlier total
+    # describes another list, so it is replaced and cannot be kept. Any other fault in
+    # the file is still refused before the network is read.
+    recorded = tomllib.loads(text).get("snapshot")
+    counted = recorded.get("downloads") if isinstance(recorded, dict) else None
+    stale = isinstance(counted, dict) and counted.keys() != names
+    old = None if stale else snapshot(path)
     try:
         seen = tally(names, fetch(sorted(names)))
     except (OSError, ValueError, KeyError, AttributeError) as err:
-        kept = (
-            f"Kept {sum(old.downloads.values()):,} from {old.date.isoformat()}"
-            if old
-            else "No earlier snapshot exists"
-        )
+        if stale:
+            kept = "The recorded snapshot counts a different list and is left as it was"
+        elif old:
+            kept = f"Kept {sum(old.downloads.values()):,} from {old.date.isoformat()}"
+        else:
+            kept = "No earlier snapshot exists"
         raise ValueError(f"Registry refresh failed: {err}. {kept}") from err
     day = today or datetime.datetime.now(datetime.timezone.utc).date()
     lines = [

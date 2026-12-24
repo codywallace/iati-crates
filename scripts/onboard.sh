@@ -57,6 +57,10 @@ case "$route" in
     crate) cargo=$(tool cargo) ;;
     *) echo "Unknown route $route" >&2; exit 2 ;;
 esac
+# A download tool can live outside the narrowed path, as it does in Git's shell on Windows.
+case "$source" in
+    https://*) curl=$(tool curl) ;;
+esac
 case "$(uname -s)" in
     MINGW* | MSYS*) plain=/usr/bin:/bin:/mingw64/bin ;;
     *) plain=/usr/bin:/bin ;;
@@ -69,8 +73,10 @@ clock() {
 fetch() {
     case "$source" in
         https://*)
-            curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 300 \
+            "$curl" -q --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 300 \
                 -o "$1" "$source/$1"
+            # Some builds of curl report success for a failed transfer when retries are on.
+            [[ -s "$1" ]] || { echo "Could not download $source/$1" >&2; exit 1; }
             ;;
         *) cp "$source/$1" "$1" ;;
     esac

@@ -1,0 +1,80 @@
+== IATI Crates, read from XML
+section=totals groups=450 counts=checked largest_difference=0.000E+3 problems=0
+section=recipients groups=13878 counts=not compared largest_difference=0.000E+3 problems=0
+section=converted groups=45 counts=checked largest_difference=1.290E-10 problems=0
+section=converted_recipients groups=1395 counts=not compared largest_difference=3.256E-9 problems=0
+== IATI Crates, Parquet read by DuckDB, Polars and PyArrow
+duckdb     450 groups, first 0.139 s, then median 0.0112 s over 20 runs
+Duckdb returns 450 groups and 1000000 transactions. Manifest totals match. Crates-totals.csv matches. Every transaction's shares add up to its amount.
+polars     450 groups, first 0.152 s, then median 0.0066 s over 20 runs
+Polars returns 450 groups and 1000000 transactions. Manifest totals match. Crates-totals.csv matches.
+pyarrow    450 groups, first 0.198 s, then median 0.0192 s over 20 runs
+Pyarrow returns 450 groups and 1000000 transactions. Manifest totals match. Crates-totals.csv matches.
+== IATI Crates, PostgreSQL rows
+section=totals groups=450 counts=checked largest_difference=0.000E+3 problems=0
+rows=17984475 load_s=46.258 first_query_s=0.2909 repeat_median_s=0.2163
+rows=16356016 bytes=5536350208
+== IATI Crates, refresh after one publication changed
+crates-refresh: 1 written, 199 unchanged, 0 refused, 0 removed
+section=totals groups=450 counts=checked largest_difference=0.000E+3 problems=0
+Duckdb returns 450 groups and 1000000 transactions. Manifest totals match. Crates-revised.csv matches. Every transaction's shares add up to its amount.
+note: 5 files from earlier exports are kept for readers that still use an earlier manifest. A later export removes them
+== IATI Tables
+section=totals groups=450 counts=checked largest_difference=0.000E+3 problems=0
+rows=4748392 bytes=932380672
+query repeat median 263.9 ms over 20 runs
+== CDFD flattener, types 1 to 4, amounts only
+section=totals groups=360 counts=not compared largest_difference=3.329E-9 problems=0
+section=converted_recipients groups=1116 counts=not compared largest_difference=1.231E-9 problems=0
+== IATI.cloud, disbursements
+{
+  "ok": true,
+  "report": "$IATI_BENCH_HOME/runs/M030b/iati-cloud-index.json",
+  "wall_seconds": {
+    "bootstrap_imports": 0.13849,
+    "clear_indices": 0.161737,
+    "stage_inputs": 3.647422,
+    "index_all_datasets": 200.48103,
+    "total": 204.430025
+  },
+  "solr_num_found": {
+    "activity": 50000,
+    "budget": 0,
+    "budget_split_by_sector": 45614,
+    "dataset": 200,
+    "fcdo_budget": 0,
+    "organisation": 0,
+    "publisher": 0,
+    "result": 0,
+    "transaction": 0,
+    "transaction_sdgs": 0,
+    "transaction_trimmed": 1000000
+  }
+}
+section=totals groups=90 counts=checked largest_difference=1.600E-6 problems=0
+query first 91.1 ms, repeat median 47.5 ms
+== IATI.cloud, refresh after one publication changed
+{
+  "ok": true,
+  "report": "$IATI_BENCH_HOME/runs/M030b/iati-cloud-refresh.json",
+  "wall_seconds": {
+    "bootstrap_imports": 0.118572,
+    "stage_inputs": 0.335091,
+    "index_all_datasets": 3.412875,
+    "total": 3.866557
+  },
+  "solr_num_found": {
+    "activity": 50000,
+    "budget": 0,
+    "budget_split_by_sector": 45622,
+    "dataset": 200,
+    "fcdo_budget": 0,
+    "organisation": 0,
+    "publisher": 0,
+    "result": 0,
+    "transaction": 0,
+    "transaction_sdgs": 0,
+    "transaction_trimmed": 1000000
+  }
+}
+section=totals groups=90 counts=checked largest_difference=1.700E-6 problems=0
