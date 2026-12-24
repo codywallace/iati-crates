@@ -103,7 +103,7 @@ The same request language already exists in the `iati totals` flags, which compi
 
 ## Recommendation
 
-1. **Done in 0.3.0.** Design A. The command is published and its executables are attached to the release. This moves the first-answer time for non-programmers from "install a compiler" to seconds: 0.3 to 1.5 s from the public download on the six machines tried.
+1. **Done in 0.3.0.** Design A. The command is published and its executables are attached to the release. This moves the first-answer time for non-programmers from "install a compiler" to seconds: 0.3 to 2.0 s from the public download on the six machines tried.
 2. **Done in 0.3.0.** The typed request is a small library type shared by `iati totals` and `iati sql`. It renders SQL text for DuckDB and PostgreSQL, so an analyst can ask for the correct query. This needs no engine dependency.
 3. **Later, on evidence.** Offer the embedded engine as a separate optional package, for example `iati query`, built against the dataset files. Keep it out of the library crates and out of the default command.
 
@@ -146,7 +146,7 @@ Both reuse the same path after reading: occurrences into `view::Builder`, staged
 | `cargo binstall iati-cli` | Rust users who want the prebuilt file | Not started | |
 | Homebrew tap, winget | Desktops | Not started | |
 
-The executable started in 0.10 to 0.15 s the first time and under 0.01 s after that. It needs no configuration and writes its own sample. From the public 0.3.0 release, downloading it, checking it and reaching a first correct answer took 0.3 to 1.5 s. The [benchmark report](benchmarks.md#from-the-public-030-release) gives each platform and route.
+The executable started in 0.10 to 0.15 s the first time and under 0.01 s after that. It needs no configuration and writes its own sample. From the public 0.3.0 release, downloading it, checking it and reaching a first correct answer took 0.3 to 2.0 s. The [benchmark report](benchmarks.md#from-the-public-030-release) gives each platform and route.
 
 **Publication stays with the owner.** The [workflow](../.github/workflows/cli.yml) builds, tests and can record build provenance for the owner's own request on `main`. It holds no registry or release credential. The owner downloads the set, runs `python3 -B scripts/dist.py verify`, and uploads it to the release for the `iati-cli` tag. [releasing.md](releasing.md) gives the steps.
 
