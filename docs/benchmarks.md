@@ -1,6 +1,6 @@
 # Benchmark report
 
-Measured on 22 and 23 December 2026. The [benchmark suite](../benchmarks/README.md) reproduces every table here, and [benchmarks/results](../benchmarks/results) holds the raw results.
+Measured from 22 to 24 December 2026. The [benchmark suite](../benchmarks/README.md) reproduces every table here, and [benchmarks/results](../benchmarks/results) holds the raw results.
 
 **Each section says which build it describes.** The measurements of 22 December used the source that followed the 0.2.0 release, before the changes that became 0.3.0. That build wrote stable file names, refused UTF-16 input and had no recovery for single records. On 23 December the one-million-transaction comparison, the real snapshot and the first-answer journeys were repeated with 0.3.0, the journeys from the published packages and executables.
 
@@ -23,8 +23,8 @@ This report compares IATI Crates with [IATI Tables](https://github.com/IATI/iati
 - **Without a database the first answer is immediate.** `iati totals` read a million transactions of XML in 0.27 s, 0.22 s with 0.3.0, and a real 12 GB snapshot in about 9 s with 209 MB of memory. An unchanged dataset is recognised by checksum, in 0.1 s for a million transactions and 3.3 s for the snapshot, and nothing is counted twice.
 - **On real publications the grouped answers agree where the tools read the same files.** On a 327-publication sample, IATI Tables and IATI Crates counted the same 365,419 transactions in the 314 files both accepted, group by group across 748 groups of type, year and currency. 734 of those sums were identical and 14 differed by at most 7 × 10⁻¹⁰. IATI Tables and IATI.cloud also loaded 447 transactions from files that IATI Crates refused. The flattener's sums matched for every activity it wrote. These compare grouped counts and sums. None of them compares one transaction with another.
 - **IATI Crates is behind in several ways.** Its PostgreSQL tables are about six times larger than IATI Tables'. IATI.cloud's index answers a repeated server query faster than those tables. It refuses 3.6% of real publications whole, mostly version 1 files that IATI Tables and IATI.cloud read. It has no hosted service. Its executables carry no vendor signature and its wheels are on no package index. [The list](#where-iati-crates-is-behind) is longer.
-- **From the public 0.3.0 release, a first correct answer took under eight seconds without a compiler** on Linux, macOS and Windows: 0.3 to 1.5 s from the archive, 2.0 to 7.6 s with pip and 0.3 to 1.5 s with uvx, each including the download and its checksum. The targets are five minutes and, later, one minute.
-- **`cargo install iati-cli` is the slow route.** It took 33 and 43 s on the laptop used here and 59 to 415 s on GitHub's hosted runners. It met five minutes on four of the five runner types and missed it on the Intel macOS runner in both runs.
+- **From the public 0.3.0 release, a first correct answer took under eight seconds without a compiler** on Linux, macOS and Windows: 0.3 to 2.0 s from the archive, 2.0 to 7.7 s with pip and 0.3 to 1.5 s with uvx, each including the download and its checksum. The targets are five minutes and, later, one minute.
+- **`cargo install iati-cli` is the slow route.** It took 33 and 43 s on the laptop used here and 59 to 415 s on GitHub's hosted runners. It met five minutes on four of the five runner types and missed it on the Intel macOS runner in all three runs.
 - **Three builds were measured.** With the source before 0.3.0, the 100,000 transaction run, the first real snapshot table and the real-publication sample used the final build of 22 December, and the first 1,000,000 transaction run and the first-query journeys used the build before its last review fixes. Run side by side on the regression workloads, those two differed by 1 to 3% in processor time. Everything dated 23 December used 0.3.0.
 
 ## How to read the numbers
@@ -446,7 +446,7 @@ These are the local installations the suite built. Each of the three projects al
 - **White space in codes.** A type code published as `3 ` stays apart from `3` unless `--codes trimmed` is given. The run reports how many: 280 transactions on the real snapshot.
 - **No hosted service, search or dashboard.** The other three projects each provide one.
 - **No signed executable and no package index.** The released programs carry checksums and build provenance and no vendor code signature, so macOS and Windows may warn about a file downloaded with a browser. The wheels are installed by address, because no package index holds them.
-- **`cargo install` is slow on a small machine.** It took 59 to 415 s on hosted runners, and over five minutes on the Intel macOS runner both times.
+- **`cargo install` is slow on a small machine.** It took 59 to 415 s on hosted runners, and over five minutes on the Intel macOS runner all three times.
 - **The comparison ran on one platform.** The command is tested, installed and timed in CI on Linux, macOS and Windows. Its speed against the other tools was measured on one Apple silicon laptop.
 
 ## Time to first successful query
@@ -495,22 +495,22 @@ Two sets of measurements follow. The first was made from a checkout before the r
 
 ### From the public 0.3.0 release
 
-Measured on 23 December 2026, after the release. [onboard.sh](../scripts/onboard.sh) starts its clock in a new, empty directory. It downloads the file and `SHA256SUMS` from the release's public address, checks the file against the list, installs it, writes the sample and asks the first question. The clock stops when the answer equals the five rows calculated independently from the sample's XML. Outside the clock it confirms the version the program reports and that an export of the sample verifies. Every line below came from a program that reported the release commit.
+Measured on 23 and 24 December 2026, after the release. [onboard.sh](../scripts/onboard.sh) starts its clock in a new, empty directory. It downloads the file and `SHA256SUMS` from the release's public address, checks the file against the list, installs it, writes the sample and asks the first question. The clock stops when the answer equals the five rows calculated independently from the sample's XML. Outside the clock it confirms the version the program reports and that an export of the sample verifies. Every line below came from a program that reported the release commit.
 
 | Machine | Archive: download, check, unpack | Wheel with pip in a new environment | Wheel with uvx, cold cache | `cargo install iati-cli` |
 | --- | ---: | ---: | ---: | ---: |
-| Linux x86-64, `ubuntu-24.04` runner | 0.30 to 0.82 s | 1.95 to 3.12 s | 0.31 to 0.69 s | 72 and 91 s |
-| Linux ARM64, `ubuntu-24.04-arm` runner | 0.42 to 0.75 s | 2.19 to 3.04 s | 0.49 to 0.62 s | 59 and 82 s |
-| macOS Apple silicon, `macos-26` runner | 0.53 to 1.47 s | 3.05 to 4.23 s | 0.73 to 0.95 s | 136 and 140 s |
-| macOS Intel, `macos-15-intel` runner | 0.45 to 1.21 s | 4.94 to 7.55 s | 0.76 to 1.26 s | 314 and 415 s |
-| Windows x86-64, `windows-2025` runner | 0.83 to 1.35 s | 6.48 to 6.86 s | 1.16 to 1.30 s | 226 s |
+| Linux x86-64, `ubuntu-24.04` runner | 0.27 to 0.82 s | 1.95 to 3.12 s | 0.30 to 0.69 s | 72, 77 and 91 s |
+| Linux ARM64, `ubuntu-24.04-arm` runner | 0.33 to 0.75 s | 2.19 to 3.04 s | 0.39 to 0.62 s | 59, 82 and 82 s |
+| macOS Apple silicon, `macos-26` runner | 0.53 to 1.47 s | 3.05 to 4.35 s | 0.73 to 0.95 s | 136, 140 and 171 s |
+| macOS Intel, `macos-15-intel` runner | 0.45 to 1.21 s | 4.94 to 7.55 s | 0.76 to 1.26 s | 314, 379 and 415 s |
+| Windows x86-64, `windows-2025` runner | 0.83 to 1.97 s | 6.48 to 7.70 s | 1.16 to 1.30 s | 204 and 226 s |
 | The laptop used for this report, in use | 1.07 to 1.37 s | 2.02 to 2.38 s | 1.19 to 1.48 s | 33 and 43 s |
 
-- **How many runs.** The archive, pip and uvx routes ran three times in each workflow run, and `cargo install` once. Each runner type has two workflow runs, except Windows, which has one because its job stopped early in the first. The laptop ran each of the three routes three times and `cargo install` twice. [onboarding-0.3.0](../benchmarks/results/onboarding-0.3.0) holds every line.
+- **How many runs.** The archive, pip and uvx routes ran three times in each workflow run, and `cargo install` once. Each runner type has three workflow runs, except Windows, which has two because its job stopped early in the first. The third ran from `main` once the corrected script was there. The laptop ran each of the three routes three times and `cargo install` twice. [onboarding-0.3.0](../benchmarks/results/onboarding-0.3.0) holds every line.
 - **Already on the machine, and not timed:** a shell with `curl`, `tar` and a checksum tool for the archive, Python 3.12 for pip, uv 0.13.12 for uvx, and a Rust toolchain for `cargo install`. Cargo's caches were as each machine had them.
 - **Every file is checked before it runs.** A download that fails or does not match `SHA256SUMS` stops the route.
 - **These are scripted measurements.** No person was timed. A person also reads the instructions, picks the file for their platform and may meet a security prompt for an unsigned program. None of that is in these figures.
-- **Windows needed a fix to the script, not to the release.** The first run failed on Windows before any download: the script looked for `curl` on a search path it had already narrowed. The Windows row comes from a run of the corrected script. The correction changes nothing that the other machines measure.
+- **Windows needed a fix to the script, not to the release.** The first run failed on Windows before any download: the script looked for `curl` on a search path it had already narrowed. The Windows row comes from the two runs of the corrected script. The correction changes nothing that the other machines measure.
 
 The journeys of [ttfsq.py](../benchmarks/ttfsq.py) were also repeated on the laptop with the published package, twice, each in a new directory with its own toolchain and empty caches. The load average was 3 and 13 when they began. [ttfsq-0.3.0-1.json](../benchmarks/results/ttfsq-0.3.0-1.json) and [ttfsq-0.3.0-2.json](../benchmarks/results/ttfsq-0.3.0-2.json) hold every step.
 
@@ -531,12 +531,12 @@ The target is a correct first answer within five minutes. The later target is on
 
 | Starting point | Route | To a correct first answer | Five minutes | One minute |
 | --- | --- | ---: | :---: | :---: |
-| A shell | Download the archive, check it, unpack it | 0.3 to 1.5 s on six machines | Met | Met |
-| Python | pip, from the wheel's address | 2.0 to 7.6 s on six machines | Met | Met |
+| A shell | Download the archive, check it, unpack it | 0.3 to 2.0 s on six machines | Met | Met |
+| Python | pip, from the wheel's address | 2.0 to 7.7 s on six machines | Met | Met |
 | uv | uvx, from the wheel's address | 0.3 to 1.5 s on six machines | Met | Met |
 | Rust | `cargo install --locked iati-cli` | 33 and 43 s on the laptop | Met | Met |
 | Rust | The same on hosted runners | 59 to 226 s on four runner types | Met | Missed, except one Linux ARM64 run at 59 s |
-| Rust | The same on the Intel macOS runner | 314 and 415 s | Missed | Missed |
+| Rust | The same on the Intel macOS runner | 314, 379 and 415 s | Missed | Missed |
 | No Rust, on the laptop | Install Rust, then `cargo install` | 40.8 and 47.2 s | Met | Met on this machine |
 | No Rust, on the laptop | Install Rust, new project with the released crate | 17.9 and 22.9 s | Met | Met |
 
@@ -551,7 +551,7 @@ The target is a correct first answer within five minutes. The later target is on
 | --- | --- | --- |
 | A built-in sample and `iati totals` straight from XML | No data to find, no export before the first answer | Done |
 | Replay by checksum | A rerun costs milliseconds and cannot double count | Done |
-| Release executables for macOS, Linux and Windows | Under two seconds after a 4 MB download, with no toolchain | Done in 0.3.0 |
+| Release executables for macOS, Linux and Windows | Two seconds or less after a 4 MB download, with no toolchain | Done in 0.3.0 |
 | A Python wheel that carries the executable | `pip install` or `uvx` for analysts | Done in 0.3.0, by address |
 | Publish the command | `cargo install iati-cli` without a checkout | Done in 0.3.0 |
 | A package index name for the wheel | `pip install iati-cli`, and upgrades by name | Open. The name is unregistered |
@@ -567,7 +567,7 @@ The [adoption review](adoption.md) covers what each kind of user meets on the wa
 - **Real data was compared once, on a sample.** 327 of 13,057 publications, one run of each tool, for agreement only. The whole snapshot was read by IATI Crates alone.
 - **Earlier builds.** The 100,000 transaction run, the real-publication sample and the profiles were not repeated with 0.3.0. They describe the source before it. The one-million-transaction run put 0.3.0 within 3% of that source's processor time.
 - **A local build for the comparison.** The 0.3.0 comparison timed a build made on this machine from the release source. The released executable was run beside it afterwards and not through the whole comparison.
-- **Hosted runners.** The first-answer timings come from one or two workflow runs on shared hosted runners. Between two runs on the same runner type, `cargo install` differed by 3% to 40%.
+- **Hosted runners.** The first-answer timings come from two or three workflow runs on shared hosted runners. Between the runs on one runner type, the slowest `cargo install` took 11% to 40% longer than the fastest.
 - **Local stand-ins for hosted services.** IATI.cloud ran from a virtual environment against a local Solr and MongoDB, not from its Docker images, and with default settings. IATI Tables ran against a local registry copy. A tuned production deployment may behave differently.
 - **One question.** The comparison is about totals by type, year and currency, and their division by recipient. Search, hosted downloads, dashboards and codelist mapping are things the other tools provide and this suite does not measure.
 - **Sampling.** Server processor time is sampled five times a second, so short server work is under-counted. Process tree memory can count shared pages twice.

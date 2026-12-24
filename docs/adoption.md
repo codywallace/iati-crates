@@ -18,7 +18,7 @@ The first question is always the same: total disbursements by year and currency 
 
 - **These rows were timed on 23 December 2026 with the published 0.3.0 packages and executables**, on one laptop that was in use.
 - **Clean start** means empty package caches, a new build directory and a new Python. Each range is the two complete runs made on this machine. Installing Rust adds 13.0 to 18.6 s to the first two rows.
-- **The researcher's row includes the download and its checksum.** [onboard.sh](../scripts/onboard.sh) ran it three times from the release's public address. On five kinds of hosted runner the same route took 0.3 to 1.5 s, and `cargo install` took 59 to 415 s. The [benchmark report](benchmarks.md#from-the-public-030-release) has every platform and route.
+- **The researcher's row includes the download and its checksum.** [onboard.sh](../scripts/onboard.sh) ran it three times from the release's public address. On five kinds of hosted runner the same route took 0.3 to 2.0 s, and `cargo install` took 59 to 415 s. The [benchmark report](benchmarks.md#from-the-public-030-release) has every platform and route.
 
 The [benchmark report](benchmarks.md#time-to-first-successful-query) has every step, the machine, what was already installed and the command that reproduces the table.
 
@@ -26,8 +26,8 @@ The [benchmark report](benchmarks.md#time-to-first-successful-query) has every s
 
 | Journey to a first correct answer | Measured | Five-minute target | One-minute target |
 | --- | ---: | :---: | :---: |
-| Download the executable, check it, unpack it | 0.3 to 1.5 s on six machines | Met | Met |
-| The wheel with pip or uvx | 0.3 to 7.6 s on six machines | Met | Met |
+| Download the executable, check it, unpack it | 0.3 to 2.0 s on six machines | Met | Met |
+| The wheel with pip or uvx | 0.3 to 7.7 s on six machines | Met | Met |
 | `cargo install`, with Rust present, on this laptop | 33 and 43 s | Met | Met |
 | The same on hosted runners | 59 to 415 s | Missed on the Intel macOS runner, met on the other four | Missed, except one run of 59 s |
 | Install Rust, then `cargo install`, on this laptop | 40.8 and 47.2 s | Met | Met on this machine |
